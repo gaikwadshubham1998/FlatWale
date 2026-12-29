@@ -1312,3 +1312,93 @@ body.admin-login-page {
   font-size: .78rem;
   font-weight: 700;
 }
+
+/* =========================================================
+   ADMIN HEADING TOOLTIP ALIGNMENT & THEME STUDIO POLISH
+   ========================================================= */
+.admin-form-heading h2,
+.admin-list-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.theme-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: .75rem;
+}
+.theme-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: .85rem .95rem;
+  border-radius: 1rem;
+  border: 1.5px solid #dbe3ec;
+  background: #f8fafc;
+  box-shadow: 0 4px 12px rgba(16, 36, 58, .04);
+}
+.theme-preset-btn:hover {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(16, 36, 58, .09);
+}
+
+.color-picker-box {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .45rem .7rem;
+  border: 1.5px solid #dbe3ec;
+  border-radius: .85rem;
+  background: #f8fafc;
+}
+.color-picker-box input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 38px;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border: 2px solid #fff !important;
+  border-radius: .6rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  cursor: pointer;
+}
+.color-picker-box input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.color-picker-box input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: .5rem;
+}
+
+.theme-live-preview {
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid #dbe3ec;
+  box-shadow: 0 14px 32px rgba(16, 36, 58, .08);
+}
+.tlp-nav {
+  padding: 1rem 1.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.tlp-nav button {
+  border: 0;
+  border-radius: 999px;
+  padding: .5rem 1.1rem;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.tlp-body {
+  padding: 1.75rem 1.35rem;
+}
+.tlp-body h3 {
+  font-size: 1.45rem;
+}
