@@ -161,42 +161,64 @@ function normalizePropertyMedia(property) {
   };
 }
 
-async function fetchJsonOrFallback(url, fallback) {
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (Array.isArray(data) && data.length === 0) return fallback;
-    return data;
-  } catch {
-    return fallback;
+const BOOTSTRAP_CACHE_KEY = 'flatwale-bootstrap-v1';
+
+function applyBootstrapPayload(data) {
+  if (!data) return;
+  if (Array.isArray(data.properties) && data.properties.length) {
+    properties = data.properties.map(normalizePropertyMedia);
+  }
+  if (Array.isArray(data.heroSlides) && data.heroSlides.length) {
+    heroMedia = data.heroSlides;
+  }
+  if (Array.isArray(data.testimonials) && data.testimonials.length) {
+    testimonials = data.testimonials;
+  }
+  if (Array.isArray(data.partners) && data.partners.length) {
+    const b = data.partners.filter(p => (p.category || '').toUpperCase() === 'BUILDER');
+    const bk = data.partners.filter(p => (p.category || '').toUpperCase() === 'BANK');
+    if (b.length) builders = b;
+    if (bk.length) bankPartners = bk;
+  }
+  if (Array.isArray(data.articles) && data.articles.length) {
+    articles = data.articles;
+  }
+  if (data.settings && data.settings.whatsappNumber) {
+    siteSettings = { ...siteSettings, ...data.settings };
   }
 }
 
 async function loadWebsiteData() {
-  const [propsData, heroData, testData, partnersData, articlesData, settingsData] = await Promise.all([
-    fetchJsonOrFallback(`${API_BASE}/api/properties`, localProperties),
-    fetchJsonOrFallback(`${API_BASE}/api/hero-slides`, localHeroMedia),
-    fetchJsonOrFallback(`${API_BASE}/api/testimonials`, localTestimonials),
-    fetchJsonOrFallback(`${API_BASE}/api/partners`, null),
-    fetchJsonOrFallback(`${API_BASE}/api/articles`, articles),
-    fetchJsonOrFallback(`${API_BASE}/api/settings`, siteSettings)
-  ]);
+  properties = localProperties.map(normalizePropertyMedia);
+  let hasCached = false;
+  try {
+    const cachedRaw = localStorage.getItem(BOOTSTRAP_CACHE_KEY);
+    if (cachedRaw) {
+      applyBootstrapPayload(JSON.parse(cachedRaw));
+      hasCached = true;
+    }
+  } catch { /* ignore */ }
 
-  properties = (Array.isArray(propsData) ? propsData : (propsData.properties || localProperties)).map(normalizePropertyMedia);
-  heroMedia = Array.isArray(heroData) ? heroData : localHeroMedia;
-  testimonials = Array.isArray(testData) ? testData : localTestimonials;
-  if (Array.isArray(partnersData) && partnersData.length) {
-    const b = partnersData.filter(p => (p.category || '').toUpperCase() === 'BUILDER');
-    const bk = partnersData.filter(p => (p.category || '').toUpperCase() === 'BANK');
-    if (b.length) builders = b;
-    if (bk.length) bankPartners = bk;
-  }
-  if (Array.isArray(articlesData) && articlesData.length) {
-    articles = articlesData;
-  }
-  if (settingsData && settingsData.whatsappNumber) {
-    siteSettings = { ...siteSettings, ...settingsData };
+  const refreshFromNetwork = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/bootstrap`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      applyBootstrapPayload(data);
+      try { localStorage.setItem(BOOTSTRAP_CACHE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  if (hasCached) {
+    // Render instantly from cache, then refresh silently in background
+    refreshFromNetwork().then(updated => {
+      if (updated) renderAllDynamicSections();
+    });
+  } else {
+    await refreshFromNetwork();
   }
 }
 
@@ -553,9 +575,10 @@ function initHeroSlider() {
   const dots = document.getElementById('heroDots');
   slides.innerHTML = heroMedia.map((p, index) => {
     const img = normalizeImageUrl(p.image, 'assets/hero/home.jpg');
+    const perfAttr = index === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
     return `
       <article class="hero-slide ${index === 0 ? 'is-active' : ''}" data-slide="${index}">
-        <img src="${img}" alt="${p.title}" ${imgFallbackAttr(p.image, 'assets/hero/home.jpg')}>
+        <img src="${img}" alt="${p.title}" ${perfAttr} ${imgFallbackAttr(p.image, 'assets/hero/home.jpg')}>
         <div class="hero-slide-shade"></div>
       </article>`;
   }).join('');
@@ -579,6 +602,7 @@ function initHeroSlider() {
 function initHeroLocations() {
   const select = document.getElementById('heroLocation');
   if (!select) return;
+  select.innerHTML = '<option value="all">All Pune locations</option>';
   [...new Set(properties.map(p => p.area))].sort().forEach(area => {
     const opt = document.createElement('option');
     opt.value = area; opt.textContent = area; select.appendChild(opt);
@@ -632,6 +656,7 @@ function initListings() {
   const sortEl = document.getElementById('sortFilter');
   const params = new URLSearchParams(window.location.search);
 
+  location.innerHTML = '<option value="all">All locations</option>';
   [...new Set(properties.map(p => p.area))].sort().forEach(area => {
     const opt = document.createElement('option'); opt.value = area; opt.textContent = area; location.appendChild(opt);
   });
@@ -1144,42 +1169,51 @@ function initSharedFooter() {
     </div>`;
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadWebsiteData();
-  setActiveNav();
-  initScrolledNavbar();
+function renderAllDynamicSections() {
   initSharedFooter();
   initSiteSettingsUI();
-  addWhatsappButton();
   initHeroSlider();
   initHeroLocations();
-  initHeroSearchTabs();
   initLocationShowcase();
   initTestimonials();
   initBuilders();
   initBankPartners();
-  initEmiCalculator();
   const featured = document.getElementById('featuredProperties');
   if (featured) {
-    const renderFeatured = (filter = 'all') => {
-      const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
-      const featuredList = pool.filter(p => p.featured).slice(0, 4);
-      const listToShow = featuredList.length ? featuredList : pool.slice(0, 4);
-      featured.innerHTML = listToShow.map(propertyCard).join('');
-    };
-    renderFeatured('all');
-    document.querySelectorAll('[data-featured-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-featured-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
-        renderFeatured(btn.dataset.featuredTab);
-      });
-    });
+    const activeTab = document.querySelector('[data-featured-tab].is-active');
+    const filter = activeTab ? activeTab.dataset.featuredTab : 'all';
+    const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
+    const featuredList = pool.filter(p => p.featured).slice(0, 4);
+    const listToShow = featuredList.length ? featuredList : pool.slice(0, 4);
+    featured.innerHTML = listToShow.map(propertyCard).join('');
   }
   initListings();
   initPropertyDetail();
   initPropertyVideo();
   initBlogsList();
   initBlogDetail();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadWebsiteData();
+  setActiveNav();
+  initScrolledNavbar();
+  addWhatsappButton();
+  initHeroSearchTabs();
+  initEmiCalculator();
+  renderAllDynamicSections();
+  document.querySelectorAll('[data-featured-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-featured-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+      const featured = document.getElementById('featuredProperties');
+      if (!featured) return;
+      const filter = btn.dataset.featuredTab;
+      const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
+      const featuredList = pool.filter(p => p.featured).slice(0, 4);
+      const listToShow = featuredList.length ? featuredList : pool.slice(0, 4);
+      featured.innerHTML = listToShow.map(propertyCard).join('');
+    });
+  });
   initContact();
   initNewsletter();
   renderCompareBar();

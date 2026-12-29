@@ -1,6 +1,8 @@
 package com.flatwale.backend.content;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
@@ -17,6 +19,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.flatwale.backend.property.PropertyService;
+
 import jakarta.validation.Valid;
 
 @RestController
@@ -29,19 +33,43 @@ public class ContentController {
     private final PartnerRepository partnerRepository;
     private final ArticleRepository articleRepository;
     private final SiteSettingsRepository siteSettingsRepository;
+    private final PropertyService propertyService;
+    private final ContentCacheService cacheService;
 
     public ContentController(
         HeroSlideRepository heroSlideRepository,
         TestimonialRepository testimonialRepository,
         PartnerRepository partnerRepository,
         ArticleRepository articleRepository,
-        SiteSettingsRepository siteSettingsRepository
+        SiteSettingsRepository siteSettingsRepository,
+        PropertyService propertyService,
+        ContentCacheService cacheService
     ) {
         this.heroSlideRepository = heroSlideRepository;
         this.testimonialRepository = testimonialRepository;
         this.partnerRepository = partnerRepository;
         this.articleRepository = articleRepository;
         this.siteSettingsRepository = siteSettingsRepository;
+        this.propertyService = propertyService;
+        this.cacheService = cacheService;
+    }
+
+    // --- Single-Call Fast Bootstrap (Cached in RAM) ---
+    @GetMapping("/bootstrap")
+    public Map<String, Object> getBootstrap() {
+        Map<String, Object> cached = cacheService.getBootstrap();
+        if (cached != null) {
+            return cached;
+        }
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("properties", propertyService.findAll());
+        payload.put("heroSlides", heroSlideRepository.findAll(Sort.by(Sort.Direction.ASC, "sortOrder", "id")));
+        payload.put("testimonials", testimonialRepository.findAll(Sort.by(Sort.Direction.ASC, "id")));
+        payload.put("partners", partnerRepository.findAll(Sort.by(Sort.Direction.ASC, "id")));
+        payload.put("articles", articleRepository.findAll(Sort.by(Sort.Direction.ASC, "id")));
+        payload.put("settings", getSettings());
+        cacheService.setBootstrap(payload);
+        return payload;
     }
 
     // --- Hero Slides ---
@@ -54,7 +82,9 @@ public class ContentController {
     @ResponseStatus(HttpStatus.CREATED)
     public HeroSlide createHeroSlide(@Valid @RequestBody HeroSlide slide) {
         slide.setId(null);
-        return heroSlideRepository.save(slide);
+        HeroSlide saved = heroSlideRepository.save(slide);
+        cacheService.evict();
+        return saved;
     }
 
     @PutMapping("/hero-slides/{id}")
@@ -63,7 +93,9 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Hero slide not found: " + id);
         }
         slide.setId(id);
-        return heroSlideRepository.save(slide);
+        HeroSlide saved = heroSlideRepository.save(slide);
+        cacheService.evict();
+        return saved;
     }
 
     @DeleteMapping("/hero-slides/{id}")
@@ -73,6 +105,7 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Hero slide not found: " + id);
         }
         heroSlideRepository.deleteById(id);
+        cacheService.evict();
     }
 
     // --- Testimonials ---
@@ -85,7 +118,9 @@ public class ContentController {
     @ResponseStatus(HttpStatus.CREATED)
     public Testimonial createTestimonial(@Valid @RequestBody Testimonial testimonial) {
         testimonial.setId(null);
-        return testimonialRepository.save(testimonial);
+        Testimonial saved = testimonialRepository.save(testimonial);
+        cacheService.evict();
+        return saved;
     }
 
     @PutMapping("/testimonials/{id}")
@@ -94,7 +129,9 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Testimonial not found: " + id);
         }
         testimonial.setId(id);
-        return testimonialRepository.save(testimonial);
+        Testimonial saved = testimonialRepository.save(testimonial);
+        cacheService.evict();
+        return saved;
     }
 
     @DeleteMapping("/testimonials/{id}")
@@ -104,6 +141,7 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Testimonial not found: " + id);
         }
         testimonialRepository.deleteById(id);
+        cacheService.evict();
     }
 
     // --- Partners (Builders & Banks) ---
@@ -119,7 +157,9 @@ public class ContentController {
     @ResponseStatus(HttpStatus.CREATED)
     public Partner createPartner(@Valid @RequestBody Partner partner) {
         partner.setId(null);
-        return partnerRepository.save(partner);
+        Partner saved = partnerRepository.save(partner);
+        cacheService.evict();
+        return saved;
     }
 
     @PutMapping("/partners/{id}")
@@ -128,7 +168,9 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Partner not found: " + id);
         }
         partner.setId(id);
-        return partnerRepository.save(partner);
+        Partner saved = partnerRepository.save(partner);
+        cacheService.evict();
+        return saved;
     }
 
     @DeleteMapping("/partners/{id}")
@@ -138,6 +180,7 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Partner not found: " + id);
         }
         partnerRepository.deleteById(id);
+        cacheService.evict();
     }
 
     // --- Articles (Blogs) ---
@@ -156,7 +199,9 @@ public class ContentController {
     @ResponseStatus(HttpStatus.CREATED)
     public Article createArticle(@Valid @RequestBody Article article) {
         article.setId(null);
-        return articleRepository.save(article);
+        Article saved = articleRepository.save(article);
+        cacheService.evict();
+        return saved;
     }
 
     @PutMapping("/articles/{id}")
@@ -165,7 +210,9 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Article not found: " + id);
         }
         article.setId(id);
-        return articleRepository.save(article);
+        Article saved = articleRepository.save(article);
+        cacheService.evict();
+        return saved;
     }
 
     @DeleteMapping("/articles/{id}")
@@ -175,6 +222,7 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Article not found: " + id);
         }
         articleRepository.deleteById(id);
+        cacheService.evict();
     }
 
     // --- Site Settings ---
@@ -190,6 +238,8 @@ public class ContentController {
     @PutMapping("/settings")
     public SiteSettings updateSettings(@RequestBody SiteSettings settings) {
         settings.setId(1L);
-        return siteSettingsRepository.save(settings);
+        SiteSettings saved = siteSettingsRepository.save(settings);
+        cacheService.evict();
+        return saved;
     }
 }

@@ -32,6 +32,7 @@ public class SecurityConfig {
                 .requestMatchers("/h2-console/**").permitAll()
                 .requestMatchers("/api/auth/login").authenticated()
                 .requestMatchers(HttpMethod.GET,
+                    "/api/bootstrap",
                     "/api/properties", "/api/properties/**",
                     "/api/hero-slides", "/api/hero-slides/**",
                     "/api/testimonials", "/api/testimonials/**",
