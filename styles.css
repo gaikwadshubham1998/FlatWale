@@ -2776,3 +2776,52 @@ html, body { overflow-x: clip; }
 .property-search-wrap {
   margin-top: -2.2rem;
 }
+
+/* =========================================================
+   FLATWALE BRAND SEALS & WATERMARKS
+   ========================================================= */
+.brand-seal-float {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 14px 34px rgba(9, 20, 34, .22);
+  backdrop-filter: blur(10px);
+}
+.brand-seal-float img {
+  height: 36px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+.brand-seal-float strong {
+  display: block;
+  font-size: .86rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.15;
+}
+.brand-seal-float small {
+  font-size: .74rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.brand-pill-light {
+  display: inline-flex;
+  align-items: center;
+  padding: .45rem 1rem;
+  border-radius: .85rem;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 10px 26px rgba(9, 20, 34, .2);
+}
+.brand-pill-light img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
