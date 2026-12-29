@@ -103,7 +103,29 @@ async function apiRequest(path, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 
-// --- Tab Switching ---
+// --- Mobile Sidebar Drawer & Tab Switching ---
+const adminSidebar = document.getElementById('adminSidebar');
+const adminSidebarBackdrop = document.getElementById('adminSidebarBackdrop');
+const toggleAdminSidebarBtn = document.getElementById('toggleAdminSidebar');
+const closeAdminSidebarBtn = document.getElementById('closeAdminSidebar');
+const activeSectionTitleEl = document.getElementById('activeSectionTitle');
+
+function setSidebarOpen(open) {
+  if (!adminSidebar || !adminSidebarBackdrop) return;
+  adminSidebar.classList.toggle('is-open', open);
+  adminSidebarBackdrop.hidden = !open;
+}
+
+if (toggleAdminSidebarBtn) {
+  toggleAdminSidebarBtn.addEventListener('click', () => setSidebarOpen(true));
+}
+if (closeAdminSidebarBtn) {
+  closeAdminSidebarBtn.addEventListener('click', () => setSidebarOpen(false));
+}
+if (adminSidebarBackdrop) {
+  adminSidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+}
+
 document.querySelectorAll('.admin-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     const target = tab.dataset.tab;
@@ -113,6 +135,11 @@ document.querySelectorAll('.admin-tab').forEach(tab => {
       panel.hidden = !active;
       panel.classList.toggle('is-active', active);
     });
+    if (activeSectionTitleEl) {
+      const labelEl = tab.querySelector('span');
+      if (labelEl) activeSectionTitleEl.textContent = labelEl.textContent.trim();
+    }
+    setSidebarOpen(false);
   });
 });
 
@@ -1067,10 +1094,12 @@ document.getElementById('resetPartner').addEventListener('click', () => {
 });
 
 // Logout
-document.getElementById('logoutAdmin').addEventListener('click', () => {
-  sessionStorage.removeItem(AUTH_KEY);
-  sessionStorage.removeItem('flatwale-admin-user');
-  window.location.replace('admin-login.html');
+document.querySelectorAll('.js-logout-admin').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sessionStorage.removeItem(AUTH_KEY);
+    sessionStorage.removeItem('flatwale-admin-user');
+    window.location.replace('admin-login.html');
+  });
 });
 
 // Initial load
