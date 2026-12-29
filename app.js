@@ -1179,7 +1179,7 @@ function renderFeaturedProperties(filter = 'all') {
   const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
   const featuredList = pool.filter(p => p.featured);
   const nonFeatured = pool.filter(p => !p.featured);
-  const listToShow = [...featuredList, ...nonFeatured].slice(0, 4);
+  const listToShow = [...featuredList, ...nonFeatured];
   featured.innerHTML = listToShow.map(propertyCard).join('');
 }
 
