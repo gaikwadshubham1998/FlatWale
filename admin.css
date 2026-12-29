@@ -1205,3 +1205,110 @@ body.admin-login-page {
   border-radius: .95rem;
   display: block;
 }
+
+/* =========================================================
+   WEBSITE COLOR THEME STUDIO
+   ========================================================= */
+.theme-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .65rem;
+}
+.theme-preset-btn {
+  text-align: left;
+  padding: .75rem;
+  border-radius: .9rem;
+  border: 1.5px solid #dbe3ec;
+  background: #fff;
+  cursor: pointer;
+  transition: all .16s ease;
+}
+.theme-preset-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.preset-swatches {
+  display: flex;
+  gap: .3rem;
+  margin-bottom: .45rem;
+}
+.preset-swatches i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .12);
+  display: inline-block;
+}
+.theme-preset-btn strong {
+  display: block;
+  font-size: .8rem;
+  color: var(--primary);
+}
+.color-picker-box {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem .65rem;
+  border: 1.5px solid #dbe3ec;
+  border-radius: .75rem;
+  background: #fff;
+}
+.color-picker-box input[type="color"] {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: .5rem;
+  cursor: pointer;
+  background: transparent;
+}
+.color-picker-box code {
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.theme-live-preview {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.tlp-nav {
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-weight: 800;
+}
+.tlp-nav button {
+  border: 0;
+  border-radius: 999px;
+  padding: .45rem 1rem;
+  font-size: .8rem;
+  font-weight: 800;
+}
+.tlp-body {
+  padding: 1.5rem 1.25rem;
+}
+.tlp-body small {
+  display: block;
+  font-weight: 800;
+  letter-spacing: .08em;
+  margin-bottom: .3rem;
+}
+.tlp-body h3 {
+  margin: 0 0 .4rem;
+  font-weight: 800;
+}
+.tlp-body p {
+  margin: 0 0 .9rem;
+  color: #475467;
+  font-size: .9rem;
+}
+.tlp-badge {
+  display: inline-block;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+}

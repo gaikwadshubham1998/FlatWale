@@ -573,6 +573,10 @@ async function loadSettings() {
     document.getElementById('setAboutStat2Lbl').value = s.aboutStat2Label || '';
     document.getElementById('setAboutStat3Val').value = s.aboutStat3Value || '';
     document.getElementById('setAboutStat3Lbl').value = s.aboutStat3Label || '';
+    document.getElementById('setThemePrimary').value = s.themePrimary || '#10243a';
+    document.getElementById('setThemeAccent').value = s.themeAccent || '#c8a66a';
+    document.getElementById('setThemeSurface').value = s.themeSurface || '#f5f3ee';
+    refreshThemePreview();
     refreshAdminMapPreview();
   } catch (error) {
     console.warn(error);
@@ -641,6 +645,53 @@ document.getElementById('contactSettingsForm').addEventListener('submit', e => {
     officeAddress: document.getElementById('setAddress').value.trim(),
     mapEmbedUrl: document.getElementById('setMapUrl').value.trim()
   }, 'Contact details & Google Map saved.');
+});
+
+// --- Theme Studio ---
+function refreshThemePreview() {
+  const p = document.getElementById('setThemePrimary').value;
+  const a = document.getElementById('setThemeAccent').value;
+  const s = document.getElementById('setThemeSurface').value;
+  document.getElementById('themePrimaryHex').textContent = p;
+  document.getElementById('themeAccentHex').textContent = a;
+  document.getElementById('themeSurfaceHex').textContent = s;
+  document.getElementById('tlpNav').style.background = p;
+  document.getElementById('tlpBtn').style.background = a;
+  document.getElementById('tlpBtn').style.color = p;
+  document.getElementById('tlpBody').style.background = s;
+  document.getElementById('tlpEyebrow').style.color = a;
+  document.getElementById('tlpTitle').style.color = p;
+  document.getElementById('tlpBadge').style.background = p;
+  document.getElementById('tlpBadge').style.color = a;
+}
+
+['setThemePrimary', 'setThemeAccent', 'setThemeSurface'].forEach(id => {
+  document.getElementById(id).addEventListener('input', refreshThemePreview);
+});
+
+document.getElementById('themePresetsGrid').addEventListener('click', e => {
+  const btn = e.target.closest('[data-primary]');
+  if (!btn) return;
+  document.getElementById('setThemePrimary').value = btn.dataset.primary;
+  document.getElementById('setThemeAccent').value = btn.dataset.accent;
+  document.getElementById('setThemeSurface').value = btn.dataset.surface;
+  refreshThemePreview();
+});
+
+document.getElementById('resetThemeDefaultBtn').addEventListener('click', () => {
+  document.getElementById('setThemePrimary').value = '#10243a';
+  document.getElementById('setThemeAccent').value = '#c8a66a';
+  document.getElementById('setThemeSurface').value = '#f5f3ee';
+  refreshThemePreview();
+});
+
+document.getElementById('themeSettingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  saveMergedSettings({
+    themePrimary: document.getElementById('setThemePrimary').value,
+    themeAccent: document.getElementById('setThemeAccent').value,
+    themeSurface: document.getElementById('setThemeSurface').value
+  }, 'Website color theme saved! Refresh customer pages to see the new palette.');
 });
 
 // Shared modal close handlers for Hero, Article, Testimonial, Partner modals

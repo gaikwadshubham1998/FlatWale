@@ -22,6 +22,7 @@
         <button type="button" class="admin-tab" data-tab="hero" title="Edit homepage hero text, video & slides"><i class="bi bi-house-heart"></i><span>Hero &amp; Home</span></button>
         <button type="button" class="admin-tab" data-tab="about" title="Edit About Us page story, image & stats"><i class="bi bi-info-circle"></i><span>About Page</span></button>
         <button type="button" class="admin-tab" data-tab="contact" title="Edit Phone, WhatsApp, Office Hours & Google Map"><i class="bi bi-geo-alt"></i><span>Contact &amp; Map</span></button>
+        <button type="button" class="admin-tab" data-tab="theme" title="Customize website color theme & presets"><i class="bi bi-palette"></i><span>Theme</span></button>
         <button type="button" class="admin-tab" data-tab="content" title="Publish blogs and manage client reviews"><i class="bi bi-journal-richtext"></i><span>Blogs &amp; Reviews</span></button>
         <button type="button" class="admin-tab" data-tab="partners" title="Manage developer and home loan bank logos"><i class="bi bi-award"></i><span>Builders &amp; Banks</span></button>
       </nav>
@@ -381,6 +382,81 @@
           <div class="admin-list-panel">
             <div class="admin-list-heading"><div><span>Live preview</span><h2>Google Map Preview</h2></div></div>
             <div id="adminMapPreview" class="admin-map-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: WEBSITE COLOR THEME -->
+    <section class="admin-panel-view" data-panel="theme" hidden>
+      <div class="admin-drive-banner">
+        <i class="bi bi-palette"></i>
+        <div>
+          <strong>Website Color Theme Studio</strong>
+          <span>Choose a curated luxury palette or pick custom brand colors. Changes update the entire customer website immediately after saving.</span>
+        </div>
+      </div>
+      <div class="row g-4 align-items-start">
+        <div class="col-xl-6">
+          <form class="admin-form" id="themeSettingsForm">
+            <div class="admin-form-heading">
+              <div><span>Brand palette</span><h2>Color Theme &amp; Presets <span class="admin-tip" data-tooltip="Primary controls Navbar, Headings & Dark Cards. Accent controls Buttons & Gold Highlights. Surface controls Light Sections.">?</span></h2></div>
+              <button type="button" class="btn btn-outline-brand" id="resetThemeDefaultBtn">Reset Default</button>
+            </div>
+            <label class="mb-2">1-Click Luxury Presets</label>
+            <div class="theme-presets-grid mb-4" id="themePresetsGrid">
+              <button type="button" class="theme-preset-btn" data-primary="#10243a" data-accent="#c8a66a" data-surface="#f5f3ee">
+                <span class="preset-swatches"><i style="background:#10243a"></i><i style="background:#c8a66a"></i><i style="background:#f5f3ee"></i></span>
+                <strong>Royal Navy &amp; Gold</strong>
+              </button>
+              <button type="button" class="theme-preset-btn" data-primary="#0b2e26" data-accent="#d4af37" data-surface="#f2f6f4">
+                <span class="preset-swatches"><i style="background:#0b2e26"></i><i style="background:#d4af37"></i><i style="background:#f2f6f4"></i></span>
+                <strong>Emerald &amp; Champagne</strong>
+              </button>
+              <button type="button" class="theme-preset-btn" data-primary="#18181b" data-accent="#e0a96d" data-surface="#f7f4f2">
+                <span class="preset-swatches"><i style="background:#18181b"></i><i style="background:#e0a96d"></i><i style="background:#f7f4f2"></i></span>
+                <strong>Obsidian &amp; Rose Gold</strong>
+              </button>
+              <button type="button" class="theme-preset-btn" data-primary="#172554" data-accent="#38bdf8" data-surface="#f1f5f9">
+                <span class="preset-swatches"><i style="background:#172554"></i><i style="background:#38bdf8"></i><i style="background:#f1f5f9"></i></span>
+                <strong>Sapphire &amp; Sky</strong>
+              </button>
+              <button type="button" class="theme-preset-btn" data-primary="#3b0d18" data-accent="#d9a441" data-surface="#faf5f0">
+                <span class="preset-swatches"><i style="background:#3b0d18"></i><i style="background:#d9a441"></i><i style="background:#faf5f0"></i></span>
+                <strong>Burgundy &amp; Ivory</strong>
+              </button>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <label for="setThemePrimary">Primary Color</label>
+                <div class="color-picker-box"><input type="color" id="setThemePrimary" value="#10243a"><code id="themePrimaryHex">#10243a</code></div>
+              </div>
+              <div class="col-sm-4">
+                <label for="setThemeAccent">Accent Color</label>
+                <div class="color-picker-box"><input type="color" id="setThemeAccent" value="#c8a66a"><code id="themeAccentHex">#c8a66a</code></div>
+              </div>
+              <div class="col-sm-4">
+                <label for="setThemeSurface">Light Surface</label>
+                <div class="color-picker-box"><input type="color" id="setThemeSurface" value="#f5f3ee"><code id="themeSurfaceHex">#f5f3ee</code></div>
+              </div>
+              <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-accent"><i class="bi bi-save"></i> Save Color Theme</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-xl-6">
+          <div class="admin-list-panel">
+            <div class="admin-list-heading"><div><span>Live preview</span><h2>Theme Preview</h2></div></div>
+            <div class="theme-live-preview" id="themeLivePreview">
+              <div class="tlp-nav" id="tlpNav"><span>FLATWALE</span><button type="button" id="tlpBtn">Explore Flats</button></div>
+              <div class="tlp-body" id="tlpBody">
+                <small id="tlpEyebrow">VERIFIED PUNE FLATS</small>
+                <h3 id="tlpTitle">Find Your Perfect Home</h3>
+                <p>Sample preview of your navbar, buttons, accents, and light section background.</p>
+                <span class="tlp-badge" id="tlpBadge">RERA Verified · Zero Brokerage</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

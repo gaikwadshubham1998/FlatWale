@@ -49,6 +49,11 @@ public class SiteSettings {
     private String aboutStat3Value;
     private String aboutStat3Label;
 
+    // Website Color Theme
+    private String themePrimary;
+    private String themeAccent;
+    private String themeSurface;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getWhatsappNumber() { return whatsappNumber; }
@@ -106,4 +111,11 @@ public class SiteSettings {
     public void setAboutStat3Value(String aboutStat3Value) { this.aboutStat3Value = aboutStat3Value; }
     public String getAboutStat3Label() { return aboutStat3Label; }
     public void setAboutStat3Label(String aboutStat3Label) { this.aboutStat3Label = aboutStat3Label; }
+
+    public String getThemePrimary() { return themePrimary; }
+    public void setThemePrimary(String themePrimary) { this.themePrimary = themePrimary; }
+    public String getThemeAccent() { return themeAccent; }
+    public void setThemeAccent(String themeAccent) { this.themeAccent = themeAccent; }
+    public String getThemeSurface() { return themeSurface; }
+    public void setThemeSurface(String themeSurface) { this.themeSurface = themeSurface; }
 }

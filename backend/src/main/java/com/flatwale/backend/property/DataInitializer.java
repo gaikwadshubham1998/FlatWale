@@ -413,6 +413,12 @@ public class DataInitializer implements CommandLineRunner {
                 s.setAboutStat3Label("Pune Localities");
                 changed = true;
             }
+            if (s.getThemePrimary() == null || s.getThemePrimary().isBlank()) {
+                s.setThemePrimary("#10243a");
+                s.setThemeAccent("#c8a66a");
+                s.setThemeSurface("#f5f3ee");
+                changed = true;
+            }
             if (changed) siteSettingsRepository.save(s);
             return;
         }
@@ -445,6 +451,9 @@ public class DataInitializer implements CommandLineRunner {
         s.setAboutStat2Label("Experts");
         s.setAboutStat3Value("12");
         s.setAboutStat3Label("Pune Localities");
+        s.setThemePrimary("#10243a");
+        s.setThemeAccent("#c8a66a");
+        s.setThemeSurface("#f5f3ee");
         siteSettingsRepository.save(s);
     }
 }

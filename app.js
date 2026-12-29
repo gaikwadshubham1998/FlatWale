@@ -461,7 +461,34 @@ function normalizeMapEmbedUrl(raw) {
   return `https://maps.google.com/maps?q=${encodeURIComponent(val)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 }
 
+function mixHexColor(hex, whiteRatio) {
+  const clean = (hex || '').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '';
+  const r = Math.round(parseInt(clean.slice(0, 2), 16) * (1 - whiteRatio) + 255 * whiteRatio);
+  const g = Math.round(parseInt(clean.slice(2, 4), 16) * (1 - whiteRatio) + 255 * whiteRatio);
+  const b = Math.round(parseInt(clean.slice(4, 6), 16) * (1 - whiteRatio) + 255 * whiteRatio);
+  return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function applySiteTheme() {
+  const root = document.documentElement;
+  if (siteSettings.themePrimary) {
+    root.style.setProperty('--primary', siteSettings.themePrimary);
+    const soft = mixHexColor(siteSettings.themePrimary, 0.12);
+    if (soft) root.style.setProperty('--primary-soft', soft);
+  }
+  if (siteSettings.themeAccent) {
+    root.style.setProperty('--accent', siteSettings.themeAccent);
+    const light = mixHexColor(siteSettings.themeAccent, 0.55);
+    if (light) root.style.setProperty('--accent-light', light);
+  }
+  if (siteSettings.themeSurface) {
+    root.style.setProperty('--cream', siteSettings.themeSurface);
+  }
+}
+
 function initSiteSettingsUI() {
+  applySiteTheme();
   const eyebrowEl = document.getElementById('heroEyebrowText');
   const titleEl = document.getElementById('heroMainTitle');
   const subEl = document.getElementById('heroMainSubtitle');
