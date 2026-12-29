@@ -1,0 +1,1186 @@
+const localProperties = [
+  {id:1,title:"Skyline Penthouse",location:"Kharadi, Pune",area:"Kharadi",status:"Ready to Move",bhk:"4 BHK",price:"₹ 12.5 Cr",value:12.5,type:"Penthouse",beds:4,baths:5,sqft:2800,carpetArea:2184,image:"assets/properties/penthouse.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"Featured",possession:"Ready",builderName:"Panchshil Realty",reraId:"P52100040001",facing:"East Facing",floorInfo:"21st of 22 Floors",parking:"3 Covered",furnishing:"Designer Furnished",featured:true,usps:["Private Sky Terrace & Jacuzzi","Corner Flat · 3-Side Open View","5 mins from EON IT Park","Zero Brokerage Direct Deal"],description:"An expansive Kharadi penthouse with panoramic city views, refined interiors and a private terrace.",amenities:["Private terrace","Clubhouse","Power backup","Covered parking"]},
+  {id:2,title:"Baner Hillside Villa",location:"Baner, Pune",area:"Baner",status:"Ready to Move",bhk:"5 BHK",price:"₹ 8.2 Cr",value:8.2,type:"Villa",beds:5,baths:6,sqft:4200,carpetArea:3276,image:"assets/properties/villa.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"New",possession:"Ready",builderName:"Kolte-Patil",reraId:"P52100040002",facing:"North-East Facing",floorInfo:"G + 2 Independent",parking:"3 Covered",furnishing:"Semi-Furnished",featured:true,usps:["Private Landscaped Lawn","100% Vastu Compliant","Hillside Scenic Views","Gated 24x7 Security"],description:"A serene Baner villa with hillside views, spacious interiors and a private garden.",amenities:["Private garden","Car parking","Power backup","Security"]},
+  {id:3,title:"The Glass House",location:"Viman Nagar, Pune",area:"Viman Nagar",status:"Ready to Move",bhk:"3 BHK",price:"₹ 6.8 Cr",value:6.8,type:"House",beds:3,baths:4,sqft:2200,carpetArea:1716,image:"assets/properties/glass-house.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"Exclusive",possession:"Ready",builderName:"K Raheja Corp",reraId:"P52100040003",facing:"East Facing",floorInfo:"12th of 18 Floors",parking:"2 Covered",furnishing:"Fully Furnished",featured:true,usps:["Double-Height Living Room","10 mins from Pune Airport","Smart Home Automation","Italian Marble Flooring"],description:"A modern Viman Nagar residence with open-plan living and seamless indoor-outdoor spaces.",amenities:["Private garden","Car parking","Power backup","Security"]},
+  {id:4,title:"Kalyani Nagar Mansion",location:"Kalyani Nagar, Pune",area:"Kalyani Nagar",status:"Ready to Move",bhk:"6 BHK",price:"₹ 15.0 Cr",value:15,type:"Villa",beds:6,baths:7,sqft:5500,carpetArea:4290,image:"assets/properties/mansion.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"Premium",possession:"Ready",builderName:"Lodha",reraId:"P52100040004",facing:"East Facing",floorInfo:"Independent Bungalow",parking:"4 Covered",furnishing:"Designer Furnished",featured:true,usps:["Ultra-Prime Kalyani Nagar Address","Private Swimming Pool","Home Theatre & Gym","Clear Title & OC Received"],description:"A premium Kalyani Nagar mansion with elegant interiors, landscaped gardens and generous living areas.",amenities:["Private garden","Car parking","Power backup","Security"]}
+];
+
+const DEFAULT_PROPERTY_VIDEO = 'https://www.youtube.com/watch?v=TrMbWc3s7DU';
+const LOCAL_PROPERTY_IMAGES = [
+  'assets/properties/penthouse.jpg',
+  'assets/properties/villa.jpg',
+  'assets/properties/glass-house.jpg',
+  'assets/properties/mansion.jpg',
+  'assets/properties/apartment.jpg',
+  'assets/properties/skyview.jpg',
+  'assets/properties/garden-home.jpg',
+  'assets/properties/studio.jpg',
+  'assets/properties/marina.jpg',
+  'assets/properties/clubhouse.jpg'
+];
+
+const localBuilders = [
+  {name:"Panchshil",domain:"panchshil.com",tagline:"Iconic developments"},
+  {name:"Godrej Properties",logo:"https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.godrejproperties.com&sz=128",tagline:"Trusted legacy"},
+  {name:"Kolte-Patil",domain:"koltepatil.com",tagline:"Modern communities"},
+  {name:"Lodha",logo:"https://www.lodhagroup.com/sites/default/files/projects/logo/Lodha-Logo_0.svg",tagline:"Global standards"},
+  {name:"VTP Realty",domain:"vtprealty.in",tagline:"Future-ready homes"},
+  {name:"K Raheja Corp",domain:"krahejacorp.com",tagline:"Premium addresses"},
+  {name:"Rohan Builders",domain:"rohanbuilders.com",tagline:"Quality living"}
+];
+
+const localBankPartners = [
+  {name:"HDFC Bank",domain:"hdfcbank.com",tagline:"Home loans"},
+  {name:"State Bank of India",domain:"onlinesbi.sbi",tagline:"Home financing"},
+  {name:"ICICI Bank",domain:"icicibank.com",tagline:"Home loans"},
+  {name:"Axis Bank",domain:"axisbank.com",tagline:"Housing finance"},
+  {name:"Kotak Mahindra Bank",domain:"kotak.com",tagline:"Home loans"},
+  {name:"Bank of Baroda",domain:"bankofbaroda.in",tagline:"Housing loans"},
+  {name:"Punjab National Bank",logo:"https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.pnbindia.in&sz=128",tagline:"Home finance"}
+];
+
+const localHeroMedia = [
+  {id:1,tag:"Verified Pune Flats",title:"Homes designed for a better life",caption:"Discover architecturally exceptional flats and residences in Pune's finest neighbourhoods.",detail:"RERA verified · Zero hidden fees",link:"properties.html",linkText:"Explore properties",image:"assets/hero/home.jpg"},
+  {id:2,tag:"Personal property guidance",title:"A trusted team behind every move",caption:"Meet local property specialists who listen, advise and stay with you from site visit to handover.",detail:"Expert advisors in Pune",link:"contact.html",linkText:"Talk to an advisor",image:"assets/hero/sales-team.jpg"},
+  {id:3,tag:"Modern addresses",title:"Exceptional living in prime locations",caption:"Explore beautiful homes near the city's leading work, leisure and lifestyle destinations.",detail:"Prime Pune locations",link:"properties.html",linkText:"Browse locations",image:"assets/hero/city.jpg"},
+  {id:4,tag:"Dedicated sales team",title:"Guidance that feels personal",caption:"From your first shortlist to the final visit, our team makes every property decision clearer.",detail:"From search to handover",link:"contact.html",linkText:"Start your enquiry",image:"assets/hero/team.jpg"}
+];
+
+const localTestimonials = [
+  {name:"Ananya Mehta",role:"Homeowner · Kharadi",quote:"FLATWALE made the entire process seamless. Every USP they showed matched reality and we closed in three weeks.",initials:"AM"},
+  {name:"Rohan Kapoor",role:"Investor · Baner",quote:"The listings are curated beautifully. No spam, only genuine RERA-verified properties.",initials:"RK"},
+  {name:"Neha Sharma",role:"Homeowner · Viman Nagar",quote:"As a first-time buyer, I appreciated the video walkthroughs, patient advice and transparent process.",initials:"NS"}
+];
+
+let articles = window.FLATWALE_ARTICLES || [
+  {id:1,category:'Buying guide',readTime:'7 min read',title:'What to check before buying a premium home in Pune',image:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&auto=format&fit=crop&q=85',intro:'A premium home is a major decision. A clear checklist helps you balance lifestyle, documents and long-term value.',sections:['Start with the location||Look beyond the immediate address. Review commute times, daily conveniences, road access, neighbourhood development and the quality of nearby homes.','Verify ownership and approvals||Confirm the RERA registration, title, sale deed, approved plans and applicable occupancy or completion certificates.']},
+  {id:2,category:'Neighbourhoods',readTime:'5 min read',title:'Why Kharadi continues to attract premium buyers',image:'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&auto=format&fit=crop&q=85',intro:'Kharadi combines strong connectivity with an increasingly complete lifestyle, making it a popular choice for modern home seekers.',sections:['A connected address||Easy access to major employment hubs, the airport corridor and eastern Pune gives residents practical convenience.','Everyday lifestyle||Restaurants, schools, healthcare and retail are increasingly available close to home.']}
+];
+
+let siteSettings = {
+  whatsappNumber: '919876543210',
+  phoneNumber: '+91 98765 43210',
+  contactEmail: 'hello@flatwale.com',
+  officeAddress: 'Premium Realty House, Koregaon Park Annexe, Pune, Maharashtra',
+  heroEyebrow: 'Verified Flats & Residences in Pune',
+  heroTitle: 'Find Your Perfect Home.',
+  heroSubtitle: 'Discover RERA-verified flats with transparent USPs, video walkthroughs, and direct advisor support across Pune\'s prime neighbourhoods.',
+  statProperties: '24+',
+  statClients: '98%',
+  statYears: '10+ Yrs'
+};
+
+window.FLATWALE_CONFIG = window.FLATWALE_CONFIG || {};
+window.FLATWALE_CONFIG.apiBaseUrl = window.FLATWALE_CONFIG.apiBaseUrl || (window.location.protocol.startsWith('http') && window.location.port !== '5500' ? window.location.origin : 'http://localhost:8080');
+const API_BASE = window.FLATWALE_CONFIG.apiBaseUrl;
+
+let properties = window.FLATWALE_PROPERTIES || localProperties;
+let heroMedia = window.FLATWALE_HERO_MEDIA || localHeroMedia;
+let testimonials = window.FLATWALE_TESTIMONIALS || localTestimonials;
+let builders = window.FLATWALE_BUILDERS || localBuilders;
+let bankPartners = window.FLATWALE_BANK_PARTNERS || localBankPartners;
+
+// --- Google Drive & YouTube Helpers ---
+function extractDriveFileId(url) {
+  if (!url) return '';
+  const trimmed = String(url).trim();
+  const patterns = [
+    /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
+    /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/,
+    /drive\.google\.com\/uc\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/,
+    /drive\.google\.com\/thumbnail\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/,
+    /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/
+  ];
+  for (const p of patterns) {
+    const m = trimmed.match(p);
+    if (m && m[1]) return m[1];
+  }
+  return '';
+}
+
+function normalizeImageUrl(url, fallback = 'assets/properties/apartment.jpg') {
+  if (!url) return fallback;
+  const trimmed = String(url).trim();
+  const driveId = extractDriveFileId(trimmed);
+  if (driveId) return `https://lh3.googleusercontent.com/d/${driveId}=w1600`;
+  return trimmed;
+}
+
+function imgFallbackAttr(rawUrl, fallback = 'assets/properties/apartment.jpg') {
+  const driveId = extractDriveFileId(rawUrl);
+  if (!driveId) return `onerror="this.onerror=null;this.src='${fallback}'"`;
+  return `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/thumbnail?id=${driveId}&sz=w1600';}else{this.onerror=null;this.src='${fallback}';}"`;
+}
+
+function extractYoutubeId(url) {
+  if (!url) return '';
+  const trimmed = String(url).trim();
+  if (trimmed.includes('/embed/')) return trimmed.split('/embed/')[1].split(/[?&#]/)[0];
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1).split(/[?&#]/)[0];
+    if (parsed.pathname.startsWith('/shorts/')) return parsed.pathname.split('/shorts/')[1].split(/[?&#]/)[0];
+    if (parsed.pathname.startsWith('/live/')) return parsed.pathname.split('/live/')[1].split(/[?&#]/)[0];
+    return parsed.searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+}
+
+function youtubeEmbedUrl(url) {
+  const id = extractYoutubeId(url || DEFAULT_PROPERTY_VIDEO) || 'TrMbWc3s7DU';
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+}
+
+function youtubeThumbUrl(url) {
+  const id = extractYoutubeId(url);
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
+}
+
+function normalizePropertyMedia(property) {
+  const mainIndex = ((property.id || 1) - 1) % LOCAL_PROPERTY_IMAGES.length;
+  const fallbackImage = LOCAL_PROPERTY_IMAGES[mainIndex];
+  const mainImage = normalizeImageUrl(property.image, fallbackImage);
+  const rawGallery = property.gallery && property.gallery.length
+    ? property.gallery
+    : [mainImage, LOCAL_PROPERTY_IMAGES[(mainIndex + 1) % LOCAL_PROPERTY_IMAGES.length], LOCAL_PROPERTY_IMAGES[(mainIndex + 2) % LOCAL_PROPERTY_IMAGES.length]];
+  const gallery = rawGallery.map(g => normalizeImageUrl(g, fallbackImage));
+  const allVideos = [property.videoUrl, ...(property.videoUrls || [])].filter(Boolean);
+  return {
+    ...property,
+    image: mainImage,
+    gallery,
+    videoUrl: property.videoUrl || DEFAULT_PROPERTY_VIDEO,
+    videoUrls: allVideos.length ? [...new Set(allVideos)] : [DEFAULT_PROPERTY_VIDEO],
+    usps: property.usps && property.usps.length ? property.usps : [
+      'RERA Verified & Clear Title',
+      'Zero Brokerage Direct Deal',
+      `Prime ${property.area} Connectivity`,
+      'High Natural Light & Ventilation'
+    ]
+  };
+}
+
+async function fetchJsonOrFallback(url, fallback) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (Array.isArray(data) && data.length === 0) return fallback;
+    return data;
+  } catch {
+    return fallback;
+  }
+}
+
+async function loadWebsiteData() {
+  const [propsData, heroData, testData, partnersData, articlesData, settingsData] = await Promise.all([
+    fetchJsonOrFallback(`${API_BASE}/api/properties`, localProperties),
+    fetchJsonOrFallback(`${API_BASE}/api/hero-slides`, localHeroMedia),
+    fetchJsonOrFallback(`${API_BASE}/api/testimonials`, localTestimonials),
+    fetchJsonOrFallback(`${API_BASE}/api/partners`, null),
+    fetchJsonOrFallback(`${API_BASE}/api/articles`, articles),
+    fetchJsonOrFallback(`${API_BASE}/api/settings`, siteSettings)
+  ]);
+
+  properties = (Array.isArray(propsData) ? propsData : (propsData.properties || localProperties)).map(normalizePropertyMedia);
+  heroMedia = Array.isArray(heroData) ? heroData : localHeroMedia;
+  testimonials = Array.isArray(testData) ? testData : localTestimonials;
+  if (Array.isArray(partnersData) && partnersData.length) {
+    const b = partnersData.filter(p => (p.category || '').toUpperCase() === 'BUILDER');
+    const bk = partnersData.filter(p => (p.category || '').toUpperCase() === 'BANK');
+    if (b.length) builders = b;
+    if (bk.length) bankPartners = bk;
+  }
+  if (Array.isArray(articlesData) && articlesData.length) {
+    articles = articlesData;
+  }
+  if (settingsData && settingsData.whatsappNumber) {
+    siteSettings = { ...siteSettings, ...settingsData };
+  }
+}
+
+function whatsappUrl(message) {
+  const num = (siteSettings.whatsappNumber || '919876543210').replace(/\D/g, '');
+  return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+}
+
+// --- Shortlist & Compare State ---
+const SHORTLIST_KEY = 'flatwale-shortlist';
+const COMPARE_KEY = 'flatwale-compare';
+
+function getSavedIds(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+}
+function setSavedIds(key, ids) {
+  localStorage.setItem(key, JSON.stringify(ids));
+}
+
+function toggleShortlist(id) {
+  const ids = getSavedIds(SHORTLIST_KEY);
+  const idx = ids.indexOf(id);
+  if (idx >= 0) ids.splice(idx, 1); else ids.push(id);
+  setSavedIds(SHORTLIST_KEY, ids);
+  document.querySelectorAll(`[data-shortlist="${id}"]`).forEach(btn => {
+    const active = ids.includes(id);
+    btn.classList.toggle('is-active', active);
+    btn.innerHTML = `<i class="bi ${active ? 'bi-heart-fill' : 'bi-heart'}"></i>`;
+  });
+}
+
+function toggleCompare(id) {
+  const ids = getSavedIds(COMPARE_KEY);
+  const idx = ids.indexOf(id);
+  if (idx >= 0) {
+    ids.splice(idx, 1);
+  } else {
+    if (ids.length >= 3) {
+      alert('You can compare up to 3 flats at a time.');
+      return;
+    }
+    ids.push(id);
+  }
+  setSavedIds(COMPARE_KEY, ids);
+  document.querySelectorAll(`[data-compare="${id}"]`).forEach(btn => {
+    const active = ids.includes(id);
+    btn.classList.toggle('is-active', active);
+    btn.innerHTML = `<i class="bi ${active ? 'bi-check-square-fill' : 'bi-columns-gap'}"></i> ${active ? 'Added' : 'Compare'}`;
+  });
+  renderCompareBar();
+}
+
+function renderCompareBar() {
+  let bar = document.getElementById('compareFloatBar');
+  const ids = getSavedIds(COMPARE_KEY);
+  const matched = ids.map(id => properties.find(p => p.id === id)).filter(Boolean);
+  if (!matched.length) {
+    if (bar) bar.remove();
+    return;
+  }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'compareFloatBar';
+    bar.className = 'compare-float-bar';
+    document.body.appendChild(bar);
+  }
+  bar.innerHTML = `
+    <div class="compare-float-inner">
+      <div class="compare-float-items">
+        <strong>Compare Flats (${matched.length}/3):</strong>
+        ${matched.map(p => `<span class="compare-chip">${p.title} <button type="button" onclick="toggleCompare(${p.id})" aria-label="Remove">&times;</button></span>`).join('')}
+      </div>
+      <div class="compare-float-actions">
+        <button type="button" class="btn btn-accent btn-sm" id="openCompareModalBtn">Compare Now</button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="clearCompareBtn">Clear</button>
+      </div>
+    </div>`;
+  document.getElementById('clearCompareBtn').onclick = () => {
+    setSavedIds(COMPARE_KEY, []);
+    document.querySelectorAll('[data-compare]').forEach(btn => {
+      btn.classList.remove('is-active');
+      btn.innerHTML = `<i class="bi bi-columns-gap"></i> Compare`;
+    });
+    renderCompareBar();
+  };
+  document.getElementById('openCompareModalBtn').onclick = () => openCompareModal(matched);
+}
+
+function openCompareModal(items) {
+  let modal = document.getElementById('compareModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'compareModal';
+    modal.className = 'fw-modal-backdrop';
+    document.body.appendChild(modal);
+  }
+  const pricePerSqft = p => p.sqft ? `₹ ${Math.round((p.value * 10000000) / p.sqft).toLocaleString('en-IN')}/sq.ft` : '—';
+  modal.innerHTML = `
+    <div class="fw-modal-dialog compare-modal-dialog" role="dialog" aria-modal="true" aria-label="Compare Flats">
+      <div class="fw-modal-head">
+        <h3>Side-by-Side Flat Comparison</h3>
+        <button type="button" class="fw-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              ${items.map(p => `<th><img src="${p.image}" alt="${p.title}" ${imgFallbackAttr(p.image)}><div>${p.title}</div><small>${p.location}</small></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td>${items.map(p => `<td><strong>${p.price}</strong></td>`).join('')}</tr>
+            <tr><td>Rate / sq.ft</td>${items.map(p => `<td>${pricePerSqft(p)}</td>`).join('')}</tr>
+            <tr><td>Configuration</td>${items.map(p => `<td>${p.bhk} · ${p.type}</td>`).join('')}</tr>
+            <tr><td>Carpet / Built-up</td>${items.map(p => `<td>${p.carpetArea || Math.round(p.sqft * 0.78)} / ${p.sqft} sq.ft</td>`).join('')}</tr>
+            <tr><td>Status & Possession</td>${items.map(p => `<td>${p.status} (${p.possession || 'Ready'})</td>`).join('')}</tr>
+            <tr><td>Facing & Floor</td>${items.map(p => `<td>${p.facing || 'East Facing'} · ${p.floorInfo || 'Higher Floor'}</td>`).join('')}</tr>
+            <tr><td>Key USPs</td>${items.map(p => `<td><ul class="compare-usp-list">${(p.usps || []).slice(0, 4).map(u => `<li><i class="bi bi-check-circle-fill"></i> ${u}</li>`).join('')}</ul></td>`).join('')}</tr>
+            <tr><td>Action</td>${items.map(p => `<td><a href="property.html?id=${p.id}" class="btn btn-accent btn-sm">View Flat</a></td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  modal.hidden = false;
+  modal.querySelector('.fw-modal-close').onclick = () => { modal.hidden = true; };
+  modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+}
+
+function getAmenities(p) {
+  const defaults = {
+    Penthouse: ["Private terrace", "Clubhouse", "Power backup", "Covered parking"],
+    Villa: ["Private garden", "Car parking", "Power backup", "Security"],
+    House: ["Private garden", "Car parking", "Power backup", "Security"],
+    Apartment: ["Clubhouse", "Gym", "Power backup", "Covered parking"],
+    "Row House": ["Private terrace", "Garden", "Parking", "Security"]
+  };
+  return (p.amenities && p.amenities.length) ? p.amenities : (defaults[p.type] || ["Clubhouse", "Gym", "Power backup", "Covered parking"]);
+}
+
+function formatPricePerSqft(p) {
+  if ((p.listingType && p.listingType !== 'Sell') || !p.value || !p.sqft) return '';
+  const rate = Math.round((p.value * 10000000) / p.sqft);
+  return `₹ ${rate.toLocaleString('en-IN')}/sq.ft`;
+}
+
+function listingBadgeLabel(type) {
+  const t = (type || 'Sell').toLowerCase();
+  if (t === 'rent') return 'For Rent';
+  if (t === 'lease') return 'For Lease';
+  if (t === 'commercial') return 'Commercial';
+  return 'For Sale';
+}
+
+function propertyCard(p) {
+  const shortlisted = getSavedIds(SHORTLIST_KEY).includes(p.id);
+  const compared = getSavedIds(COMPARE_KEY).includes(p.id);
+  const topUsps = (p.usps || []).slice(0, 2);
+  const hasVideo = Boolean(extractYoutubeId(p.videoUrl));
+  const rate = formatPricePerSqft(p);
+  const lType = p.listingType || 'Sell';
+
+  return `
+    <div class="col-md-6 col-xl-4 col-xxl-3">
+      <article class="property-card position-relative">
+        <div class="property-card-media">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" ${imgFallbackAttr(p.image)}>
+          <span class="tag">${p.tag || listingBadgeLabel(lType)}</span>
+          ${hasVideo ? `<span class="video-badge"><i class="bi bi-play-circle-fill"></i> Video Tour</span>` : ''}
+          <button type="button" class="shortlist-btn ${shortlisted ? 'is-active' : ''}" data-shortlist="${p.id}" onclick="event.preventDefault();event.stopPropagation();toggleShortlist(${p.id});" aria-label="Shortlist ${p.title}">
+            <i class="bi ${shortlisted ? 'bi-heart-fill' : 'bi-heart'}"></i>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="property-labels">
+            <span class="listing-pill listing-${lType.toLowerCase()}">${listingBadgeLabel(lType)}</span>
+            <span>${p.status}</span>
+            <span>${p.bhk}</span>
+            ${p.reraId && lType === 'Sell' ? `<span class="rera-pill"><i class="bi bi-patch-check-fill"></i> RERA</span>` : ''}
+          </div>
+          <h3>${p.title}</h3>
+          <div class="location"><i class="bi bi-geo-alt-fill"></i> ${p.location}</div>
+          <div class="price-row">
+            <div class="price">${p.price}</div>
+            ${rate ? `<span class="price-sqft">${rate}</span>` : ''}
+          </div>
+          ${topUsps.length ? `
+            <div class="card-usps">
+              ${topUsps.map(u => `<span><i class="bi bi-stars"></i> ${u}</span>`).join('')}
+            </div>` : ''}
+          <div class="features">
+            <span><i class="bi bi-door-open"></i> ${p.beds} Beds</span>
+            <span><i class="bi bi-droplet"></i> ${p.baths} Baths</span>
+            <span><i class="bi bi-rulers"></i> ${p.carpetArea || p.sqft} sq.ft</span>
+          </div>
+          <div class="card-bottom-bar">
+            <button type="button" class="compare-btn ${compared ? 'is-active' : ''}" data-compare="${p.id}" onclick="event.preventDefault();event.stopPropagation();toggleCompare(${p.id});">
+              <i class="bi ${compared ? 'bi-check-square-fill' : 'bi-columns-gap'}"></i> ${compared ? 'Added' : 'Compare'}
+            </button>
+            <a href="property.html?id=${p.id}" class="view-flat-link">View USPs <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <a class="card-link" href="property.html?id=${p.id}" aria-label="View ${p.title}"></a>
+      </article>
+    </div>`;
+}
+
+function addWhatsappButton() {
+  const phone = siteSettings.phoneNumber || '+919876543210';
+  const callLink = document.createElement('a');
+  callLink.className = 'call-float';
+  callLink.href = `tel:${phone.replace(/\s+/g, '')}`;
+  callLink.setAttribute('aria-label', 'Call FLATWALE');
+  callLink.innerHTML = '<i class="bi bi-telephone-fill"></i>';
+  document.body.appendChild(callLink);
+
+  const link = document.createElement('a');
+  link.className = 'whatsapp-float';
+  link.href = whatsappUrl('Hello FLATWALE, I would like to enquire about a flat.');
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.setAttribute('aria-label', 'Chat with FLATWALE on WhatsApp');
+  link.innerHTML = '<i class="bi bi-whatsapp"></i>';
+  document.body.appendChild(link);
+}
+
+function initSiteSettingsUI() {
+  const eyebrowEl = document.getElementById('heroEyebrowText');
+  const titleEl = document.getElementById('heroMainTitle');
+  const subEl = document.getElementById('heroMainSubtitle');
+  const statProps = document.getElementById('statPropertiesVal');
+  const statClients = document.getElementById('statClientsVal');
+  const statYears = document.getElementById('statYearsVal');
+  if (eyebrowEl && siteSettings.heroEyebrow) eyebrowEl.innerHTML = `<i class="bi bi-stars"></i> ${siteSettings.heroEyebrow}`;
+  if (titleEl && siteSettings.heroTitle) {
+    const words = siteSettings.heroTitle.split(' ');
+    const last = words.pop();
+    titleEl.innerHTML = `${words.join(' ')}<br><span>${last}</span>`;
+  }
+  if (subEl && siteSettings.heroSubtitle) subEl.textContent = siteSettings.heroSubtitle;
+  if (statProps && siteSettings.statProperties) statProps.textContent = siteSettings.statProperties;
+  if (statClients && siteSettings.statClients) statClients.textContent = siteSettings.statClients;
+  if (statYears && siteSettings.statYears) statYears.textContent = siteSettings.statYears;
+}
+
+function initLocationShowcase() {
+  const container = document.getElementById('locationShowcase');
+  if (!container) return;
+  const areas = [...new Set(properties.map(p => p.area))];
+  container.innerHTML = areas.slice(0, 8).map(area => {
+    const matches = properties.filter(p => p.area === area);
+    const property = matches[0];
+    return `
+      <div class="col-6 col-md-4 col-lg-3">
+        <a class="location-card" href="properties.html?location=${encodeURIComponent(area)}">
+          <img src="${property.image}" alt="${area} properties" loading="lazy" ${imgFallbackAttr(property.image)}>
+          <div>
+            <span>${matches.length} ${matches.length === 1 ? 'property' : 'properties'}</span>
+            <h3>${area}</h3>
+            <p>Explore flats <i class="bi bi-arrow-right"></i></p>
+          </div>
+        </a>
+      </div>`;
+  }).join('');
+}
+
+function initTestimonials() {
+  const container = document.getElementById('testimonialGrid');
+  if (!container) return;
+  container.innerHTML = testimonials.map(item => `
+    <div class="col-md-6 col-lg-4">
+      <article class="testimonial">
+        <div class="testimonial-top">
+          <span class="testimonial-avatar">${item.initials || item.name.split(' ').map(w => w[0]).slice(0, 2).join('')}</span>
+          <span class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</span>
+        </div>
+        <i class="bi bi-quote"></i>
+        <p>${item.quote}</p>
+        <div><strong>${item.name}</strong><small>${item.role}</small></div>
+      </article>
+    </div>`).join('');
+}
+
+function initBuilders() {
+  const track = document.getElementById('builderTrack');
+  if (!track) return;
+  const cards = builders.map(b => {
+    const logo = b.logo ? normalizeImageUrl(b.logo, '') : (b.domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(b.domain)}&sz=128` : '');
+    const fallback = b.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+    return `
+      <div class="builder-logo" title="${b.name}">
+        <span class="builder-logo-frame">
+          ${logo ? `<img src="${logo}" alt="${b.name} logo" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ''}
+          <span class="builder-logo-fallback" ${logo ? 'hidden' : ''}>${fallback}</span>
+        </span>
+        <span class="builder-name">${b.name}<small>${b.tagline || 'Premium developer'}</small></span>
+      </div>`;
+  }).join('');
+  track.innerHTML = `<div class="builder-track-group">${cards}</div><div class="builder-track-group" aria-hidden="true">${cards}</div>`;
+}
+
+function initBankPartners() {
+  const track = document.getElementById('bankTrack');
+  if (!track) return;
+  const cards = bankPartners.map(bank => {
+    const logo = bank.logo ? normalizeImageUrl(bank.logo, '') : `https://www.google.com/s2/favicons?domain=${encodeURIComponent(bank.domain)}&sz=128`;
+    const fallback = bank.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+    return `
+      <div class="bank-logo" title="${bank.name}">
+        <span class="bank-logo-frame">
+          <img src="${logo}" alt="${bank.name} logo" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="bank-logo-fallback" hidden>${fallback}</span>
+        </span>
+        <span class="bank-name">${bank.name}<small>${bank.tagline || 'Home loan partner'}</small></span>
+      </div>`;
+  }).join('');
+  track.innerHTML = `<div class="bank-track-group">${cards}</div><div class="bank-track-group" aria-hidden="true">${cards}</div>`;
+}
+
+function formatIndianCurrency(value) {
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(value));
+}
+
+function initEmiCalculator(defaultLoan = 5000000) {
+  const form = document.getElementById('emiCalculator');
+  if (!form) return;
+  const loan = document.getElementById('emiLoan');
+  const rate = document.getElementById('emiRate');
+  const tenure = document.getElementById('emiTenure');
+  if (defaultLoan && loan) loan.value = defaultLoan;
+  const calculate = () => {
+    const principal = Math.max(0, Number(loan.value) || 0);
+    const annualRate = Math.max(0, Number(rate.value) || 0);
+    const months = Math.max(1, Number(tenure.value) || 1) * 12;
+    const monthlyRate = annualRate / 12 / 100;
+    const emi = monthlyRate === 0
+      ? principal / months
+      : principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+    const total = emi * months;
+    const interest = Math.max(0, total - principal);
+    document.getElementById('emiMonthly').textContent = formatIndianCurrency(emi);
+    document.getElementById('emiPrincipal').textContent = formatIndianCurrency(principal);
+    document.getElementById('emiInterest').textContent = formatIndianCurrency(interest);
+    document.getElementById('emiTotal').textContent = formatIndianCurrency(total);
+  };
+  [loan, rate, tenure].forEach(input => input.addEventListener('input', calculate));
+  calculate();
+}
+
+function initHeroSlider() {
+  const slider = document.getElementById('heroSlider');
+  if (!slider) return;
+  const slides = document.getElementById('heroSlides');
+  const dots = document.getElementById('heroDots');
+  slides.innerHTML = heroMedia.map((p, index) => {
+    const img = normalizeImageUrl(p.image, 'assets/hero/home.jpg');
+    return `
+      <article class="hero-slide ${index === 0 ? 'is-active' : ''}" data-slide="${index}">
+        <img src="${img}" alt="${p.title}" ${imgFallbackAttr(p.image, 'assets/hero/home.jpg')}>
+        <div class="hero-slide-shade"></div>
+      </article>`;
+  }).join('');
+  dots.innerHTML = heroMedia.map((_, index) => `<button type="button" data-dot="${index}" aria-label="Slide ${index + 1}" class="${index === 0 ? 'is-active' : ''}"></button>`).join('');
+  let current = 0;
+  let timer;
+  const show = index => {
+    current = (index + heroMedia.length) % heroMedia.length;
+    slides.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('is-active', i === current));
+    dots.querySelectorAll('button').forEach((d, i) => d.classList.toggle('is-active', i === current));
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => show(current + 1), 5500); };
+  document.getElementById('heroPrev').addEventListener('click', () => { show(current - 1); restart(); });
+  document.getElementById('heroNext').addEventListener('click', () => { show(current + 1); restart(); });
+  dots.addEventListener('click', e => { const d = e.target.closest('[data-dot]'); if (d) { show(Number(d.dataset.dot)); restart(); } });
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', restart);
+  restart();
+}
+
+function initHeroLocations() {
+  const select = document.getElementById('heroLocation');
+  if (!select) return;
+  [...new Set(properties.map(p => p.area))].sort().forEach(area => {
+    const opt = document.createElement('option');
+    opt.value = area; opt.textContent = area; select.appendChild(opt);
+  });
+}
+
+function initHeroSearchTabs() {
+  const tabs = document.querySelectorAll('[data-search-tab]');
+  const form = document.getElementById('propertySearch');
+  if (!tabs.length || !form) return;
+  const listingInput = document.getElementById('heroListingTypeInput');
+  const statusInput = document.getElementById('heroStatusInput');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.toggle('is-active', t === tab));
+      const mode = tab.dataset.searchTab;
+      if (mode === 'all') {
+        if (listingInput) listingInput.value = 'all';
+        if (statusInput) statusInput.value = 'all';
+      } else if (mode === 'buy') {
+        if (listingInput) listingInput.value = 'Sell';
+        if (statusInput) statusInput.value = 'all';
+      } else if (mode === 'rent') {
+        if (listingInput) listingInput.value = 'Rent';
+        if (statusInput) statusInput.value = 'all';
+      } else if (mode === 'lease') {
+        if (listingInput) listingInput.value = 'Lease';
+        if (statusInput) statusInput.value = 'all';
+      } else if (mode === 'launch') {
+        if (listingInput) listingInput.value = 'all';
+        if (statusInput) statusInput.value = 'New Launch';
+      }
+    });
+  });
+}
+
+function setActiveNav() {
+  const page = document.body.dataset.page;
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href').startsWith(page === 'home' ? 'index' : page)) link.classList.add('active');
+  });
+}
+
+function initListings() {
+  const grid = document.getElementById('listingGrid');
+  if (!grid) return;
+  const location = document.getElementById('locationFilter');
+  const listingTypeEl = document.getElementById('listingTypeFilter');
+  const keyword = document.getElementById('keywordFilter');
+  const sortEl = document.getElementById('sortFilter');
+  const params = new URLSearchParams(window.location.search);
+
+  [...new Set(properties.map(p => p.area))].sort().forEach(area => {
+    const opt = document.createElement('option'); opt.value = area; opt.textContent = area; location.appendChild(opt);
+  });
+
+  const setIfValid = (el, val) => { if (el && val && [...el.options].some(o => o.value === val)) el.value = val; };
+  setIfValid(listingTypeEl, params.get('listingType'));
+  setIfValid(location, params.get('location'));
+  setIfValid(document.getElementById('typeFilter'), params.get('type'));
+  setIfValid(document.getElementById('budgetFilter'), params.get('budget'));
+  setIfValid(document.getElementById('statusFilter'), params.get('status'));
+  setIfValid(document.getElementById('bhkFilter'), params.get('bhk'));
+  if (params.get('keyword')) keyword.value = params.get('keyword');
+
+  const render = () => {
+    const listingVal = listingTypeEl ? listingTypeEl.value : 'all';
+    const locVal = location.value;
+    const typeVal = document.getElementById('typeFilter').value;
+    const budgetVal = document.getElementById('budgetFilter').value;
+    const statusVal = document.getElementById('statusFilter').value;
+    const bhkVal = document.getElementById('bhkFilter').value;
+    const kwVal = keyword.value.trim().toLowerCase();
+    const sortVal = sortEl ? sortEl.value : 'featured';
+
+    let filtered = properties.filter(p =>
+      (listingVal === 'all' || (p.listingType || 'Sell') === listingVal) &&
+      (locVal === 'all' || p.area === locVal) &&
+      (typeVal === 'all' || p.type === typeVal) &&
+      (budgetVal === 'all' || p.value <= Number(budgetVal)) &&
+      (statusVal === 'all' || p.status === statusVal) &&
+      (bhkVal === 'all' || p.bhk === bhkVal) &&
+      (!kwVal || `${p.title} ${p.location} ${p.type} ${p.status} ${p.listingType || 'Sell'} ${p.bhk} ${p.builderName || ''} ${(p.usps || []).join(' ')} ${p.description}`.toLowerCase().includes(kwVal))
+    );
+
+    if (sortVal === 'price-asc') filtered.sort((a, b) => a.value - b.value);
+    else if (sortVal === 'price-desc') filtered.sort((a, b) => b.value - a.value);
+    else if (sortVal === 'area-desc') filtered.sort((a, b) => (b.sqft || 0) - (a.sqft || 0));
+    else filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+    grid.innerHTML = filtered.map(propertyCard).join('');
+    document.getElementById('resultCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'property' : 'properties'} found`;
+    document.getElementById('emptyState').hidden = filtered.length > 0;
+    document.querySelectorAll('[data-listing-pill]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.listingPill === listingVal);
+    });
+  };
+
+  document.querySelectorAll('[data-listing-pill]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (listingTypeEl) listingTypeEl.value = btn.dataset.listingPill;
+      render();
+    });
+  });
+
+  [listingTypeEl, location, document.getElementById('typeFilter'), document.getElementById('budgetFilter'), document.getElementById('statusFilter'), document.getElementById('bhkFilter'), sortEl].filter(Boolean).forEach(el => el.addEventListener('change', render));
+  keyword.addEventListener('input', render);
+  document.getElementById('resetFilters').addEventListener('click', () => {
+    if (listingTypeEl) listingTypeEl.value = 'all';
+    location.value = 'all';
+    document.getElementById('typeFilter').value = 'all';
+    document.getElementById('budgetFilter').value = 'all';
+    document.getElementById('statusFilter').value = 'all';
+    document.getElementById('bhkFilter').value = 'all';
+    if (sortEl) sortEl.value = 'featured';
+    keyword.value = '';
+    render();
+  });
+  render();
+}
+
+function openLightbox(images, startIndex = 0) {
+  let lb = document.getElementById('fwLightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'fwLightbox';
+    lb.className = 'fw-lightbox';
+    document.body.appendChild(lb);
+  }
+  let idx = startIndex;
+  const render = () => {
+    lb.innerHTML = `
+      <button type="button" class="lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-nav lb-prev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+      <img src="${images[idx]}" alt="Property view ${idx + 1}" ${imgFallbackAttr(images[idx])}>
+      <button type="button" class="lb-nav lb-next" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+      <div class="lb-counter">${idx + 1} / ${images.length}</div>`;
+    lb.querySelector('.lb-close').onclick = () => { lb.hidden = true; };
+    lb.querySelector('.lb-prev').onclick = () => { idx = (idx - 1 + images.length) % images.length; render(); };
+    lb.querySelector('.lb-next').onclick = () => { idx = (idx + 1) % images.length; render(); };
+  };
+  lb.hidden = false;
+  lb.onclick = e => { if (e.target === lb) lb.hidden = true; };
+  render();
+}
+
+function initPropertyDetail() {
+  const container = document.getElementById('propertyDetail');
+  if (!container) return;
+  const id = Number(new URLSearchParams(location.search).get('id'));
+  const p = properties.find(item => item.id === id);
+  if (!p) {
+    container.innerHTML = '<div class="empty-state"><i class="bi bi-house-slash"></i><h2>Property not found</h2><p><a href="properties.html" class="btn btn-accent mt-2">Return to properties</a></p></div>';
+    return;
+  }
+  document.title = `${p.title} – FLATWALE`;
+  const message = `Hello FLATWALE, I am interested in ${p.title} at ${p.location} (${p.price}). Please share floor plans & schedule a visit.`;
+  const amenityList = getAmenities(p).map(item => `<span><i class="bi bi-check-circle-fill"></i> ${item}</span>`).join('');
+  const carpetArea = p.carpetArea || Math.round(p.sqft * 0.78);
+  const possession = p.possession || p.status;
+  const ratePerSqft = formatPricePerSqft(p);
+  const gallery = p.gallery || [p.image];
+  const videos = (p.videoUrls && p.videoUrls.length) ? p.videoUrls : [p.videoUrl || DEFAULT_PROPERTY_VIDEO];
+  const firstVideoThumb = youtubeThumbUrl(videos[0]) || gallery[0];
+  const shortlisted = getSavedIds(SHORTLIST_KEY).includes(p.id);
+
+  const lType = p.listingType || 'Sell';
+  const isSale = lType === 'Sell' || lType === 'Commercial';
+
+  container.innerHTML = `
+    <div class="detail-topbar">
+      <a href="properties.html" class="btn btn-outline-brand btn-sm"><i class="bi bi-arrow-left me-2"></i>All Properties</a>
+      <div class="detail-top-actions">
+        <button type="button" class="btn btn-outline-brand btn-sm" data-shortlist="${p.id}" onclick="toggleShortlist(${p.id})">
+          <i class="bi ${shortlisted ? 'bi-heart-fill' : 'bi-heart'}"></i>
+        </button>
+        <button type="button" class="btn btn-outline-brand btn-sm" id="sharePropertyBtn"><i class="bi bi-share me-1"></i> Share</button>
+      </div>
+    </div>
+
+    <div class="detail-hero-header">
+      <div>
+        <div class="property-labels detail-labels">
+          <span class="listing-pill listing-${lType.toLowerCase()}">${listingBadgeLabel(lType)}</span>
+          <span class="badge-accent">${p.tag || 'Verified'}</span>
+          <span>${p.status}</span>
+          <span>${p.bhk}</span>
+          ${p.reraId && isSale ? `<span class="rera-pill"><i class="bi bi-patch-check-fill"></i> RERA: ${p.reraId}</span>` : ''}
+        </div>
+        <h1>${p.title}</h1>
+        <p class="location"><i class="bi bi-geo-alt-fill"></i> ${p.location}${p.builderName ? ` · By <strong>${p.builderName}</strong>` : ''}</p>
+      </div>
+      <div class="detail-price-box">
+        <div class="detail-price">${p.price}</div>
+        ${ratePerSqft ? `<small>${ratePerSqft} · Zero Brokerage</small>` : '<small>All-inclusive advisory</small>'}
+      </div>
+    </div>
+
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-lg-7 col-xl-8">
+        <div class="property-gallery">
+          <div class="property-main-wrap">
+            <img class="property-main-image" src="${gallery[0]}" alt="${p.title}" data-gallery-main ${imgFallbackAttr(gallery[0])}>
+            <button type="button" class="gallery-expand-btn" id="expandGalleryBtn"><i class="bi bi-arrows-fullscreen me-1"></i> View ${gallery.length} Photos</button>
+          </div>
+          <div class="property-gallery-thumbs">
+            ${gallery.map((img, i) => `
+              <button type="button" class="property-gallery-thumb ${i === 0 ? 'is-active' : ''}" data-gallery-thumb="${img}" data-gallery-idx="${i}">
+                <img src="${img}" alt="${p.title} photo ${i + 1}" ${imgFallbackAttr(img)}>
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <!-- KEY USPs SECTION -->
+        <section class="usp-showcase-box">
+          <div class="detail-section-heading">
+            <span>Why buy this flat</span>
+            <h2>Key USPs & Highlights</h2>
+          </div>
+          <div class="usp-grid">
+            ${p.usps.map((usp, i) => `
+              <div class="usp-card">
+                <span class="usp-num">0${i + 1}</span>
+                <div>
+                  <strong>${usp}</strong>
+                  <small>Verified by FLATWALE inspection team</small>
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <!-- OVERVIEW & SPECS -->
+        <section class="detail-card-section">
+          <div class="detail-section-heading"><span>Overview</span><h2>Flat Specifications</h2></div>
+          <p class="detail-desc">${p.description}</p>
+          <div class="project-specs">
+            <div><span>Configuration</span><strong>${p.bhk} (${p.type})</strong></div>
+            <div><span>Carpet Area</span><strong>${carpetArea} sq.ft</strong></div>
+            <div><span>Built-up Area</span><strong>${p.sqft} sq.ft</strong></div>
+            <div><span>Possession</span><strong>${possession}</strong></div>
+            <div><span>Facing</span><strong>${p.facing || 'East Facing'}</strong></div>
+            <div><span>Floor</span><strong>${p.floorInfo || 'Higher Floor'}</strong></div>
+            <div><span>Parking</span><strong>${p.parking || 'Covered Parking'}</strong></div>
+            <div><span>Furnishing</span><strong>${p.furnishing || 'Semi-Furnished'}</strong></div>
+          </div>
+        </section>
+
+        <!-- YOUTUBE VIDEO WALKTHROUGHS -->
+        <section class="property-video-section">
+          <div class="detail-section-heading">
+            <span>YouTube Video Tour</span>
+            <h2>Experience the Flat Walkthrough</h2>
+          </div>
+          ${videos.length > 1 ? `
+            <div class="video-tabs" id="videoTabs">
+              ${videos.map((v, i) => `<button type="button" class="video-tab ${i === 0 ? 'is-active' : ''}" data-video-src="${youtubeEmbedUrl(v)}"><i class="bi bi-play-btn me-1"></i> Tour Video ${i + 1}</button>`).join('')}
+            </div>` : ''}
+          <div class="property-video" data-video-container="${youtubeEmbedUrl(videos[0])}">
+            <img class="property-video-preview" src="${firstVideoThumb}" alt="${p.title} video preview" ${imgFallbackAttr(firstVideoThumb)}>
+            <button type="button" class="property-video-play" data-video-play aria-label="Play property video">
+              <i class="bi bi-play-fill"></i>
+              <span>Play YouTube Walkthrough</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- AMENITIES -->
+        <section class="detail-card-section">
+          <div class="detail-section-heading"><span>Lifestyle</span><h2>Project Amenities</h2></div>
+          <div class="amenity-grid">${amenityList}</div>
+        </section>
+
+        ${isSale ? `<!-- INLINE EMI CALCULATOR -->
+        <section class="detail-card-section">
+          <div class="detail-section-heading"><span>Finance Planner</span><h2>Estimate Your Monthly EMI</h2></div>
+          <form class="emi-calculator" id="emiCalculator">
+            <div class="emi-input-grid">
+              <label><span>Loan amount (80%)</span><div class="emi-input"><b>₹</b><input id="emiLoan" type="number" min="100000" step="100000" value="${Math.round(p.value * 8000000)}" required></div></label>
+              <label><span>Interest rate</span><div class="emi-input"><input id="emiRate" type="number" min="1" max="30" step="0.1" value="8.5" required><b>% p.a.</b></div></label>
+              <label><span>Loan tenure</span><div class="emi-input"><input id="emiTenure" type="number" min="1" max="30" step="1" value="20" required><b>Years</b></div></label>
+            </div>
+            <div class="emi-result">
+              <div><span>Estimated Monthly EMI</span><strong id="emiMonthly">₹0</strong></div>
+              <div class="emi-result-grid">
+                <span><b>Principal</b><strong id="emiPrincipal">₹0</strong></span>
+                <span><b>Total Interest</b><strong id="emiInterest">₹0</strong></span>
+                <span><b>Total Payment</b><strong id="emiTotal">₹0</strong></span>
+              </div>
+            </div>
+          </form>
+        </section>` : ''}
+      </div>
+
+      <!-- STICKY LEAD & SITE VISIT PANEL -->
+      <div class="col-lg-5 col-xl-4">
+        <aside class="detail-panel sticky-lead-card" id="bookVisitPanel">
+          <span class="eyebrow"><i class="bi bi-calendar-check"></i> Direct Owner / Builder Deal</span>
+          <h2>Book a Private Site Visit</h2>
+          <p class="text-muted small mb-3">Get floor plans, exact cost sheet & guided tour of <strong>${p.title}</strong>.</p>
+          <form id="propertyLeadForm" class="lead-mini-form">
+            <input type="text" name="name" placeholder="Your Full Name" required>
+            <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" required>
+            <input type="email" name="email" placeholder="Email Address (optional)">
+            <label class="small fw-bold text-muted mb-1">Preferred Visit Date</label>
+            <input type="date" name="preferredDate">
+            <textarea name="message" rows="2" placeholder="Any specific question? (e.g., Floor availability, Loan)"></textarea>
+            <button type="submit" class="btn btn-accent w-100"><i class="bi bi-calendar2-check me-2"></i>Request Callback & Visit</button>
+            <div id="propertyLeadStatus" class="form-status" role="status"></div>
+          </form>
+          <div class="lead-divider"><span>OR CONNECT INSTANTLY</span></div>
+          <div class="d-grid gap-2">
+            <a href="${whatsappUrl(message)}" target="_blank" rel="noopener" class="btn btn-whatsapp-solid"><i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp</a>
+            <a href="tel:${(siteSettings.phoneNumber || '+919876543210').replace(/\s+/g, '')}" class="btn btn-outline-brand"><i class="bi bi-telephone me-2"></i>Call ${siteSettings.phoneNumber || '+91 98765 43210'}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- MOBILE STICKY CTA -->
+    <div class="mobile-sticky-cta">
+      <a href="tel:${(siteSettings.phoneNumber || '+919876543210').replace(/\s+/g, '')}" class="btn btn-outline-brand"><i class="bi bi-telephone"></i> Call</a>
+      <a href="${whatsappUrl(message)}" target="_blank" rel="noopener" class="btn btn-whatsapp-solid"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      <a href="#bookVisitPanel" class="btn btn-accent">Book Visit</a>
+    </div>`;
+
+  // Gallery & Lightbox
+  let currentIdx = 0;
+  const mainImg = document.querySelector('[data-gallery-main]');
+  document.querySelectorAll('[data-gallery-thumb]').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      currentIdx = Number(thumb.dataset.galleryIdx || 0);
+      mainImg.src = thumb.dataset.galleryThumb;
+      document.querySelectorAll('[data-gallery-thumb]').forEach(t => t.classList.remove('is-active'));
+      thumb.classList.add('is-active');
+    });
+  });
+  mainImg.addEventListener('click', () => openLightbox(gallery, currentIdx));
+  document.getElementById('expandGalleryBtn').addEventListener('click', () => openLightbox(gallery, currentIdx));
+
+  // Share button
+  document.getElementById('sharePropertyBtn').addEventListener('click', async () => {
+    if (navigator.share) {
+      await navigator.share({ title: p.title, text: `${p.title} - ${p.price} at ${p.location}`, url: window.location.href });
+    } else {
+      await navigator.clipboard.writeText(window.location.href);
+      alert('Property link copied to clipboard!');
+    }
+  });
+
+  // Video tabs
+  const videoTabs = document.getElementById('videoTabs');
+  if (videoTabs) {
+    videoTabs.addEventListener('click', e => {
+      const tab = e.target.closest('[data-video-src]');
+      if (!tab) return;
+      videoTabs.querySelectorAll('.video-tab').forEach(t => t.classList.toggle('is-active', t === tab));
+      const containerEl = document.querySelector('[data-video-container]');
+      containerEl.innerHTML = `<iframe src="${tab.dataset.videoSrc}" title="Property walkthrough video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    });
+  }
+
+  // Lead form -> Backend POST /api/inquiries
+  document.getElementById('propertyLeadForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const statusEl = document.getElementById('propertyLeadStatus');
+    const fd = new FormData(form);
+    statusEl.textContent = 'Submitting your request...';
+    try {
+      const res = await fetch(`${API_BASE}/api/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fd.get('name'),
+          phone: fd.get('phone'),
+          email: fd.get('email'),
+          interest: 'Book Site Visit',
+          propertyId: p.id,
+          propertyTitle: p.title,
+          preferredDate: fd.get('preferredDate'),
+          message: fd.get('message') || `Interested in ${p.title}`
+        })
+      });
+      if (!res.ok) throw new Error('Could not submit');
+      statusEl.textContent = 'Site visit requested! Our advisor will call you shortly.';
+      statusEl.style.color = '#027a48';
+      form.reset();
+    } catch {
+      statusEl.textContent = 'Opening WhatsApp to complete your request...';
+      window.open(whatsappUrl(message), '_blank', 'noopener');
+    }
+  });
+
+  initEmiCalculator(Math.round(p.value * 8000000));
+}
+
+function initBlogsList() {
+  const grid = document.getElementById('blogsGrid');
+  if (!grid) return;
+  grid.innerHTML = articles.map((a, idx) => {
+    const img = normalizeImageUrl(a.image, 'assets/hero/home.jpg');
+    return `
+      <div class="${idx === 0 ? 'col-lg-7' : (idx === 1 ? 'col-lg-5' : 'col-md-6')}">
+        <article class="blog-card ${idx === 0 ? 'blog-featured' : ''}">
+          <img src="${img}" alt="${a.title}" loading="lazy" ${imgFallbackAttr(a.image)}>
+          <div>
+            <span>${a.category} · ${a.readTime || '5 min read'}</span>
+            <h2>${a.title}</h2>
+            <p>${a.intro || ''}</p>
+            <a href="blog.html?id=${a.id}">Read story <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>`;
+  }).join('');
+}
+
+function initBlogDetail() {
+  const container = document.getElementById('blogDetail');
+  if (!container) return;
+  const id = Number(new URLSearchParams(location.search).get('id'));
+  const article = articles.find(item => item.id === id);
+  if (!article) {
+    container.innerHTML = '<div class="empty-state"><i class="bi bi-journal-x"></i><h2>Article not found</h2><a href="blogs.html">Return to blogs</a></div>';
+    return;
+  }
+  document.title = `${article.title} – FLATWALE`;
+  const img = normalizeImageUrl(article.image);
+  const parsedSections = (article.sections || []).map(sec => {
+    if (Array.isArray(sec)) return sec;
+    const parts = String(sec).split('||');
+    return [parts[0] || '', parts.slice(1).join('||')];
+  });
+  container.innerHTML = `
+    <a href="blogs.html" class="btn btn-outline-brand mb-4"><i class="bi bi-arrow-left me-2"></i>Back to blogs</a>
+    <article class="blog-detail">
+      <span class="eyebrow">${article.category}</span>
+      <h1>${article.title}</h1>
+      <p class="blog-intro">${article.intro || ''}</p>
+      <img src="${img}" alt="${article.title}" ${imgFallbackAttr(article.image)}>
+      ${parsedSections.map(([heading, text]) => `<section><h2>${heading}</h2><p>${text}</p></section>`).join('')}
+      <div class="blog-cta">
+        <h2>Looking for the right Pune property?</h2>
+        <p>Speak with a FLATWALE advisor for clear, personal guidance.</p>
+        <a href="contact.html" class="btn btn-accent">Talk to an advisor</a>
+      </div>
+    </article>`;
+}
+
+function initContact() {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  const requestedInterest = new URLSearchParams(window.location.search).get('interest');
+  const interest = form.querySelector('[name="interest"]');
+  if (requestedInterest && [...interest.options].some(o => o.value === requestedInterest)) interest.value = requestedInterest;
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const status = document.getElementById('formStatus');
+    const data = new FormData(form);
+    status.textContent = 'Saving your enquiry...';
+    const payload = {
+      name: data.get('name'),
+      phone: data.get('phone'),
+      email: data.get('email'),
+      interest: data.get('interest'),
+      message: data.get('message')
+    };
+    try {
+      const res = await fetch(`${API_BASE}/api/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('API failed');
+      status.textContent = 'Enquiry received! Our advisor will contact you shortly.';
+      status.style.color = '#027a48';
+      form.reset();
+    } catch {
+      const message = `Hello FLATWALE, new enquiry.\nName: ${payload.name}\nPhone: ${payload.phone}\nInterest: ${payload.interest}\nMessage: ${payload.message}`;
+      status.textContent = 'Opening WhatsApp with your enquiry...';
+      window.open(whatsappUrl(message), '_blank', 'noopener');
+      form.reset();
+    }
+  });
+}
+
+function initNewsletter() {
+  const form = document.getElementById('newsletterForm');
+  if (!form) return;
+  const status = document.getElementById('newsletterStatus');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    status.className = 'newsletter-status is-success';
+    status.textContent = 'Thank you! You are now subscribed to FLATWALE updates.';
+    form.reset();
+  });
+}
+
+function initPropertyVideo() {
+  const playButton = document.querySelector('[data-video-play]');
+  if (!playButton) return;
+  playButton.addEventListener('click', () => {
+    const container = playButton.closest('[data-video-container]');
+    const iframe = document.createElement('iframe');
+    iframe.src = container.dataset.videoContainer;
+    iframe.title = 'Property walkthrough video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    container.replaceChildren(iframe);
+  });
+}
+
+function initScrolledNavbar() {
+  const navbar = document.querySelector('.navbar');
+  if (!navbar) return;
+  const update = () => navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+function initSharedFooter() {
+  const footer = document.querySelector('.footer');
+  if (!footer) return;
+  const phone = siteSettings.phoneNumber || '+91 98765 43210';
+  const email = siteSettings.contactEmail || 'hello@flatwale.com';
+  const addr = siteSettings.officeAddress || 'Premium Realty House, Pune, Maharashtra';
+  footer.innerHTML = `
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img src="flatwale-logo.png" alt="FLATWALE" class="footer-logo">
+          <p>RERA-verified flats & luxury residences across Pune. Transparent USPs, video walkthroughs, and zero-hassle buying.</p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3>Explore</h3>
+          <a href="about.html">About</a>
+          <a href="properties.html">Properties</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="contact.html?interest=Selling%20a%20property">Sell Your Flat</a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Legal & Admin</h3>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="contact.html#faq">FAQs</a>
+          <a href="admin.html">Property Admin CMS</a>
+        </div>
+        <div class="col-lg-3">
+          <h3>Visit us</h3>
+          <p>${addr}</p>
+          <a href="tel:${phone.replace(/\s+/g, '')}">${phone}</a>
+          <a href="mailto:${email}">${email}</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 FLATWALE. All rights reserved.</div>
+    </div>`;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadWebsiteData();
+  setActiveNav();
+  initScrolledNavbar();
+  initSharedFooter();
+  initSiteSettingsUI();
+  addWhatsappButton();
+  initHeroSlider();
+  initHeroLocations();
+  initHeroSearchTabs();
+  initLocationShowcase();
+  initTestimonials();
+  initBuilders();
+  initBankPartners();
+  initEmiCalculator();
+  const featured = document.getElementById('featuredProperties');
+  if (featured) {
+    const renderFeatured = (filter = 'all') => {
+      const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
+      const featuredList = pool.filter(p => p.featured).slice(0, 4);
+      const listToShow = featuredList.length ? featuredList : pool.slice(0, 4);
+      featured.innerHTML = listToShow.map(propertyCard).join('');
+    };
+    renderFeatured('all');
+    document.querySelectorAll('[data-featured-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-featured-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderFeatured(btn.dataset.featuredTab);
+      });
+    });
+  }
+  initListings();
+  initPropertyDetail();
+  initPropertyVideo();
+  initBlogsList();
+  initBlogDetail();
+  initContact();
+  initNewsletter();
+  renderCompareBar();
+});

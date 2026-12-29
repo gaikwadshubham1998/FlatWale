@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLATWALE Studio – Property & Content Admin</title>
+  <link rel="icon" type="image/png" href="flatwale-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="admin.css?v=6">
+</head>
+<body data-page="admin">
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="admin.html" class="admin-brand">
+        <img src="flatwale-navbar-logo.png" alt="FLATWALE">
+        <span>Platform CMS</span>
+      </a>
+      <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="admin-tab is-active" data-tab="properties"><i class="bi bi-buildings"></i><span>Properties</span></button>
+        <button type="button" class="admin-tab" data-tab="leads"><i class="bi bi-person-lines-fill"></i><span>Leads</span><em class="tab-badge" id="newLeadsBadge" hidden>0</em></button>
+        <button type="button" class="admin-tab" data-tab="hero"><i class="bi bi-images"></i><span>Hero & Settings</span></button>
+        <button type="button" class="admin-tab" data-tab="content"><i class="bi bi-journal-richtext"></i><span>Blogs & Reviews</span></button>
+        <button type="button" class="admin-tab" data-tab="partners"><i class="bi bi-award"></i><span>Builders & Banks</span></button>
+      </nav>
+      <div class="admin-user">
+        <a href="index.html" target="_blank" rel="noopener" class="admin-preview-link"><i class="bi bi-box-arrow-up-right"></i><span>Live Site</span></a>
+        <button type="button" id="logoutAdmin"><i class="bi bi-box-arrow-right"></i><span>Logout</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-status" id="adminStatus" role="status" aria-live="polite"></div>
+
+    <!-- TAB 1: PROPERTIES -->
+    <section class="admin-panel-view is-active" data-panel="properties">
+      <div class="admin-drive-banner">
+        <i class="bi bi-google"></i>
+        <div>
+          <strong>Google Drive & YouTube Ready</strong>
+          <span>Paste any Google Drive share link (<code>/file/d/.../view</code>) — it auto-converts to a fast, space-saving direct image URL. Make sure Drive files are shared as <em>"Anyone with the link"</em>.</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE KPI STRIP -->
+      <div class="admin-kpi-grid" id="adminKpiGrid">
+        <button type="button" class="admin-kpi-card is-active" data-kpi-filter="all">
+          <span>Total Properties</span>
+          <strong id="kpiTotal">0</strong>
+        </button>
+        <button type="button" class="admin-kpi-card" data-kpi-filter="Sell">
+          <span>For Sale</span>
+          <strong id="kpiSell">0</strong>
+        </button>
+        <button type="button" class="admin-kpi-card" data-kpi-filter="Rent">
+          <span>For Rent</span>
+          <strong id="kpiRent">0</strong>
+        </button>
+        <button type="button" class="admin-kpi-card" data-kpi-filter="Lease">
+          <span>For Lease</span>
+          <strong id="kpiLease">0</strong>
+        </button>
+        <button type="button" class="admin-kpi-card" data-kpi-filter="featured">
+          <span>Featured</span>
+          <strong id="kpiFeatured">0</strong>
+        </button>
+      </div>
+
+      <!-- FULL-WIDTH PROPERTIES LIST -->
+      <div class="admin-list-panel">
+        <div class="admin-list-heading">
+          <div><span>Backend records</span><h2>Properties Catalog</h2></div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-outline-brand" id="refreshProperties"><i class="bi bi-arrow-clockwise me-2"></i>Refresh</button>
+            <button type="button" class="btn btn-accent" id="openAddPropertyBtn"><i class="bi bi-plus-lg me-2"></i>Add New Property</button>
+          </div>
+        </div>
+        <div class="admin-filter-bar">
+          <label><span><i class="bi bi-search me-1"></i>Search</span><input id="adminSearch" type="search" placeholder="Title, location or area"></label>
+          <label><span>Listing</span><select id="adminListingTypeFilter"><option value="all">All (Sell/Rent/Lease)</option><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Lease">Lease</option><option value="Commercial">Commercial</option></select></label>
+          <label><span>Status</span><select id="adminStatusFilter"><option value="all">Any status</option><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option></select></label>
+          <label><span>BHK</span><select id="adminBhkFilter"><option value="all">Any BHK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>6 BHK</option></select></label>
+          <label><span>Type</span><select id="adminTypeFilter"><option value="all">Any type</option><option>Apartment</option><option>Penthouse</option><option>Villa</option><option>House</option><option>Row House</option></select></label>
+          <button type="button" class="btn btn-outline-brand" id="resetAdminFilters">Clear</button>
+        </div>
+        <div class="admin-result-count" id="adminResultCount"></div>
+        <div id="adminPropertyList" class="admin-property-list"></div>
+      </div>
+
+      <!-- PROPERTY ADD / UPDATE MODAL -->
+      <div class="admin-modal-backdrop" id="propertyModal" hidden>
+        <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="propertyModalTitle">
+          <form class="admin-form admin-modal-form" id="propertyForm">
+            <input type="hidden" id="propertyId">
+            <div class="admin-form-heading">
+              <div>
+                <span id="formMode">Add property</span>
+                <h2 id="propertyModalTitle">Add New Property</h2>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <label class="admin-switch">
+                  <input type="checkbox" id="featured">
+                  <span>Featured on Home</span>
+                </label>
+                <button type="button" class="admin-modal-close" id="closePropertyModal" aria-label="Close modal">&times;</button>
+              </div>
+            </div>
+
+            <div class="admin-modal-body">
+              <div class="row g-3">
+                <div class="col-12"><label for="title">Property title</label><input id="title" placeholder="e.g. Skyline 4 BHK Corner Penthouse" required></div>
+                <div class="col-sm-6"><label for="location">Full Location</label><input id="location" placeholder="Kharadi, Pune" required></div>
+                <div class="col-sm-6"><label for="area">Pune Locality / Area</label><input id="area" placeholder="Kharadi" required></div>
+                <div class="col-sm-4"><label for="listingType">Listing Type</label><select id="listingType"><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Lease">Lease</option><option value="Commercial">Commercial</option></select></div>
+                <div class="col-sm-4"><label for="status">Status</label><select id="status"><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option></select></div>
+                <div class="col-sm-4"><label for="bhk">Configuration (BHK)</label><select id="bhk"><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>6 BHK</option></select></div>
+                <div class="col-sm-6"><label for="price">Display Price</label><input id="price" placeholder="₹ 4.2 Cr or ₹ 45,000 / mo" required></div>
+                <div class="col-sm-6"><label for="value">Numeric Value (Cr, e.g. 0.085 for 85k)</label><input id="value" type="number" min="0.01" step="0.005" placeholder="4.2" required></div>
+                <div class="col-sm-6"><label for="type">Property Type</label><select id="type"><option>Apartment</option><option>Penthouse</option><option>Villa</option><option>House</option><option>Row House</option></select></div>
+                <div class="col-sm-6"><label for="tag">Highlight Badge</label><input id="tag" placeholder="Featured / Hot Deal / Exclusive"></div>
+
+                <div class="col-sm-4"><label for="beds">Bedrooms</label><input id="beds" type="number" min="1" required></div>
+                <div class="col-sm-4"><label for="baths">Bathrooms</label><input id="baths" type="number" min="1" required></div>
+                <div class="col-sm-4"><label for="sqft">Built-up (sq.ft)</label><input id="sqft" type="number" min="1" required></div>
+                <div class="col-sm-6"><label for="carpetArea">Carpet Area (sq.ft)</label><input id="carpetArea" type="number" min="1" required></div>
+                <div class="col-sm-6"><label for="possession">Possession</label><input id="possession" placeholder="Ready or Dec 2027"></div>
+
+                <div class="col-sm-6"><label for="builderName">Developer / Builder</label><input id="builderName" placeholder="e.g. Panchshil Realty"></div>
+                <div class="col-sm-6"><label for="reraId">MahaRERA ID</label><input id="reraId" placeholder="e.g. P52100041234"></div>
+                <div class="col-sm-4"><label for="facing">Facing</label><input id="facing" placeholder="East Facing"></div>
+                <div class="col-sm-4"><label for="floorInfo">Floor Info</label><input id="floorInfo" placeholder="14th of 22 Floors"></div>
+                <div class="col-sm-4"><label for="parking">Parking</label><input id="parking" placeholder="2 Covered"></div>
+                <div class="col-12"><label for="furnishing">Furnishing Status</label><select id="furnishing"><option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option><option>Designer Furnished</option></select></div>
+
+                <!-- KEY USPs -->
+                <div class="col-12">
+                  <label for="usps">Key USPs (Selling Points) <small>one per line or comma separated</small></label>
+                  <div class="usp-quick-pills" id="uspQuickPills">
+                    <button type="button" data-usp="RERA Verified & Clear Title">+ RERA Verified</button>
+                    <button type="button" data-usp="Zero Brokerage Direct Deal">+ Zero Brokerage</button>
+                    <button type="button" data-usp="Corner Flat · 3-Side Open View">+ Corner Flat</button>
+                    <button type="button" data-usp="100% Vastu Compliant">+ Vastu Compliant</button>
+                    <button type="button" data-usp="Private Deck & Panoramic View">+ Private Deck</button>
+                    <button type="button" data-usp="High Rental Yield Potential">+ High Rental Yield</button>
+                  </div>
+                  <textarea id="usps" rows="3" placeholder="Corner Flat · 3-Side Open View&#10;Zero Brokerage Direct Deal&#10;5 mins from EON IT Park"></textarea>
+                </div>
+
+                <!-- GOOGLE DRIVE MAIN IMAGE -->
+                <div class="col-12">
+                  <label for="image">Main Image URL (Google Drive link or local path) <small>auto-converts Drive links</small></label>
+                  <div class="input-with-action">
+                    <input id="image" placeholder="Paste Google Drive share link or assets/properties/apartment.jpg" required>
+                    <button type="button" class="btn-mini" id="convertMainDriveBtn" title="Convert Google Drive Link"><i class="bi bi-google"></i> Convert</button>
+                  </div>
+                  <div class="media-preview" id="mainImagePreview"></div>
+                </div>
+
+                <!-- GOOGLE DRIVE GALLERY -->
+                <div class="col-12">
+                  <label for="gallery">Gallery Image URLs <small>paste Google Drive links or URLs, one per line</small></label>
+                  <div class="input-with-action mb-2">
+                    <input id="driveGalleryAdder" placeholder="Paste a Google Drive link & click Add to Gallery...">
+                    <button type="button" class="btn-mini" id="addDriveGalleryBtn"><i class="bi bi-plus-lg"></i> Add</button>
+                  </div>
+                  <textarea id="gallery" rows="3" placeholder="https://drive.google.com/file/d/.../view&#10;assets/properties/apartment.jpg"></textarea>
+                  <div class="gallery-preview" id="galleryPreview"></div>
+                </div>
+
+                <!-- YOUTUBE VIDEOS -->
+                <div class="col-12">
+                  <label for="videoUrl">Primary YouTube Video Walkthrough URL <small>watch, youtu.be, shorts, or embed</small></label>
+                  <input id="videoUrl" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+                  <div class="media-preview video-preview" id="videoPreview"></div>
+                </div>
+                <div class="col-12">
+                  <label for="videoUrls">Additional YouTube Tour URLs <small>optional, one per line (e.g. Sample Flat, Amenities, Locality)</small></label>
+                  <textarea id="videoUrls" rows="2" placeholder="https://youtu.be/..."></textarea>
+                </div>
+
+                <div class="col-12"><label for="amenities">Amenities <small>comma separated</small></label><input id="amenities" placeholder="Infinity Pool, Clubhouse, Gym, 24x7 Security, Power Backup"></div>
+                <div class="col-12"><label for="description">Detailed Description</label><textarea id="description" rows="4" required></textarea></div>
+              </div>
+            </div>
+
+            <div class="admin-form-actions admin-modal-footer">
+              <button type="button" class="btn btn-outline-brand" id="cancelPropertyModal">Cancel</button>
+              <button type="button" class="btn btn-outline-brand" id="resetProperty">Reset</button>
+              <button type="submit" class="btn btn-accent ms-auto" id="saveProperty"><i class="bi bi-save me-2"></i>Save property</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEADS & INQUIRIES -->
+    <section class="admin-panel-view" data-panel="leads" hidden>
+      <div class="admin-list-panel">
+        <div class="admin-list-heading">
+          <div><span>Customer CRM</span><h2>Leads, Site Visits & Seller Requests</h2></div>
+          <div class="d-flex gap-2 align-items-center">
+            <select id="leadStatusFilter" class="admin-inline-select">
+              <option value="ALL">All Statuses</option>
+              <option value="NEW">New</option>
+              <option value="CONTACTED">Contacted</option>
+              <option value="VISIT_SCHEDULED">Visit Scheduled</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+            <button type="button" class="btn btn-outline-brand" id="refreshLeads"><i class="bi bi-arrow-clockwise me-2"></i>Refresh</button>
+          </div>
+        </div>
+        <div id="leadsList" class="leads-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HERO & SITE SETTINGS -->
+    <section class="admin-panel-view" data-panel="hero" hidden>
+      <div class="row g-4 align-items-start">
+        <div class="col-xl-5">
+          <form class="admin-form" id="settingsForm">
+            <div class="admin-form-heading"><div><span>Global config</span><h2>Site & Contact Settings</h2></div></div>
+            <div class="row g-3">
+              <div class="col-sm-6"><label for="setWhatsapp">WhatsApp Number (with 91)</label><input id="setWhatsapp" placeholder="919876543210"></div>
+              <div class="col-sm-6"><label for="setPhone">Display Phone</label><input id="setPhone" placeholder="+91 98765 43210"></div>
+              <div class="col-sm-6"><label for="setEmail">Contact Email</label><input id="setEmail" type="email"></div>
+              <div class="col-sm-6"><label for="setHeroEyebrow">Hero Eyebrow</label><input id="setHeroEyebrow"></div>
+              <div class="col-12"><label for="setAddress">Office Address</label><input id="setAddress"></div>
+              <div class="col-12"><label for="setHeroTitle">Hero Headline</label><input id="setHeroTitle"></div>
+              <div class="col-12"><label for="setHeroSubtitle">Hero Subtitle</label><textarea id="setHeroSubtitle" rows="2"></textarea></div>
+              <div class="col-sm-4"><label for="setStatProps">Stat: Properties</label><input id="setStatProps" placeholder="24+"></div>
+              <div class="col-sm-4"><label for="setStatClients">Stat: Clients</label><input id="setStatClients" placeholder="98%"></div>
+              <div class="col-sm-4"><label for="setStatYears">Stat: Experience</label><input id="setStatYears" placeholder="10+ Yrs"></div>
+              <div class="col-12"><button type="submit" class="btn btn-accent"><i class="bi bi-save me-2"></i>Save Site Settings</button></div>
+            </div>
+          </form>
+        </div>
+        <div class="col-xl-7">
+          <div class="admin-list-panel">
+            <div class="admin-list-heading">
+              <div><span>Homepage slider</span><h2>Hero Slides</h2></div>
+              <button type="button" class="btn btn-accent" id="openAddHeroSlideBtn"><i class="bi bi-plus-lg me-2"></i>Add New Slide</button>
+            </div>
+            <div id="heroSlideList" class="admin-property-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO SLIDE MODAL -->
+      <div class="admin-modal-backdrop" id="heroSlideModal" hidden>
+        <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="heroSlideModalTitle">
+          <form class="admin-form admin-modal-form" id="heroSlideForm">
+            <input type="hidden" id="heroSlideId">
+            <div class="admin-form-heading">
+              <div><span id="heroSlideMode">Add slide</span><h2 id="heroSlideModalTitle">Add New Hero Slide</h2></div>
+              <button type="button" class="admin-modal-close" data-close-modal="heroSlideModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+              <div class="row g-3">
+                <div class="col-sm-8"><label for="hsTitle">Slide Title</label><input id="hsTitle" required></div>
+                <div class="col-sm-4"><label for="hsOrder">Order</label><input id="hsOrder" type="number" value="1"></div>
+                <div class="col-sm-6"><label for="hsTag">Tag</label><input id="hsTag" required></div>
+                <div class="col-sm-6"><label for="hsDetail">Detail Pill</label><input id="hsDetail"></div>
+                <div class="col-12"><label for="hsCaption">Caption</label><textarea id="hsCaption" rows="2"></textarea></div>
+                <div class="col-sm-6"><label for="hsLink">Button Link</label><input id="hsLink" value="properties.html"></div>
+                <div class="col-sm-6"><label for="hsLinkText">Button Text</label><input id="hsLinkText" value="Explore properties"></div>
+                <div class="col-12">
+                  <label for="hsImage">Slide Image (Google Drive link or path)</label>
+                  <input id="hsImage" required>
+                  <div class="media-preview" id="hsImagePreview"></div>
+                </div>
+              </div>
+            </div>
+            <div class="admin-form-actions admin-modal-footer">
+              <button type="button" class="btn btn-outline-brand" data-close-modal="heroSlideModal">Cancel</button>
+              <button type="button" class="btn btn-outline-brand" id="resetHeroSlide">Reset</button>
+              <button type="submit" class="btn btn-accent ms-auto" id="saveHeroSlideBtn"><i class="bi bi-save me-2"></i>Save Slide</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BLOGS & TESTIMONIALS -->
+    <section class="admin-panel-view" data-panel="content" hidden>
+      <div class="row g-4 align-items-start">
+        <div class="col-xl-6">
+          <div class="admin-list-panel">
+            <div class="admin-list-heading">
+              <div><span>Journal</span><h2>Published Blogs</h2></div>
+              <button type="button" class="btn btn-accent" id="openAddArticleBtn"><i class="bi bi-plus-lg me-2"></i>Add New Blog</button>
+            </div>
+            <div id="articleList" class="admin-property-list"></div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="admin-list-panel">
+            <div class="admin-list-heading">
+              <div><span>Social proof</span><h2>Client Testimonials</h2></div>
+              <button type="button" class="btn btn-accent" id="openAddTestimonialBtn"><i class="bi bi-plus-lg me-2"></i>Add New Review</button>
+            </div>
+            <div id="testimonialList" class="admin-property-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOG ARTICLE MODAL -->
+      <div class="admin-modal-backdrop" id="articleModal" hidden>
+        <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+          <form class="admin-form admin-modal-form" id="articleForm">
+            <input type="hidden" id="articleId">
+            <div class="admin-form-heading">
+              <div><span id="articleMode">Add blog</span><h2 id="articleModalTitle">Add New Blog Article</h2></div>
+              <button type="button" class="admin-modal-close" data-close-modal="articleModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+              <div class="row g-3">
+                <div class="col-sm-6"><label for="artCategory">Category</label><input id="artCategory" placeholder="Buying guide" required></div>
+                <div class="col-sm-6"><label for="artReadTime">Read Time</label><input id="artReadTime" placeholder="5 min read"></div>
+                <div class="col-12"><label for="artTitle">Article Title</label><input id="artTitle" required></div>
+                <div class="col-12"><label for="artImage">Cover Image (Google Drive link or URL)</label><input id="artImage"><div class="media-preview" id="artImagePreview"></div></div>
+                <div class="col-12"><label for="artIntro">Intro Summary</label><textarea id="artIntro" rows="2"></textarea></div>
+                <div class="col-12"><label for="artSections">Sections <small>one per line as Heading||Paragraph</small></label><textarea id="artSections" rows="4" placeholder="Location Advantage||Kharadi offers..."></textarea></div>
+              </div>
+            </div>
+            <div class="admin-form-actions admin-modal-footer">
+              <button type="button" class="btn btn-outline-brand" data-close-modal="articleModal">Cancel</button>
+              <button type="button" class="btn btn-outline-brand" id="resetArticle">Reset</button>
+              <button type="submit" class="btn btn-accent ms-auto" id="saveArticleBtn"><i class="bi bi-save me-2"></i>Save Article</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL MODAL -->
+      <div class="admin-modal-backdrop" id="testimonialModal" hidden>
+        <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testimonialModalTitle">
+          <form class="admin-form admin-modal-form" id="testimonialForm">
+            <input type="hidden" id="testimonialId">
+            <div class="admin-form-heading">
+              <div><span id="testimonialMode">Add review</span><h2 id="testimonialModalTitle">Add New Testimonial</h2></div>
+              <button type="button" class="admin-modal-close" data-close-modal="testimonialModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+              <div class="row g-3">
+                <div class="col-sm-6"><label for="testName">Client Name</label><input id="testName" required></div>
+                <div class="col-sm-4"><label for="testRole">Role / Locality</label><input id="testRole" placeholder="Homeowner · Baner" required></div>
+                <div class="col-sm-2"><label for="testInitials">Initials</label><input id="testInitials" placeholder="AM"></div>
+                <div class="col-12"><label for="testQuote">Quote</label><textarea id="testQuote" rows="3" required></textarea></div>
+              </div>
+            </div>
+            <div class="admin-form-actions admin-modal-footer">
+              <button type="button" class="btn btn-outline-brand" data-close-modal="testimonialModal">Cancel</button>
+              <button type="button" class="btn btn-outline-brand" id="resetTestimonial">Reset</button>
+              <button type="submit" class="btn btn-accent ms-auto" id="saveTestimonialBtn"><i class="bi bi-save me-2"></i>Save Testimonial</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BUILDERS & BANKS -->
+    <section class="admin-panel-view" data-panel="partners" hidden>
+      <div class="admin-list-panel">
+        <div class="admin-list-heading">
+          <div><span>Ecosystem</span><h2>Developers & Banks</h2></div>
+          <button type="button" class="btn btn-accent" id="openAddPartnerBtn"><i class="bi bi-plus-lg me-2"></i>Add New Partner</button>
+        </div>
+        <div id="partnerList" class="admin-property-list"></div>
+      </div>
+
+      <!-- PARTNER MODAL -->
+      <div class="admin-modal-backdrop" id="partnerModal" hidden>
+        <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
+          <form class="admin-form admin-modal-form" id="partnerForm">
+            <input type="hidden" id="partnerId">
+            <div class="admin-form-heading">
+              <div><span id="partnerMode">Add partner</span><h2 id="partnerModalTitle">Add Developer or Bank Partner</h2></div>
+              <button type="button" class="admin-modal-close" data-close-modal="partnerModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+              <div class="row g-3">
+                <div class="col-sm-6"><label for="partCategory">Category</label><select id="partCategory"><option value="BUILDER">Developer / Builder</option><option value="BANK">Bank / Loan Partner</option></select></div>
+                <div class="col-sm-6"><label for="partName">Partner Name</label><input id="partName" required></div>
+                <div class="col-sm-6"><label for="partDomain">Website Domain</label><input id="partDomain" placeholder="e.g. hdfcbank.com"></div>
+                <div class="col-sm-6"><label for="partTagline">Tagline</label><input id="partTagline" placeholder="Home loans / Trusted legacy"></div>
+                <div class="col-12"><label for="partLogo">Custom Logo URL (optional, Google Drive supported)</label><input id="partLogo"></div>
+              </div>
+            </div>
+            <div class="admin-form-actions admin-modal-footer">
+              <button type="button" class="btn btn-outline-brand" data-close-modal="partnerModal">Cancel</button>
+              <button type="button" class="btn btn-outline-brand" id="resetPartner">Reset</button>
+              <button type="submit" class="btn btn-accent ms-auto" id="savePartnerBtn"><i class="bi bi-save me-2"></i>Save Partner</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js?v=12"></script>
+</body>
+</html>

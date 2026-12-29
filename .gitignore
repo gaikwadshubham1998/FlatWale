@@ -1,0 +1,14 @@
+# Maven / Spring Boot build & local data
+backend/target/
+backend/data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,935 @@
+const API_BASE = window.FLATWALE_CONFIG && window.FLATWALE_CONFIG.apiBaseUrl
+  ? window.FLATWALE_CONFIG.apiBaseUrl
+  : (window.location.protocol.startsWith('http') && window.location.port !== '5500' ? window.location.origin : 'http://localhost:8080');
+const AUTH_KEY = 'flatwale-admin-auth';
+const authorization = sessionStorage.getItem(AUTH_KEY);
+
+if (!authorization) {
+  window.location.replace('admin-login.html');
+}
+
+const statusEl = document.getElementById('adminStatus');
+
+function setStatus(message, type = '') {
+  statusEl.textContent = message;
+  statusEl.className = `admin-status${type ? ` is-${type}` : ''}`;
+}
+
+function parseList(value) {
+  return String(value || '').split(/[,\n]/).map(item => item.trim()).filter(Boolean);
+}
+
+function parseLines(value) {
+  return String(value || '').split('\n').map(item => item.trim()).filter(Boolean);
+}
+
+// --- Google Drive Image Helper ---
+function extractDriveFileId(url) {
+  if (!url) return '';
+  const trimmed = url.trim();
+  const patterns = [
+    /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
+    /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/,
+    /drive\.google\.com\/uc\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/,
+    /drive\.google\.com\/thumbnail\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/,
+    /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/
+  ];
+  for (const pattern of patterns) {
+    const match = trimmed.match(pattern);
+    if (match && match[1]) return match[1];
+  }
+  return '';
+}
+
+function normalizeImageUrl(url) {
+  if (!url) return '';
+  const trimmed = url.trim();
+  const driveId = extractDriveFileId(trimmed);
+  if (driveId) {
+    return `https://lh3.googleusercontent.com/d/${driveId}=w1600`;
+  }
+  return trimmed;
+}
+
+function driveFallbackAttr(url) {
+  const driveId = extractDriveFileId(url);
+  if (!driveId) return `onerror="this.src='assets/properties/apartment.jpg'"`;
+  return `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/thumbnail?id=${driveId}&sz=w1600';}else{this.src='assets/properties/apartment.jpg';}"`;
+}
+
+// --- YouTube Helper ---
+function extractYoutubeId(url) {
+  if (!url) return '';
+  const trimmed = url.trim();
+  if (trimmed.includes('/embed/')) return trimmed.split('/embed/')[1].split(/[?&#]/)[0];
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1).split(/[?&#]/)[0];
+    if (parsed.pathname.startsWith('/shorts/')) return parsed.pathname.split('/shorts/')[1].split(/[?&#]/)[0];
+    if (parsed.pathname.startsWith('/live/')) return parsed.pathname.split('/live/')[1].split(/[?&#]/)[0];
+    return parsed.searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+}
+
+function youtubeEmbedUrl(url) {
+  const id = extractYoutubeId(url);
+  return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1` : '';
+}
+
+async function apiRequest(path, options = {}) {
+  const headers = new Headers(options.headers || {});
+  if (authorization) headers.set('Authorization', authorization);
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  if (response.status === 401) {
+    sessionStorage.removeItem(AUTH_KEY);
+    window.location.replace('admin-login.html');
+    throw new Error('Session expired. Please log in again.');
+  }
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`;
+    try {
+      const body = await response.json();
+      message = body.error || body.message || message;
+    } catch { /* ignore */ }
+    throw new Error(message);
+  }
+  return response.status === 204 ? null : response.json();
+}
+
+// --- Tab Switching ---
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('is-active', t === tab));
+    document.querySelectorAll('.admin-panel-view').forEach(panel => {
+      const active = panel.dataset.panel === target;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+  });
+});
+
+// ========================
+// 1. PROPERTIES
+// ========================
+const propForm = document.getElementById('propertyForm');
+const propList = document.getElementById('adminPropertyList');
+const propertyModal = document.getElementById('propertyModal');
+let adminProperties = [];
+let activeKpiFilter = 'all';
+
+function openPropertyModal(isEdit = false) {
+  document.getElementById('propertyModalTitle').textContent = isEdit ? 'Update Property' : 'Add New Property';
+  propertyModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePropertyModal() {
+  propertyModal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.getElementById('openAddPropertyBtn').addEventListener('click', () => {
+  resetPropertyForm();
+  openPropertyModal(false);
+});
+document.getElementById('closePropertyModal').addEventListener('click', closePropertyModal);
+document.getElementById('cancelPropertyModal').addEventListener('click', closePropertyModal);
+propertyModal.addEventListener('click', e => { if (e.target === propertyModal) closePropertyModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !propertyModal.hidden) closePropertyModal(); });
+
+function refreshPropertyPreviews() {
+  const mainInput = document.getElementById('image');
+  const normalizedMain = normalizeImageUrl(mainInput.value);
+  const mainPreview = document.getElementById('mainImagePreview');
+  mainPreview.innerHTML = normalizedMain
+    ? `<img src="${normalizedMain}" alt="Main preview" ${driveFallbackAttr(normalizedMain)}>`
+    : '';
+
+  const videoUrl = youtubeEmbedUrl(document.getElementById('videoUrl').value.trim());
+  document.getElementById('videoPreview').innerHTML = videoUrl
+    ? `<iframe src="${videoUrl}" title="Property video preview" allowfullscreen></iframe>`
+    : '';
+
+  const galleryItems = parseLines(document.getElementById('gallery').value.replace(/,/g, '\n')).map(normalizeImageUrl);
+  document.getElementById('galleryPreview').innerHTML = galleryItems.map((img, index) => `
+    <div class="gallery-preview-item">
+      <img src="${img}" alt="Gallery ${index + 1}" ${driveFallbackAttr(img)}>
+      <button type="button" data-remove-gallery="${index}" title="Remove image"><i class="bi bi-x"></i></button>
+    </div>`).join('');
+}
+
+document.getElementById('galleryPreview').addEventListener('click', event => {
+  const btn = event.target.closest('[data-remove-gallery]');
+  if (!btn) return;
+  const idx = Number(btn.dataset.removeGallery);
+  const items = parseLines(document.getElementById('gallery').value.replace(/,/g, '\n'));
+  items.splice(idx, 1);
+  document.getElementById('gallery').value = items.join('\n');
+  refreshPropertyPreviews();
+});
+
+document.getElementById('convertMainDriveBtn').addEventListener('click', () => {
+  const input = document.getElementById('image');
+  input.value = normalizeImageUrl(input.value);
+  refreshPropertyPreviews();
+  setStatus('Google Drive link converted to direct image URL.', 'success');
+});
+
+document.getElementById('addDriveGalleryBtn').addEventListener('click', () => {
+  const adder = document.getElementById('driveGalleryAdder');
+  const raw = adder.value.trim();
+  if (!raw) return;
+  const converted = normalizeImageUrl(raw);
+  const galleryEl = document.getElementById('gallery');
+  const current = parseLines(galleryEl.value.replace(/,/g, '\n'));
+  current.push(converted);
+  galleryEl.value = current.join('\n');
+  adder.value = '';
+  refreshPropertyPreviews();
+});
+
+document.getElementById('uspQuickPills').addEventListener('click', event => {
+  const btn = event.target.closest('[data-usp]');
+  if (!btn) return;
+  const uspsEl = document.getElementById('usps');
+  const current = parseLines(uspsEl.value.replace(/,/g, '\n'));
+  if (!current.includes(btn.dataset.usp)) {
+    current.push(btn.dataset.usp);
+    uspsEl.value = current.join('\n');
+  }
+});
+
+function propertyRequestBody() {
+  const mainImage = normalizeImageUrl(document.getElementById('image').value);
+  const gallery = parseLines(document.getElementById('gallery').value.replace(/,/g, '\n')).map(normalizeImageUrl);
+  const usps = parseLines(document.getElementById('usps').value.replace(/,/g, '\n'));
+  const videoUrls = parseLines(document.getElementById('videoUrls').value);
+  return {
+    title: document.getElementById('title').value.trim(),
+    location: document.getElementById('location').value.trim(),
+    area: document.getElementById('area').value.trim(),
+    status: document.getElementById('status').value,
+    listingType: document.getElementById('listingType').value,
+    bhk: document.getElementById('bhk').value,
+    price: document.getElementById('price').value.trim(),
+    value: Number(document.getElementById('value').value),
+    type: document.getElementById('type').value,
+    tag: document.getElementById('tag').value.trim(),
+    beds: Number(document.getElementById('beds').value),
+    baths: Number(document.getElementById('baths').value),
+    sqft: Number(document.getElementById('sqft').value),
+    carpetArea: Number(document.getElementById('carpetArea').value),
+    possession: document.getElementById('possession').value.trim(),
+    builderName: document.getElementById('builderName').value.trim(),
+    reraId: document.getElementById('reraId').value.trim(),
+    facing: document.getElementById('facing').value.trim(),
+    floorInfo: document.getElementById('floorInfo').value.trim(),
+    parking: document.getElementById('parking').value.trim(),
+    furnishing: document.getElementById('furnishing').value,
+    featured: document.getElementById('featured').checked,
+    image: mainImage,
+    videoUrl: document.getElementById('videoUrl').value.trim(),
+    videoUrls,
+    usps,
+    amenities: parseList(document.getElementById('amenities').value),
+    gallery,
+    description: document.getElementById('description').value.trim()
+  };
+}
+
+async function loadProperties() {
+  try {
+    adminProperties = await apiRequest('/api/properties');
+    renderProperties();
+  } catch (error) {
+    setStatus(error.message, 'error');
+    propList.innerHTML = '<div class="admin-empty">Could not load properties. Confirm Spring Boot backend is running on port 8080.</div>';
+  }
+}
+
+function updateKpis() {
+  document.getElementById('kpiTotal').textContent = adminProperties.length;
+  document.getElementById('kpiSell').textContent = adminProperties.filter(p => (p.listingType || 'Sell') === 'Sell').length;
+  document.getElementById('kpiRent').textContent = adminProperties.filter(p => p.listingType === 'Rent').length;
+  document.getElementById('kpiLease').textContent = adminProperties.filter(p => p.listingType === 'Lease').length;
+  document.getElementById('kpiFeatured').textContent = adminProperties.filter(p => p.featured).length;
+}
+
+document.getElementById('adminKpiGrid').addEventListener('click', e => {
+  const card = e.target.closest('[data-kpi-filter]');
+  if (!card) return;
+  activeKpiFilter = card.dataset.kpiFilter;
+  document.querySelectorAll('.admin-kpi-card').forEach(c => c.classList.toggle('is-active', c === card));
+  if (activeKpiFilter === 'Sell' || activeKpiFilter === 'Rent' || activeKpiFilter === 'Lease') {
+    document.getElementById('adminListingTypeFilter').value = activeKpiFilter;
+  } else {
+    document.getElementById('adminListingTypeFilter').value = 'all';
+  }
+  applyAdminFilters();
+});
+
+function renderProperties() {
+  updateKpis();
+  if (!adminProperties.length) {
+    propList.innerHTML = '<div class="admin-empty">No properties yet. Click "Add New Property" to create your first listing.</div>';
+    document.getElementById('adminResultCount').textContent = '0 properties';
+    return;
+  }
+  propList.innerHTML = adminProperties.map(p => {
+    const img = normalizeImageUrl(p.image);
+    const usps = (p.usps || []).slice(0, 3);
+    return `
+      <article class="admin-property-card" data-id="${p.id}">
+        <img src="${img}" alt="${p.title}" ${driveFallbackAttr(img)}>
+        <div>
+          <h3>${p.title} <span class="badge bg-primary-subtle text-primary ms-1">${p.listingType || 'Sell'}</span> ${p.featured ? '<span class="badge bg-warning text-dark ms-1">Featured</span>' : ''}</h3>
+          <p>${p.location} · ${p.bhk} · ${p.status} · <strong>${p.price}</strong></p>
+          ${usps.length ? `<div class="admin-usp-mini">${usps.map(u => `<span>${u}</span>`).join('')}</div>` : ''}
+        </div>
+        <div class="admin-property-actions">
+          <a href="property.html?id=${p.id}" target="_blank" rel="noopener" class="btn btn-outline-brand btn-action-pill" title="Preview on website"><i class="bi bi-eye"></i> Preview</a>
+          <button type="button" class="edit-property btn-action-pill" data-id="${p.id}" title="Edit property"><i class="bi bi-pencil"></i> Edit</button>
+          <button type="button" class="delete-property btn-action-pill" data-id="${p.id}" title="Delete property"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+      </article>`;
+  }).join('');
+  applyAdminFilters();
+}
+
+function applyAdminFilters() {
+  const query = document.getElementById('adminSearch').value.trim().toLowerCase();
+  const listingFilter = document.getElementById('adminListingTypeFilter').value;
+  const statusFilter = document.getElementById('adminStatusFilter').value;
+  const bhkFilter = document.getElementById('adminBhkFilter').value;
+  const typeFilter = document.getElementById('adminTypeFilter').value;
+  const cards = [...propList.querySelectorAll('.admin-property-card')];
+  let visible = 0;
+  cards.forEach(card => {
+    const p = adminProperties.find(item => String(item.id) === card.dataset.id);
+    if (!p) return;
+    const matchesQuery = !query || `${p.title} ${p.location} ${p.area} ${p.builderName || ''}`.toLowerCase().includes(query);
+    const matchesListing = listingFilter === 'all' || (p.listingType || 'Sell') === listingFilter;
+    const matchesStatus = statusFilter === 'all' || p.status === statusFilter;
+    const matchesBhk = bhkFilter === 'all' || p.bhk === bhkFilter;
+    const matchesType = typeFilter === 'all' || p.type === typeFilter;
+    const matchesKpi = activeKpiFilter !== 'featured' || Boolean(p.featured);
+    const show = matchesQuery && matchesListing && matchesStatus && matchesBhk && matchesType && matchesKpi;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+  document.getElementById('adminResultCount').textContent = `${visible} of ${adminProperties.length} properties`;
+}
+
+function editProperty(id) {
+  const p = adminProperties.find(item => item.id === Number(id));
+  if (!p) return;
+  document.getElementById('propertyId').value = p.id;
+  document.getElementById('title').value = p.title || '';
+  document.getElementById('location').value = p.location || '';
+  document.getElementById('area').value = p.area || '';
+  document.getElementById('listingType').value = p.listingType || 'Sell';
+  document.getElementById('status').value = p.status || 'Ready to Move';
+  document.getElementById('bhk').value = p.bhk || '1 BHK';
+  document.getElementById('price').value = p.price || '';
+  document.getElementById('value').value = p.value || '';
+  document.getElementById('type').value = p.type || 'Apartment';
+  document.getElementById('tag').value = p.tag || '';
+  document.getElementById('beds').value = p.beds || '';
+  document.getElementById('baths').value = p.baths || '';
+  document.getElementById('sqft').value = p.sqft || '';
+  document.getElementById('carpetArea').value = p.carpetArea || '';
+  document.getElementById('possession').value = p.possession || '';
+  document.getElementById('builderName').value = p.builderName || '';
+  document.getElementById('reraId').value = p.reraId || '';
+  document.getElementById('facing').value = p.facing || '';
+  document.getElementById('floorInfo').value = p.floorInfo || '';
+  document.getElementById('parking').value = p.parking || '';
+  document.getElementById('furnishing').value = p.furnishing || 'Semi-Furnished';
+  document.getElementById('featured').checked = Boolean(p.featured);
+  document.getElementById('image').value = p.image || '';
+  document.getElementById('videoUrl').value = p.videoUrl || '';
+  document.getElementById('videoUrls').value = (p.videoUrls || []).join('\n');
+  document.getElementById('usps').value = (p.usps || []).join('\n');
+  document.getElementById('gallery').value = (p.gallery || []).join('\n');
+  document.getElementById('amenities').value = (p.amenities || []).join(', ');
+  document.getElementById('description').value = p.description || '';
+  refreshPropertyPreviews();
+  document.getElementById('formMode').textContent = `Editing #${p.id}`;
+  document.getElementById('saveProperty').innerHTML = '<i class="bi bi-save me-2"></i>Update property';
+  openPropertyModal(true);
+}
+
+function resetPropertyForm() {
+  propForm.reset();
+  document.getElementById('propertyId').value = '';
+  document.getElementById('formMode').textContent = 'Add property';
+  document.getElementById('saveProperty').innerHTML = '<i class="bi bi-save me-2"></i>Save property';
+  refreshPropertyPreviews();
+}
+
+propForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const id = document.getElementById('propertyId').value;
+  setStatus(id ? 'Updating property...' : 'Saving property...');
+  try {
+    await apiRequest(id ? `/api/properties/${id}` : '/api/properties', {
+      method: id ? 'PUT' : 'POST',
+      body: JSON.stringify(propertyRequestBody())
+    });
+    setStatus(id ? 'Property updated successfully.' : 'Property added successfully.', 'success');
+    resetPropertyForm();
+    closePropertyModal();
+    await loadProperties();
+  } catch (error) {
+    setStatus(error.message, 'error');
+  }
+});
+
+propList.addEventListener('click', async event => {
+  const edit = event.target.closest('.edit-property');
+  const remove = event.target.closest('.delete-property');
+  if (edit) editProperty(edit.dataset.id);
+  if (remove) {
+    const id = remove.dataset.id;
+    const p = adminProperties.find(item => item.id === Number(id));
+    if (!confirm(`Delete "${p ? p.title : 'this property'}"?`)) return;
+    try {
+      await apiRequest(`/api/properties/${id}`, { method: 'DELETE' });
+      setStatus('Property deleted.', 'success');
+      await loadProperties();
+    } catch (error) {
+      setStatus(error.message, 'error');
+    }
+  }
+});
+
+document.getElementById('resetProperty').addEventListener('click', resetPropertyForm);
+document.getElementById('refreshProperties').addEventListener('click', loadProperties);
+['adminSearch', 'adminListingTypeFilter', 'adminStatusFilter', 'adminBhkFilter', 'adminTypeFilter'].forEach(id => {
+  document.getElementById(id).addEventListener(id === 'adminSearch' ? 'input' : 'change', applyAdminFilters);
+});
+document.getElementById('resetAdminFilters').addEventListener('click', () => {
+  document.getElementById('adminSearch').value = '';
+  document.getElementById('adminListingTypeFilter').value = 'all';
+  document.getElementById('adminStatusFilter').value = 'all';
+  document.getElementById('adminBhkFilter').value = 'all';
+  document.getElementById('adminTypeFilter').value = 'all';
+  applyAdminFilters();
+});
+['image', 'videoUrl', 'gallery'].forEach(id => {
+  document.getElementById(id).addEventListener('input', refreshPropertyPreviews);
+});
+
+// ========================
+// 2. LEADS & INQUIRIES
+// ========================
+let adminLeads = [];
+const leadsList = document.getElementById('leadsList');
+const leadFilter = document.getElementById('leadStatusFilter');
+
+async function loadLeads() {
+  try {
+    adminLeads = await apiRequest('/api/inquiries');
+    const newCount = adminLeads.filter(l => l.status === 'NEW').length;
+    const badge = document.getElementById('newLeadsBadge');
+    badge.textContent = newCount;
+    badge.hidden = newCount === 0;
+    renderLeads();
+  } catch (error) {
+    leadsList.innerHTML = `<div class="admin-empty">${error.message}</div>`;
+  }
+}
+
+function renderLeads() {
+  const filter = leadFilter.value;
+  const filtered = filter === 'ALL' ? adminLeads : adminLeads.filter(l => l.status === filter);
+  if (!filtered.length) {
+    leadsList.innerHTML = '<div class="admin-empty">No leads in this view yet.</div>';
+    return;
+  }
+  leadsList.innerHTML = filtered.map(lead => `
+    <article class="lead-card" data-id="${lead.id}">
+      <div class="lead-card-head">
+        <div>
+          <h3>${lead.name}</h3>
+          <small class="text-muted">${lead.interest}${lead.propertyTitle ? ` · <strong>${lead.propertyTitle}</strong>` : ''}</small>
+        </div>
+        <span class="lead-pill ${lead.status}">${lead.status.replace('_', ' ')}</span>
+      </div>
+      <div class="lead-meta">
+        <span><i class="bi bi-telephone me-1"></i><a href="tel:${lead.phone}">${lead.phone}</a></span>
+        ${lead.email ? `<span><i class="bi bi-envelope me-1"></i>${lead.email}</span>` : ''}
+        ${lead.preferredDate ? `<span><i class="bi bi-calendar-event me-1"></i>Preferred Visit: ${lead.preferredDate}</span>` : ''}
+      </div>
+      ${lead.message ? `<p class="lead-message">${lead.message}</p>` : ''}
+      <div class="lead-actions">
+        <select class="lead-status-select" data-id="${lead.id}">
+          <option value="NEW" ${lead.status === 'NEW' ? 'selected' : ''}>New</option>
+          <option value="CONTACTED" ${lead.status === 'CONTACTED' ? 'selected' : ''}>Contacted</option>
+          <option value="VISIT_SCHEDULED" ${lead.status === 'VISIT_SCHEDULED' ? 'selected' : ''}>Visit Scheduled</option>
+          <option value="CLOSED" ${lead.status === 'CLOSED' ? 'selected' : ''}>Closed</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-outline-danger delete-lead" data-id="${lead.id}" title="Delete lead"><i class="bi bi-trash"></i></button>
+      </div>
+    </article>`).join('');
+}
+
+leadFilter.addEventListener('change', renderLeads);
+document.getElementById('refreshLeads').addEventListener('click', loadLeads);
+
+leadsList.addEventListener('change', async event => {
+  const select = event.target.closest('.lead-status-select');
+  if (!select) return;
+  try {
+    await apiRequest(`/api/inquiries/${select.dataset.id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: select.value })
+    });
+    setStatus('Lead status updated.', 'success');
+    await loadLeads();
+  } catch (error) {
+    setStatus(error.message, 'error');
+  }
+});
+
+leadsList.addEventListener('click', async event => {
+  const del = event.target.closest('.delete-lead');
+  if (!del) return;
+  if (!confirm('Delete this lead?')) return;
+  try {
+    await apiRequest(`/api/inquiries/${del.dataset.id}`, { method: 'DELETE' });
+    setStatus('Lead deleted.', 'success');
+    await loadLeads();
+  } catch (error) {
+    setStatus(error.message, 'error');
+  }
+});
+
+// ========================
+// 3. SITE SETTINGS & HERO SLIDES
+// ========================
+async function loadSettings() {
+  try {
+    const s = await apiRequest('/api/settings');
+    document.getElementById('setWhatsapp').value = s.whatsappNumber || '';
+    document.getElementById('setPhone').value = s.phoneNumber || '';
+    document.getElementById('setEmail').value = s.contactEmail || '';
+    document.getElementById('setAddress').value = s.officeAddress || '';
+    document.getElementById('setHeroEyebrow').value = s.heroEyebrow || '';
+    document.getElementById('setHeroTitle').value = s.heroTitle || '';
+    document.getElementById('setHeroSubtitle').value = s.heroSubtitle || '';
+    document.getElementById('setStatProps').value = s.statProperties || '';
+    document.getElementById('setStatClients').value = s.statClients || '';
+    document.getElementById('setStatYears').value = s.statYears || '';
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+document.getElementById('settingsForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    await apiRequest('/api/settings', {
+      method: 'PUT',
+      body: JSON.stringify({
+        whatsappNumber: document.getElementById('setWhatsapp').value.trim(),
+        phoneNumber: document.getElementById('setPhone').value.trim(),
+        contactEmail: document.getElementById('setEmail').value.trim(),
+        officeAddress: document.getElementById('setAddress').value.trim(),
+        heroEyebrow: document.getElementById('setHeroEyebrow').value.trim(),
+        heroTitle: document.getElementById('setHeroTitle').value.trim(),
+        heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
+        statProperties: document.getElementById('setStatProps').value.trim(),
+        statClients: document.getElementById('setStatClients').value.trim(),
+        statYears: document.getElementById('setStatYears').value.trim()
+      })
+    });
+    setStatus('Site settings saved.', 'success');
+  } catch (error) {
+    setStatus(error.message, 'error');
+  }
+});
+
+// Shared modal close handlers for Hero, Article, Testimonial, Partner modals
+function openAdminModal(modalId) {
+  const m = document.getElementById(modalId);
+  if (!m) return;
+  m.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdminModal(modalId) {
+  const m = document.getElementById(modalId);
+  if (!m) return;
+  m.hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-close-modal]').forEach(btn => {
+  btn.addEventListener('click', () => closeAdminModal(btn.dataset.closeModal));
+});
+['heroSlideModal', 'articleModal', 'testimonialModal', 'partnerModal'].forEach(id => {
+  const m = document.getElementById(id);
+  if (m) m.addEventListener('click', e => { if (e.target === m) closeAdminModal(id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['heroSlideModal', 'articleModal', 'testimonialModal', 'partnerModal'].forEach(id => closeAdminModal(id));
+  }
+});
+
+let heroSlides = [];
+const heroSlideList = document.getElementById('heroSlideList');
+
+async function loadHeroSlides() {
+  heroSlides = await apiRequest('/api/hero-slides');
+  heroSlideList.innerHTML = heroSlides.map(s => {
+    const img = normalizeImageUrl(s.image);
+    return `
+      <article class="admin-property-card">
+        <img src="${img}" alt="${s.title}" ${driveFallbackAttr(img)}>
+        <div><h3>${s.title}</h3><p>${s.tag} · Order ${s.sortOrder || 0}</p></div>
+        <div class="admin-property-actions">
+          <button type="button" class="edit-hs btn-action-pill" data-id="${s.id}"><i class="bi bi-pencil"></i> Edit</button>
+          <button type="button" class="delete-item delete-hs btn-action-pill" data-id="${s.id}"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+      </article>`;
+  }).join('') || '<div class="admin-empty">No hero slides. Click "Add New Slide" to create one.</div>';
+}
+
+document.getElementById('openAddHeroSlideBtn').addEventListener('click', () => {
+  document.getElementById('heroSlideForm').reset();
+  document.getElementById('heroSlideId').value = '';
+  document.getElementById('hsImagePreview').innerHTML = '';
+  document.getElementById('heroSlideMode').textContent = 'Add slide';
+  document.getElementById('heroSlideModalTitle').textContent = 'Add New Hero Slide';
+  openAdminModal('heroSlideModal');
+});
+
+document.getElementById('hsImage').addEventListener('input', e => {
+  const url = normalizeImageUrl(e.target.value);
+  document.getElementById('hsImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
+});
+
+document.getElementById('heroSlideForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('heroSlideId').value;
+  await apiRequest(id ? `/api/hero-slides/${id}` : '/api/hero-slides', {
+    method: id ? 'PUT' : 'POST',
+    body: JSON.stringify({
+      title: document.getElementById('hsTitle').value.trim(),
+      sortOrder: Number(document.getElementById('hsOrder').value || 1),
+      tag: document.getElementById('hsTag').value.trim(),
+      detail: document.getElementById('hsDetail').value.trim(),
+      caption: document.getElementById('hsCaption').value.trim(),
+      link: document.getElementById('hsLink').value.trim(),
+      linkText: document.getElementById('hsLinkText').value.trim(),
+      image: normalizeImageUrl(document.getElementById('hsImage').value)
+    })
+  });
+  setStatus(id ? 'Hero slide updated.' : 'Hero slide added.', 'success');
+  document.getElementById('heroSlideForm').reset();
+  document.getElementById('heroSlideId').value = '';
+  document.getElementById('hsImagePreview').innerHTML = '';
+  closeAdminModal('heroSlideModal');
+  await loadHeroSlides();
+});
+
+heroSlideList.addEventListener('click', async e => {
+  const edit = e.target.closest('.edit-hs');
+  const del = e.target.closest('.delete-hs');
+  if (edit) {
+    const s = heroSlides.find(x => x.id === Number(edit.dataset.id));
+    if (!s) return;
+    document.getElementById('heroSlideId').value = s.id;
+    document.getElementById('hsTitle').value = s.title || '';
+    document.getElementById('hsOrder').value = s.sortOrder || 1;
+    document.getElementById('hsTag').value = s.tag || '';
+    document.getElementById('hsDetail').value = s.detail || '';
+    document.getElementById('hsCaption').value = s.caption || '';
+    document.getElementById('hsLink').value = s.link || '';
+    document.getElementById('hsLinkText').value = s.linkText || '';
+    document.getElementById('hsImage').value = s.image || '';
+    document.getElementById('hsImagePreview').innerHTML = s.image ? `<img src="${normalizeImageUrl(s.image)}">` : '';
+    document.getElementById('heroSlideMode').textContent = `Editing #${s.id}`;
+    document.getElementById('heroSlideModalTitle').textContent = 'Update Hero Slide';
+    openAdminModal('heroSlideModal');
+  }
+  if (del && confirm('Delete this hero slide?')) {
+    await apiRequest(`/api/hero-slides/${del.dataset.id}`, { method: 'DELETE' });
+    setStatus('Hero slide deleted.', 'success');
+    await loadHeroSlides();
+  }
+});
+
+document.getElementById('resetHeroSlide').addEventListener('click', () => {
+  document.getElementById('heroSlideForm').reset();
+  document.getElementById('heroSlideId').value = '';
+  document.getElementById('hsImagePreview').innerHTML = '';
+});
+
+// ========================
+// 4. BLOGS & TESTIMONIALS
+// ========================
+let adminArticles = [];
+const articleList = document.getElementById('articleList');
+
+async function loadArticles() {
+  adminArticles = await apiRequest('/api/articles');
+  articleList.innerHTML = adminArticles.map(a => {
+    const img = normalizeImageUrl(a.image);
+    return `
+      <article class="admin-property-card">
+        <img src="${img}" alt="${a.title}" ${driveFallbackAttr(img)}>
+        <div><h3>${a.title}</h3><p>${a.category} · ${a.readTime || '4 min read'}</p></div>
+        <div class="admin-property-actions">
+          <a href="blog.html?id=${a.id}" target="_blank" rel="noopener" class="btn btn-outline-brand btn-action-pill"><i class="bi bi-eye"></i> View</a>
+          <button type="button" class="edit-art btn-action-pill" data-id="${a.id}"><i class="bi bi-pencil"></i> Edit</button>
+          <button type="button" class="delete-item delete-art btn-action-pill" data-id="${a.id}"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+      </article>`;
+  }).join('') || '<div class="admin-empty">No articles yet. Click "Add New Blog" to publish one.</div>';
+}
+
+document.getElementById('openAddArticleBtn').addEventListener('click', () => {
+  document.getElementById('articleForm').reset();
+  document.getElementById('articleId').value = '';
+  document.getElementById('artImagePreview').innerHTML = '';
+  document.getElementById('articleMode').textContent = 'Add blog';
+  document.getElementById('articleModalTitle').textContent = 'Add New Blog Article';
+  openAdminModal('articleModal');
+});
+
+document.getElementById('artImage').addEventListener('input', e => {
+  const url = normalizeImageUrl(e.target.value);
+  document.getElementById('artImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
+});
+
+document.getElementById('articleForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('articleId').value;
+  await apiRequest(id ? `/api/articles/${id}` : '/api/articles', {
+    method: id ? 'PUT' : 'POST',
+    body: JSON.stringify({
+      category: document.getElementById('artCategory').value.trim(),
+      readTime: document.getElementById('artReadTime').value.trim(),
+      title: document.getElementById('artTitle').value.trim(),
+      image: normalizeImageUrl(document.getElementById('artImage').value),
+      intro: document.getElementById('artIntro').value.trim(),
+      sections: parseLines(document.getElementById('artSections').value)
+    })
+  });
+  setStatus(id ? 'Article updated.' : 'Article published.', 'success');
+  document.getElementById('articleForm').reset();
+  document.getElementById('articleId').value = '';
+  document.getElementById('artImagePreview').innerHTML = '';
+  closeAdminModal('articleModal');
+  await loadArticles();
+});
+
+articleList.addEventListener('click', async e => {
+  const edit = e.target.closest('.edit-art');
+  const del = e.target.closest('.delete-art');
+  if (edit) {
+    const a = adminArticles.find(x => x.id === Number(edit.dataset.id));
+    if (!a) return;
+    document.getElementById('articleId').value = a.id;
+    document.getElementById('artCategory').value = a.category || '';
+    document.getElementById('artReadTime').value = a.readTime || '';
+    document.getElementById('artTitle').value = a.title || '';
+    document.getElementById('artImage').value = a.image || '';
+    document.getElementById('artIntro').value = a.intro || '';
+    document.getElementById('artSections').value = (a.sections || []).join('\n');
+    document.getElementById('artImagePreview').innerHTML = a.image ? `<img src="${normalizeImageUrl(a.image)}">` : '';
+    document.getElementById('articleMode').textContent = `Editing #${a.id}`;
+    document.getElementById('articleModalTitle').textContent = 'Update Blog Article';
+    openAdminModal('articleModal');
+  }
+  if (del && confirm('Delete this article?')) {
+    await apiRequest(`/api/articles/${del.dataset.id}`, { method: 'DELETE' });
+    setStatus('Article deleted.', 'success');
+    await loadArticles();
+  }
+});
+
+document.getElementById('resetArticle').addEventListener('click', () => {
+  document.getElementById('articleForm').reset();
+  document.getElementById('articleId').value = '';
+  document.getElementById('artImagePreview').innerHTML = '';
+});
+
+let adminTestimonials = [];
+const testimonialList = document.getElementById('testimonialList');
+
+async function loadTestimonials() {
+  adminTestimonials = await apiRequest('/api/testimonials');
+  testimonialList.innerHTML = adminTestimonials.map(t => `
+    <article class="admin-property-card">
+      <div style="width:96px;height:64px;border-radius:.75rem;background:#10243a;color:#c8a66a;display:grid;place-items:center;font-weight:800;font-size:1.2rem;">${t.initials || 'FW'}</div>
+      <div><h3>${t.name}</h3><p>${t.role}</p><p class="text-truncate" style="max-width:300px">${t.quote}</p></div>
+      <div class="admin-property-actions">
+        <button type="button" class="edit-test btn-action-pill" data-id="${t.id}"><i class="bi bi-pencil"></i> Edit</button>
+        <button type="button" class="delete-item delete-test btn-action-pill" data-id="${t.id}"><i class="bi bi-trash"></i> Delete</button>
+      </div>
+    </article>`).join('') || '<div class="admin-empty">No testimonials yet. Click "Add New Review" to add one.</div>';
+}
+
+document.getElementById('openAddTestimonialBtn').addEventListener('click', () => {
+  document.getElementById('testimonialForm').reset();
+  document.getElementById('testimonialId').value = '';
+  document.getElementById('testimonialMode').textContent = 'Add review';
+  document.getElementById('testimonialModalTitle').textContent = 'Add New Testimonial';
+  openAdminModal('testimonialModal');
+});
+
+document.getElementById('testimonialForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('testimonialId').value;
+  await apiRequest(id ? `/api/testimonials/${id}` : '/api/testimonials', {
+    method: id ? 'PUT' : 'POST',
+    body: JSON.stringify({
+      name: document.getElementById('testName').value.trim(),
+      role: document.getElementById('testRole').value.trim(),
+      initials: document.getElementById('testInitials').value.trim(),
+      quote: document.getElementById('testQuote').value.trim()
+    })
+  });
+  setStatus(id ? 'Testimonial updated.' : 'Testimonial added.', 'success');
+  document.getElementById('testimonialForm').reset();
+  document.getElementById('testimonialId').value = '';
+  closeAdminModal('testimonialModal');
+  await loadTestimonials();
+});
+
+testimonialList.addEventListener('click', async e => {
+  const edit = e.target.closest('.edit-test');
+  const del = e.target.closest('.delete-test');
+  if (edit) {
+    const t = adminTestimonials.find(x => x.id === Number(edit.dataset.id));
+    if (!t) return;
+    document.getElementById('testimonialId').value = t.id;
+    document.getElementById('testName').value = t.name || '';
+    document.getElementById('testRole').value = t.role || '';
+    document.getElementById('testInitials').value = t.initials || '';
+    document.getElementById('testQuote').value = t.quote || '';
+    document.getElementById('testimonialMode').textContent = `Editing #${t.id}`;
+    document.getElementById('testimonialModalTitle').textContent = 'Update Testimonial';
+    openAdminModal('testimonialModal');
+  }
+  if (del && confirm('Delete this testimonial?')) {
+    await apiRequest(`/api/testimonials/${del.dataset.id}`, { method: 'DELETE' });
+    setStatus('Testimonial deleted.', 'success');
+    await loadTestimonials();
+  }
+});
+
+document.getElementById('resetTestimonial').addEventListener('click', () => {
+  document.getElementById('testimonialForm').reset();
+  document.getElementById('testimonialId').value = '';
+});
+
+// ========================
+// 5. PARTNERS (BUILDERS & BANKS)
+// ========================
+let adminPartners = [];
+const partnerList = document.getElementById('partnerList');
+
+async function loadPartners() {
+  adminPartners = await apiRequest('/api/partners');
+  partnerList.innerHTML = adminPartners.map(p => {
+    const logo = p.logo ? normalizeImageUrl(p.logo) : (p.domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.domain)}&sz=128` : '');
+    return `
+      <article class="admin-property-card">
+        <img src="${logo || 'flatwale-logo.png'}" alt="${p.name}" style="object-fit:contain;padding:8px;">
+        <div><h3>${p.name}</h3><p>${p.category} · ${p.tagline || p.domain || ''}</p></div>
+        <div class="admin-property-actions">
+          <button type="button" class="edit-part btn-action-pill" data-id="${p.id}"><i class="bi bi-pencil"></i> Edit</button>
+          <button type="button" class="delete-item delete-part btn-action-pill" data-id="${p.id}"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+      </article>`;
+  }).join('') || '<div class="admin-empty">No partners yet. Click "Add New Partner" to add one.</div>';
+}
+
+document.getElementById('openAddPartnerBtn').addEventListener('click', () => {
+  document.getElementById('partnerForm').reset();
+  document.getElementById('partnerId').value = '';
+  document.getElementById('partnerMode').textContent = 'Add partner';
+  document.getElementById('partnerModalTitle').textContent = 'Add Developer or Bank Partner';
+  openAdminModal('partnerModal');
+});
+
+document.getElementById('partnerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('partnerId').value;
+  await apiRequest(id ? `/api/partners/${id}` : '/api/partners', {
+    method: id ? 'PUT' : 'POST',
+    body: JSON.stringify({
+      category: document.getElementById('partCategory').value,
+      name: document.getElementById('partName').value.trim(),
+      domain: document.getElementById('partDomain').value.trim(),
+      tagline: document.getElementById('partTagline').value.trim(),
+      logo: normalizeImageUrl(document.getElementById('partLogo').value)
+    })
+  });
+  setStatus(id ? 'Partner updated.' : 'Partner added.', 'success');
+  document.getElementById('partnerForm').reset();
+  document.getElementById('partnerId').value = '';
+  closeAdminModal('partnerModal');
+  await loadPartners();
+});
+
+partnerList.addEventListener('click', async e => {
+  const edit = e.target.closest('.edit-part');
+  const del = e.target.closest('.delete-part');
+  if (edit) {
+    const p = adminPartners.find(x => x.id === Number(edit.dataset.id));
+    if (!p) return;
+    document.getElementById('partnerId').value = p.id;
+    document.getElementById('partCategory').value = p.category || 'BUILDER';
+    document.getElementById('partName').value = p.name || '';
+    document.getElementById('partDomain').value = p.domain || '';
+    document.getElementById('partTagline').value = p.tagline || '';
+    document.getElementById('partLogo').value = p.logo || '';
+    document.getElementById('partnerMode').textContent = `Editing #${p.id}`;
+    document.getElementById('partnerModalTitle').textContent = 'Update Partner';
+    openAdminModal('partnerModal');
+  }
+  if (del && confirm('Delete this partner?')) {
+    await apiRequest(`/api/partners/${del.dataset.id}`, { method: 'DELETE' });
+    setStatus('Partner deleted.', 'success');
+    await loadPartners();
+  }
+});
+
+document.getElementById('resetPartner').addEventListener('click', () => {
+  document.getElementById('partnerForm').reset();
+  document.getElementById('partnerId').value = '';
+});
+
+// Logout
+document.getElementById('logoutAdmin').addEventListener('click', () => {
+  sessionStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem('flatwale-admin-user');
+  window.location.replace('admin-login.html');
+});
+
+// Initial load
+(async () => {
+  setStatus('Syncing with backend...');
+  await Promise.allSettled([
+    loadProperties(),
+    loadLeads(),
+    loadSettings(),
+    loadHeroSlides(),
+    loadArticles(),
+    loadTestimonials(),
+    loadPartners()
+  ]);
+  setStatus('Connected to FLATWALE backend.', 'success');
+})();

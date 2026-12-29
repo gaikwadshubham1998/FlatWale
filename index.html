@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FLATWALE premium real estate">
+  <link rel="icon" type="image/png" href="flatwale-logo.png">
+  <title>FLATWALE – Premium Real Estate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body data-page="home">
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="FLATWALE home"><img src="flatwale-navbar-logo.png" alt="FLATWALE" class="navbar-brand-logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="properties.html">Properties</a></li>
+          <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-accent btn-sm" href="contact.html?interest=Selling%20a%20property">Sell Your Property</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-slider" id="heroSlider" aria-label="Featured property showcase">
+        <div class="hero-slides" id="heroSlides"></div>
+        <div class="hero-copy">
+          <div class="eyebrow" id="heroEyebrowText"><i class="bi bi-stars"></i> Verified Flats & Residences in Pune</div>
+          <h1 id="heroMainTitle">Find Your<br>Perfect <span>Home.</span></h1>
+          <p class="lead" id="heroMainSubtitle">Discover RERA-verified flats with transparent USPs, video walkthroughs, and direct advisor support across Pune's prime neighbourhoods.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="properties.html" class="btn btn-accent btn-lg">Explore Properties <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="contact.html" class="btn btn-outline-brand btn-lg">Talk to an Expert</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="statPropertiesVal">24+</strong><span>Verified Flats</span></div>
+            <div><strong id="statClientsVal">98%</strong><span>Happy Clients</span></div>
+            <div><strong id="statYearsVal">10+ Yrs</strong><span>Pune Expertise</span></div>
+          </div>
+        </div>
+        <div class="hero-slider-controls">
+          <button type="button" id="heroPrev" aria-label="Previous property"><i class="bi bi-chevron-left"></i></button>
+          <div class="hero-dots" id="heroDots"></div>
+          <button type="button" id="heroNext" aria-label="Next property"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="property-search-wrap">
+      <div class="container">
+        <form class="property-search" id="propertySearch" action="properties.html" method="get">
+          <div class="search-heading-row">
+            <div class="search-heading">
+              <span>Find your place</span>
+              <h2>Search verified flats & homes in Pune</h2>
+            </div>
+            <div class="search-quick-tabs" role="tablist" aria-label="Quick property filters">
+              <button type="button" class="is-active" data-search-tab="all">All</button>
+              <button type="button" data-search-tab="buy">Buy</button>
+              <button type="button" data-search-tab="rent">Rent</button>
+              <button type="button" data-search-tab="lease">Lease</button>
+              <button type="button" data-search-tab="launch">New Launch</button>
+              <a href="contact.html?interest=Selling%20a%20property" class="search-tab-link">Sell Your Flat</a>
+            </div>
+          </div>
+          <input type="hidden" name="listingType" id="heroListingTypeInput" value="all">
+          <input type="hidden" name="status" id="heroStatusInput" value="all">
+          <div class="search-fields">
+            <label>
+              <span><i class="bi bi-search"></i> Keyword</span>
+              <input type="text" name="keyword" placeholder="Villa, penthouse, area...">
+            </label>
+            <label>
+              <span><i class="bi bi-geo-alt"></i> Location</span>
+              <select name="location" id="heroLocation"><option value="all">All Pune locations</option></select>
+            </label>
+            <label>
+              <span><i class="bi bi-house"></i> Property type</span>
+              <select name="type">
+                <option value="all">Any type</option>
+                <option value="Penthouse">Penthouse</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Row House">Row House</option>
+              </select>
+            </label>
+            <label>
+              <span><i class="bi bi-wallet2"></i> Budget</span>
+              <select name="budget" id="heroBudget">
+                <option value="all">Any budget</option>
+                <option value="5">Up to ₹5 Cr</option>
+                <option value="8">Up to ₹8 Cr</option>
+                <option value="10">Up to ₹10 Cr</option>
+                <option value="15">Up to ₹15 Cr</option>
+              </select>
+            </label>
+            <label>
+              <span><i class="bi bi-grid-3x3-gap"></i> BHK</span>
+              <select name="bhk">
+                <option value="all">Any BHK</option>
+                <option value="1 BHK">1 BHK</option>
+                <option value="2 BHK">2 BHK</option>
+                <option value="3 BHK">3 BHK</option>
+                <option value="4 BHK">4 BHK</option>
+                <option value="5 BHK">5 BHK</option>
+                <option value="6 BHK">6 BHK</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-accent search-submit"><i class="bi bi-search me-2"></i>Search</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section location-section">
+      <div class="container">
+        <div class="section-heading heading-row">
+          <div><span>Explore Pune</span><h2>Find homes in your favourite neighbourhood</h2></div>
+          <a href="properties.html" class="btn btn-outline-brand">Browse all locations <i class="bi bi-chevron-right"></i></a>
+        </div>
+        <div class="row g-4" id="locationShowcase"></div>
+      </div>
+    </section>
+
+    <section class="builders-section">
+      <div class="container">
+        <div class="builders-heading">
+          <span>Premium developer network</span>
+          <h2>Explore homes from trusted Pune brands</h2>
+          <p>Discover select residences from leading developers known for quality, design and long-term value.</p>
+        </div>
+      </div>
+      <div class="builder-marquee" aria-label="Premium property developers">
+        <div class="builder-track" id="builderTrack"></div>
+      </div>
+    </section>
+
+    <section class="emi-section">
+      <div class="container">
+        <div class="emi-panel">
+          <div class="emi-copy">
+            <span>Plan your purchase</span>
+            <h2>Calculate your home loan EMI</h2>
+            <p>Estimate your monthly payment instantly and plan a comfortable budget before choosing your Pune property.</p>
+            <div class="emi-benefits">
+              <div><i class="bi bi-calculator"></i><span><strong>Instant estimate</strong><small>Clear monthly payment preview</small></span></div>
+              <div><i class="bi bi-shield-check"></i><span><strong>Plan with confidence</strong><small>Compare tenure and interest options</small></span></div>
+            </div>
+          </div>
+          <form class="emi-calculator" id="emiCalculator">
+            <div class="emi-input-grid">
+              <label><span>Loan amount</span><div class="emi-input"><b>₹</b><input id="emiLoan" type="number" min="100000" step="100000" value="5000000" required><small>₹5,000,000</small></div></label>
+              <label><span>Interest rate</span><div class="emi-input"><input id="emiRate" type="number" min="1" max="30" step="0.1" value="8.5" required><b>% p.a.</b></div></label>
+              <label><span>Loan tenure</span><div class="emi-input"><input id="emiTenure" type="number" min="1" max="30" step="1" value="20" required><b>Years</b></div></label>
+            </div>
+            <div class="emi-result">
+              <div><span>Your estimated monthly EMI</span><strong id="emiMonthly">₹0</strong><small>Principal + interest</small></div>
+              <div class="emi-result-grid">
+                <span><b>Principal</b><strong id="emiPrincipal">₹0</strong></span>
+                <span><b>Total interest</b><strong id="emiInterest">₹0</strong></span>
+                <span><b>Total payment</b><strong id="emiTotal">₹0</strong></span>
+              </div>
+            </div>
+            <a href="contact.html?interest=Buying%20a%20home" class="btn btn-accent">Talk to a home loan advisor <i class="bi bi-arrow-right ms-2"></i></a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="bank-section">
+      <div class="container">
+        <div class="bank-heading">
+          <span>Home loan partners</span>
+          <h2>Explore home loans with trusted banks</h2>
+          <p>Compare financing options from leading Indian banks with expert guidance from FLATWALE.</p>
+        </div>
+      </div>
+      <div class="bank-marquee" aria-label="Trusted bank partners">
+        <div class="bank-track" id="bankTrack"></div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-heading heading-row">
+          <div>
+            <span>Featured collection</span>
+            <h2>Exceptional homes, selected for you</h2>
+            <div class="search-quick-tabs mt-3" id="featuredListingTabs">
+              <button type="button" class="is-active" data-featured-tab="all">All</button>
+              <button type="button" data-featured-tab="Sell">For Sale</button>
+              <button type="button" data-featured-tab="Rent">For Rent</button>
+              <button type="button" data-featured-tab="Lease">For Lease</button>
+            </div>
+          </div>
+          <a href="properties.html" class="btn btn-outline-brand">View all properties <i class="bi bi-chevron-right"></i></a>
+        </div>
+        <div class="row g-4" id="featuredProperties"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="section-heading">
+              <span>Why FLATWALE</span><h2>Property search, made personal</h2>
+              <p>Clear advice, verified listings and local expertise at every step.</p>
+            </div>
+            <div class="feature-grid">
+              <div><i class="bi bi-shield-check"></i><h3>Verified listings</h3><p>Every property is checked before it reaches you.</p></div>
+              <div><i class="bi bi-person-check"></i><h3>Expert guidance</h3><p>Trusted advisors who understand your needs.</p></div>
+              <div><i class="bi bi-geo-alt"></i><h3>Prime locations</h3><p>Homes in the country's most desirable areas.</p></div>
+              <div><i class="bi bi-chat-square-heart"></i><h3>End-to-end support</h3><p>We stay with you from search to handover.</p></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="image-mosaic">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&auto=format&fit=crop&q=80" alt="Luxury interior">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&auto=format&fit=crop&q=80" alt="Luxury living room">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&auto=format&fit=crop&q=80" alt="Modern dining room">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-heading text-center mx-auto"><span>Client stories</span><h2>Trusted by discerning home seekers</h2></div>
+        <div class="row g-4 mt-2" id="testimonialGrid"></div>
+      </div>
+    </section>
+
+    <section class="parallax-section">
+      <div class="parallax-content container">
+        <span><i class="bi bi-geo-alt-fill me-2"></i>Pune, reimagined</span>
+        <h2>Live closer to everything that matters</h2>
+        <p>From peaceful hillside addresses to vibrant city neighbourhoods, discover a Pune home that fits the way you want to live.</p>
+        <a href="properties.html" class="btn btn-accent btn-lg">Explore Pune Properties <i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+    </section>
+
+    <section class="seller-section">
+      <div class="container">
+        <div class="seller-panel">
+          <div class="seller-copy">
+            <span>Sell with confidence</span>
+            <h2>Thinking of selling your property?</h2>
+            <p>Get expert pricing guidance, professional marketing and access to serious Pune buyers—all managed by one dedicated advisor.</p>
+            <div class="seller-actions">
+              <a href="contact.html?interest=Selling%20a%20property" class="btn btn-accent btn-lg">Sell Your Property <i class="bi bi-arrow-right ms-2"></i></a>
+              <a href="https://wa.me/919876543210?text=Hello%20FLATWALE%2C%20I%20want%20to%20sell%20my%20property." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg"><i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp</a>
+            </div>
+          </div>
+          <div class="seller-steps">
+            <div><b>01</b><span><strong>Property review</strong><small>We assess location, condition and market value.</small></span></div>
+            <div><b>02</b><span><strong>Professional marketing</strong><small>Premium photos, listing copy and buyer reach.</small></span></div>
+            <div><b>03</b><span><strong>Offers & handover</strong><small>We manage enquiries, visits and closing support.</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-panel">
+          <div class="newsletter-copy">
+            <span><i class="bi bi-envelope-paper-heart me-2"></i>FLATWALE newsletter</span>
+            <h2>Stay ahead of Pune's property market</h2>
+            <p>Receive handpicked properties, neighbourhood insights and expert buying advice—straight to your inbox.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail">Email address</label>
+            <div class="newsletter-input-group">
+              <i class="bi bi-envelope"></i>
+              <input id="newsletterEmail" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button type="submit" class="btn btn-accent">Subscribe <i class="bi bi-arrow-right ms-2"></i></button>
+            </div>
+            <p class="newsletter-note">No spam. Only useful property updates.</p>
+            <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container text-center"><h2>Ready to find your perfect home?</h2><p>Let our experts guide you through every step.</p><a href="contact.html" class="btn btn-accent btn-lg">Get in touch <i class="bi bi-envelope ms-2"></i></a></div></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4"><img src="flatwale-logo.png" alt="FLATWALE" class="footer-logo"><p>Premium real estate for discerning buyers.</p><div class="footer-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a></div></div>
+        <div class="col-lg-2"><h3>Explore</h3><a href="about.html">About</a><a href="properties.html">Properties</a><a href="blogs.html">Blogs</a></div>
+        <div class="col-lg-3"><h3>Support</h3><a href="contact.html">Contact Us</a><a href="contact.html#faq">FAQs</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></div>
+        <div class="col-lg-3"><h3>Visit us</h3><p>Premium Realty House<br>Pune, Maharashtra</p><a href="tel:+919876543210">+91 98765 43210</a></div>
+      </div>
+      <div class="footer-bottom">© 2026 FLATWALE. All rights reserved.</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
