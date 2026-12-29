@@ -530,6 +530,7 @@ async function loadSettings() {
     document.getElementById('setHeroEyebrow').value = s.heroEyebrow || '';
     document.getElementById('setHeroTitle').value = s.heroTitle || '';
     document.getElementById('setHeroSubtitle').value = s.heroSubtitle || '';
+    document.getElementById('setHeroVideoUrl').value = s.heroVideoUrl || '';
     document.getElementById('setStatProps').value = s.statProperties || '';
     document.getElementById('setStatClients').value = s.statClients || '';
     document.getElementById('setStatYears').value = s.statYears || '';
@@ -551,6 +552,7 @@ document.getElementById('settingsForm').addEventListener('submit', async event =
         heroEyebrow: document.getElementById('setHeroEyebrow').value.trim(),
         heroTitle: document.getElementById('setHeroTitle').value.trim(),
         heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
+        heroVideoUrl: document.getElementById('setHeroVideoUrl').value.trim(),
         statProperties: document.getElementById('setStatProps').value.trim(),
         statClients: document.getElementById('setStatClients').value.trim(),
         statYears: document.getElementById('setStatYears').value.trim()
