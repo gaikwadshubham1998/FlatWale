@@ -508,6 +508,7 @@ function initSiteSettingsUI() {
 
   // Contact page hydration
   const contactHours = document.getElementById('contactHours');
+  const contactHoursText = document.getElementById('contactHoursText');
   const contactPhoneText = document.getElementById('contactPhoneText');
   const contactPhoneLink = document.getElementById('contactPhoneLink');
   const contactWhatsappLink = document.getElementById('contactWhatsappLink');
@@ -518,6 +519,7 @@ function initSiteSettingsUI() {
   const contactMapOpenLink = document.getElementById('contactMapOpenLink');
 
   if (contactHours && siteSettings.officeHours) contactHours.textContent = `Our team is available ${siteSettings.officeHours}.`;
+  if (contactHoursText && siteSettings.officeHours) contactHoursText.textContent = siteSettings.officeHours;
   if (contactPhoneText && siteSettings.phoneNumber) contactPhoneText.textContent = siteSettings.phoneNumber;
   if (contactPhoneLink && siteSettings.phoneNumber) contactPhoneLink.href = `tel:${siteSettings.phoneNumber.replace(/\s+/g, '')}`;
   if (contactWhatsappLink) contactWhatsappLink.href = whatsappUrl('Hello FLATWALE, I would like to speak with an advisor.');
@@ -551,6 +553,14 @@ function initSiteSettingsUI() {
   setTxt('aboutStat2Lbl', siteSettings.aboutStat2Label);
   setTxt('aboutStat3Val', siteSettings.aboutStat3Value);
   setTxt('aboutStat3Lbl', siteSettings.aboutStat3Label);
+  setTxt('aboutValuesEyebrow', siteSettings.aboutValuesEyebrow);
+  setTxt('aboutValuesTitle', siteSettings.aboutValuesTitle);
+  setTxt('aboutValue1Title', siteSettings.aboutValue1Title);
+  setTxt('aboutValue1Desc', siteSettings.aboutValue1Desc);
+  setTxt('aboutValue2Title', siteSettings.aboutValue2Title);
+  setTxt('aboutValue2Desc', siteSettings.aboutValue2Desc);
+  setTxt('aboutValue3Title', siteSettings.aboutValue3Title);
+  setTxt('aboutValue3Desc', siteSettings.aboutValue3Desc);
   const aboutImg = document.getElementById('aboutImage');
   if (aboutImg && siteSettings.aboutImage) {
     aboutImg.src = normalizeImageUrl(siteSettings.aboutImage, aboutImg.src);

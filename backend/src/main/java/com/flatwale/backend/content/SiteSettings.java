@@ -48,6 +48,17 @@ public class SiteSettings {
     private String aboutStat2Label;
     private String aboutStat3Value;
     private String aboutStat3Label;
+    private String aboutValuesEyebrow;
+    private String aboutValuesTitle;
+    private String aboutValue1Title;
+    @Column(length = 1000)
+    private String aboutValue1Desc;
+    private String aboutValue2Title;
+    @Column(length = 1000)
+    private String aboutValue2Desc;
+    private String aboutValue3Title;
+    @Column(length = 1000)
+    private String aboutValue3Desc;
 
     // Website Color Theme
     private String themePrimary;
@@ -111,6 +122,22 @@ public class SiteSettings {
     public void setAboutStat3Value(String aboutStat3Value) { this.aboutStat3Value = aboutStat3Value; }
     public String getAboutStat3Label() { return aboutStat3Label; }
     public void setAboutStat3Label(String aboutStat3Label) { this.aboutStat3Label = aboutStat3Label; }
+    public String getAboutValuesEyebrow() { return aboutValuesEyebrow; }
+    public void setAboutValuesEyebrow(String aboutValuesEyebrow) { this.aboutValuesEyebrow = aboutValuesEyebrow; }
+    public String getAboutValuesTitle() { return aboutValuesTitle; }
+    public void setAboutValuesTitle(String aboutValuesTitle) { this.aboutValuesTitle = aboutValuesTitle; }
+    public String getAboutValue1Title() { return aboutValue1Title; }
+    public void setAboutValue1Title(String aboutValue1Title) { this.aboutValue1Title = aboutValue1Title; }
+    public String getAboutValue1Desc() { return aboutValue1Desc; }
+    public void setAboutValue1Desc(String aboutValue1Desc) { this.aboutValue1Desc = aboutValue1Desc; }
+    public String getAboutValue2Title() { return aboutValue2Title; }
+    public void setAboutValue2Title(String aboutValue2Title) { this.aboutValue2Title = aboutValue2Title; }
+    public String getAboutValue2Desc() { return aboutValue2Desc; }
+    public void setAboutValue2Desc(String aboutValue2Desc) { this.aboutValue2Desc = aboutValue2Desc; }
+    public String getAboutValue3Title() { return aboutValue3Title; }
+    public void setAboutValue3Title(String aboutValue3Title) { this.aboutValue3Title = aboutValue3Title; }
+    public String getAboutValue3Desc() { return aboutValue3Desc; }
+    public void setAboutValue3Desc(String aboutValue3Desc) { this.aboutValue3Desc = aboutValue3Desc; }
 
     public String getThemePrimary() { return themePrimary; }
     public void setThemePrimary(String themePrimary) { this.themePrimary = themePrimary; }

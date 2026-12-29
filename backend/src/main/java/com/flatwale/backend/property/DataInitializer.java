@@ -419,6 +419,17 @@ public class DataInitializer implements CommandLineRunner {
                 s.setThemeSurface("#f5f3ee");
                 changed = true;
             }
+            if (s.getAboutValuesTitle() == null || s.getAboutValuesTitle().isBlank()) {
+                s.setAboutValuesEyebrow("Our values");
+                s.setAboutValuesTitle("What guides every conversation");
+                s.setAboutValue1Title("Transparency");
+                s.setAboutValue1Desc("Clear information and honest guidance, always.");
+                s.setAboutValue2Title("Care");
+                s.setAboutValue2Desc("Every client and every decision receives personal attention.");
+                s.setAboutValue3Title("Quality");
+                s.setAboutValue3Desc("Only properties and advice that meet our standards.");
+                changed = true;
+            }
             if (changed) siteSettingsRepository.save(s);
             return;
         }
@@ -451,6 +462,14 @@ public class DataInitializer implements CommandLineRunner {
         s.setAboutStat2Label("Experts");
         s.setAboutStat3Value("12");
         s.setAboutStat3Label("Pune Localities");
+        s.setAboutValuesEyebrow("Our values");
+        s.setAboutValuesTitle("What guides every conversation");
+        s.setAboutValue1Title("Transparency");
+        s.setAboutValue1Desc("Clear information and honest guidance, always.");
+        s.setAboutValue2Title("Care");
+        s.setAboutValue2Desc("Every client and every decision receives personal attention.");
+        s.setAboutValue3Title("Quality");
+        s.setAboutValue3Desc("Only properties and advice that meet our standards.");
         s.setThemePrimary("#10243a");
         s.setThemeAccent("#c8a66a");
         s.setThemeSurface("#f5f3ee");

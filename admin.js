@@ -573,6 +573,14 @@ async function loadSettings() {
     document.getElementById('setAboutStat2Lbl').value = s.aboutStat2Label || '';
     document.getElementById('setAboutStat3Val').value = s.aboutStat3Value || '';
     document.getElementById('setAboutStat3Lbl').value = s.aboutStat3Label || '';
+    document.getElementById('setAboutValuesEyebrow').value = s.aboutValuesEyebrow || '';
+    document.getElementById('setAboutValuesTitle').value = s.aboutValuesTitle || '';
+    document.getElementById('setAboutVal1Title').value = s.aboutValue1Title || '';
+    document.getElementById('setAboutVal1Desc').value = s.aboutValue1Desc || '';
+    document.getElementById('setAboutVal2Title').value = s.aboutValue2Title || '';
+    document.getElementById('setAboutVal2Desc').value = s.aboutValue2Desc || '';
+    document.getElementById('setAboutVal3Title').value = s.aboutValue3Title || '';
+    document.getElementById('setAboutVal3Desc').value = s.aboutValue3Desc || '';
     document.getElementById('setThemePrimary').value = s.themePrimary || '#10243a';
     document.getElementById('setThemeAccent').value = s.themeAccent || '#c8a66a';
     document.getElementById('setThemeSurface').value = s.themeSurface || '#f5f3ee';
@@ -631,7 +639,15 @@ document.getElementById('aboutSettingsForm').addEventListener('submit', e => {
     aboutStat2Value: document.getElementById('setAboutStat2Val').value.trim(),
     aboutStat2Label: document.getElementById('setAboutStat2Lbl').value.trim(),
     aboutStat3Value: document.getElementById('setAboutStat3Val').value.trim(),
-    aboutStat3Label: document.getElementById('setAboutStat3Lbl').value.trim()
+    aboutStat3Label: document.getElementById('setAboutStat3Lbl').value.trim(),
+    aboutValuesEyebrow: document.getElementById('setAboutValuesEyebrow').value.trim(),
+    aboutValuesTitle: document.getElementById('setAboutValuesTitle').value.trim(),
+    aboutValue1Title: document.getElementById('setAboutVal1Title').value.trim(),
+    aboutValue1Desc: document.getElementById('setAboutVal1Desc').value.trim(),
+    aboutValue2Title: document.getElementById('setAboutVal2Title').value.trim(),
+    aboutValue2Desc: document.getElementById('setAboutVal2Desc').value.trim(),
+    aboutValue3Title: document.getElementById('setAboutVal3Title').value.trim(),
+    aboutValue3Desc: document.getElementById('setAboutVal3Desc').value.trim()
   }, 'About page updated successfully.');
 });
 
