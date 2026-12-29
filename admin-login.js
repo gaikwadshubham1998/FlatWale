@@ -1,6 +1,8 @@
 const API_BASE = (window.FLATWALE_CONFIG && window.FLATWALE_CONFIG.apiBaseUrl)
   ? window.FLATWALE_CONFIG.apiBaseUrl
-  : (window.location.protocol.startsWith('http') && window.location.port !== '5500' ? window.location.origin : 'http://localhost:8080');
+  : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? (window.location.port === '5500' ? 'http://localhost:8080' : window.location.origin)
+      : (window.location.hostname.endsWith('onrender.com') ? window.location.origin : 'https://flatwale-platform.onrender.com'));
 const AUTH_KEY='flatwale-admin-auth';
 const form=document.getElementById('adminLoginForm');
 const status=document.getElementById('adminLoginStatus');
