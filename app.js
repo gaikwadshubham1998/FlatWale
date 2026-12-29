@@ -575,37 +575,18 @@ function initEmiCalculator(defaultLoan = 5000000) {
 
 function initHeroVideo() {
   const container = document.getElementById('heroVideoBg');
-  const soundBtn = document.getElementById('heroSoundToggle');
   if (!container) return;
   const rawUrl = siteSettings.heroVideoUrl !== undefined ? siteSettings.heroVideoUrl : 'https://www.youtube.com/watch?v=jPkBJY1KI_Q';
   const videoId = extractYoutubeId(rawUrl);
   if (!videoId) {
     container.innerHTML = '';
     container.dataset.videoId = '';
-    if (soundBtn) soundBtn.hidden = true;
     return;
   }
-  if (soundBtn) soundBtn.hidden = false;
   if (container.dataset.videoId === videoId) return;
   container.dataset.videoId = videoId;
-  const src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&enablejsapi=1`;
+  const src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1`;
   container.innerHTML = `<iframe id="heroBgIframe" src="${src}" title="FLATWALE Pune Luxury Flats Walkthrough" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="hero-slide-shade"></div>`;
-
-  if (soundBtn && !soundBtn.dataset.bound) {
-    soundBtn.dataset.bound = '1';
-    let muted = true;
-    soundBtn.addEventListener('click', () => {
-      const iframe = document.getElementById('heroBgIframe');
-      if (!iframe || !iframe.contentWindow) return;
-      muted = !muted;
-      const cmd = muted ? 'mute' : 'unMute';
-      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: cmd, args: '' }), '*');
-      soundBtn.innerHTML = muted
-        ? '<i class="bi bi-volume-mute-fill"></i><span>Muted Tour</span>'
-        : '<i class="bi bi-volume-up-fill"></i><span>Sound On</span>';
-      soundBtn.classList.toggle('is-unmuted', !muted);
-    });
-  }
 }
 
 function initHeroSlider() {
