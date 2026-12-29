@@ -29,6 +29,7 @@
         <button type="button" class="admin-tab" data-tab="about" title="Edit About Us page story, image & stats"><i class="bi bi-info-circle"></i><span>About Page</span></button>
         <button type="button" class="admin-tab" data-tab="contact" title="Edit Phone, WhatsApp, Office Hours & Google Map"><i class="bi bi-geo-alt"></i><span>Contact &amp; Map</span></button>
         <button type="button" class="admin-tab" data-tab="theme" title="Customize website color theme & presets"><i class="bi bi-palette"></i><span>Theme</span></button>
+        <button type="button" class="admin-tab" data-tab="buttons" title="Edit button text across the website"><i class="bi bi-ui-checks-grid"></i><span>Buttons &amp; CTAs</span></button>
         <button type="button" class="admin-tab" data-tab="content" title="Publish blogs and manage client reviews"><i class="bi bi-journal-richtext"></i><span>Blogs &amp; Reviews</span></button>
         <button type="button" class="admin-tab" data-tab="partners" title="Manage developer and home loan bank logos"><i class="bi bi-award"></i><span>Builders &amp; Banks</span></button>
       </nav>
@@ -504,6 +505,46 @@
       </div>
     </section>
 
+    <!-- TAB: BUTTONS & CTAS -->
+    <section class="admin-panel-view" data-panel="buttons" hidden>
+      <div class="admin-drive-banner">
+        <i class="bi bi-ui-checks-grid"></i>
+        <div>
+          <strong>Website Buttons &amp; Call-to-Action Labels</strong>
+          <span>Customize the text of buttons across your Navbar, Hero, Property Sections, Contact Form, and Callback Popup.</span>
+        </div>
+      </div>
+
+      <form class="admin-form" id="buttonLabelsForm">
+        <div class="admin-form-heading">
+          <div>
+            <span>Complete Control</span>
+            <h2>Edit Website Button Text <span class="admin-tip" data-tooltip="Change any button label below and save. Updates apply across all customer pages immediately.">?</span></h2>
+          </div>
+          <button type="button" class="btn btn-outline-brand" id="resetButtonsDefaultBtn"><i class="bi bi-arrow-counterclockwise"></i> Reset Defaults</button>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_navCta">Navbar Top-Right Button</label><input id="btnLabel_navCta" placeholder="Sell Your Property"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_heroPrimaryBtn">Hero Primary Button</label><input id="btnLabel_heroPrimaryBtn" placeholder="Explore Properties"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_heroSecondaryBtn">Hero Secondary Button</label><input id="btnLabel_heroSecondaryBtn" placeholder="Talk to an Expert"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_searchBtn">Search Bar Button</label><input id="btnLabel_searchBtn" placeholder="Search"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_browseLocationsBtn">Locations Section Button</label><input id="btnLabel_browseLocationsBtn" placeholder="Browse all locations"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_loanAdvisorBtn">EMI Calculator CTA Button</label><input id="btnLabel_loanAdvisorBtn" placeholder="Talk to a home loan advisor"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_viewAllPropertiesBtn">Featured Section Button</label><input id="btnLabel_viewAllPropertiesBtn" placeholder="View all properties"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_exploreLaunchesBtn">New Launches Button</label><input id="btnLabel_exploreLaunchesBtn" placeholder="Explore all launches"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_viewAllPrebookingsBtn">Pre-Booking Section Button</label><input id="btnLabel_viewAllPrebookingsBtn" placeholder="View all pre-bookings"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_explorePuneBtn">Brand Showcase Button</label><input id="btnLabel_explorePuneBtn" placeholder="Explore Pune Properties"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_sellPrimaryBtn">Sell With Us Primary Button</label><input id="btnLabel_sellPrimaryBtn" placeholder="Sell Your Property"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_sellWhatsappBtn">Sell With Us WhatsApp Button</label><input id="btnLabel_sellWhatsappBtn" placeholder="Chat on WhatsApp"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_newsletterBtn">Newsletter Button</label><input id="btnLabel_newsletterBtn" placeholder="Subscribe"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_footerCtaBtn">Bottom Ready-to-Find CTA</label><input id="btnLabel_footerCtaBtn" placeholder="Get in touch"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_contactSubmitBtn">Contact Form Submit Button</label><input id="btnLabel_contactSubmitBtn" placeholder="Send Enquiry"></div>
+          <div class="col-md-4 col-sm-6"><label for="btnLabel_popupSubmitBtn">Callback Popup Submit Button</label><input id="btnLabel_popupSubmitBtn" placeholder="Request Callback"></div>
+          <div class="col-12 mt-3"><button type="submit" class="btn btn-accent" id="saveButtonsBtn"><i class="bi bi-save"></i> Save Button Labels</button></div>
+        </div>
+      </form>
+    </section>
+
     <!-- TAB 6: BLOGS & TESTIMONIALS -->
     <section class="admin-panel-view" data-panel="content" hidden>
       <div class="admin-drive-banner">
@@ -638,6 +679,6 @@
     </div><!-- /.admin-main-area -->
   </div><!-- /.admin-app -->
 
-  <script src="admin.js?v=18"></script>
+  <script src="admin.js?v=19"></script>
 </body>
 </html>

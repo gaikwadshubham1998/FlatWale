@@ -43,8 +43,8 @@
           <h1 id="heroMainTitle">Find Your<br>Perfect <span>Home.</span></h1>
           <p class="lead" id="heroMainSubtitle">Discover RERA-verified luxury flats with transparent USPs, live video walkthroughs, and direct advisor support across Pune's finest neighbourhoods.</p>
           <div class="d-flex flex-wrap gap-3 justify-content-center">
-            <a href="properties.html" class="btn btn-accent btn-lg">Explore Properties <i class="bi bi-arrow-right ms-2"></i></a>
-            <a href="contact.html" class="btn btn-outline-brand btn-lg">Talk to an Expert</a>
+            <a href="properties.html" class="btn btn-accent btn-lg"><span data-btn-key="heroPrimaryBtn">Explore Properties</span> <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="contact.html" class="btn btn-outline-brand btn-lg"><span data-btn-key="heroSecondaryBtn">Talk to an Expert</span></a>
           </div>
           <div class="hero-stats">
             <div><strong id="statPropertiesVal">24+</strong><span>Verified Flats</span></div>
@@ -116,7 +116,7 @@
                 <option value="6 BHK">6 BHK</option>
               </select>
             </label>
-            <button type="submit" class="btn btn-accent search-submit"><i class="bi bi-search me-2"></i>Search</button>
+            <button type="submit" class="btn btn-accent search-submit"><i class="bi bi-search me-2"></i><span data-btn-key="searchBtn">Search</span></button>
           </div>
         </form>
       </div>
@@ -126,7 +126,7 @@
       <div class="container">
         <div class="section-heading heading-row">
           <div><span>Explore Pune</span><h2>Find homes in your favourite neighbourhood</h2></div>
-          <a href="properties.html" class="btn btn-outline-brand">Browse all locations <i class="bi bi-chevron-right"></i></a>
+          <a href="properties.html" class="btn btn-outline-brand"><span data-btn-key="browseLocationsBtn">Browse all locations</span> <i class="bi bi-chevron-right"></i></a>
         </div>
         <div class="row g-4" id="locationShowcase"></div>
       </div>
@@ -171,7 +171,7 @@
                 <span><b>Total payment</b><strong id="emiTotal">₹0</strong></span>
               </div>
             </div>
-            <a href="contact.html?interest=Buying%20a%20home" class="btn btn-accent">Talk to a home loan advisor <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="contact.html?interest=Buying%20a%20home" class="btn btn-accent"><span data-btn-key="loanAdvisorBtn">Talk to a home loan advisor</span> <i class="bi bi-arrow-right ms-2"></i></a>
           </form>
         </div>
       </div>
@@ -203,7 +203,7 @@
               <button type="button" data-featured-tab="Lease">For Lease</button>
             </div>
           </div>
-          <a href="properties.html" class="btn btn-outline-brand">View all properties <i class="bi bi-chevron-right"></i></a>
+          <a href="properties.html" class="btn btn-outline-brand"><span data-btn-key="viewAllPropertiesBtn">View all properties</span> <i class="bi bi-chevron-right"></i></a>
         </div>
         <div class="row g-4" id="featuredProperties"></div>
       </div>
@@ -216,7 +216,7 @@
             <span>Upcoming &amp; New Launches</span>
             <h2>New projects launching soon in Pune</h2>
           </div>
-          <a href="properties.html?status=New%20Launch" class="btn btn-outline-brand">Explore all launches <i class="bi bi-chevron-right"></i></a>
+          <a href="properties.html?status=New%20Launch" class="btn btn-outline-brand"><span data-btn-key="exploreLaunchesBtn">Explore all launches</span> <i class="bi bi-chevron-right"></i></a>
         </div>
         <div class="row g-4" id="newLaunchGrid"></div>
       </div>
@@ -230,7 +230,7 @@
             <h2>Reserve early-bird units before public launch</h2>
             <p>Lock in launch pricing, preferred floor selection, and zero floor-rise benefits on select Pune projects.</p>
           </div>
-          <a href="properties.html?status=Pre-Booking%20Open" class="btn btn-accent">View all pre-bookings <i class="bi bi-arrow-right ms-2"></i></a>
+          <a href="properties.html?status=Pre-Booking%20Open" class="btn btn-accent"><span data-btn-key="viewAllPrebookingsBtn">View all pre-bookings</span> <i class="bi bi-arrow-right ms-2"></i></a>
         </div>
         <div class="row g-4" id="preBookingGrid"></div>
       </div>
@@ -279,7 +279,7 @@
         <span><i class="bi bi-geo-alt-fill me-2"></i>Pune, reimagined</span>
         <h2>Live closer to everything that matters</h2>
         <p>From peaceful hillside addresses to vibrant city neighbourhoods, discover a Pune home that fits the way you want to live.</p>
-        <a href="properties.html" class="btn btn-accent btn-lg">Explore Pune Properties <i class="bi bi-arrow-right ms-2"></i></a>
+        <a href="properties.html" class="btn btn-accent btn-lg"><span data-btn-key="explorePuneBtn">Explore Pune Properties</span> <i class="bi bi-arrow-right ms-2"></i></a>
       </div>
     </section>
 
@@ -292,8 +292,8 @@
             <h2>Thinking of selling your property?</h2>
             <p>Get expert pricing guidance, professional marketing and access to serious Pune buyers—all managed by one dedicated advisor.</p>
             <div class="seller-actions">
-              <a href="contact.html?interest=Selling%20a%20property" class="btn btn-accent btn-lg">Sell Your Property <i class="bi bi-arrow-right ms-2"></i></a>
-              <a href="https://wa.me/919876543210?text=Hello%20FLATWALE%2C%20I%20want%20to%20sell%20my%20property." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg"><i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp</a>
+              <a href="contact.html?interest=Selling%20a%20property" class="btn btn-accent btn-lg"><span data-btn-key="sellPrimaryBtn">Sell Your Property</span> <i class="bi bi-arrow-right ms-2"></i></a>
+              <a href="https://wa.me/919876543210?text=Hello%20FLATWALE%2C%20I%20want%20to%20sell%20my%20property." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg"><i class="bi bi-whatsapp me-2"></i><span data-btn-key="sellWhatsappBtn">Chat on WhatsApp</span></a>
             </div>
           </div>
           <div class="seller-steps">
@@ -318,7 +318,7 @@
             <div class="newsletter-input-group">
               <i class="bi bi-envelope"></i>
               <input id="newsletterEmail" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
-              <button type="submit" class="btn btn-accent">Subscribe <i class="bi bi-arrow-right ms-2"></i></button>
+              <button type="submit" class="btn btn-accent"><span data-btn-key="newsletterBtn">Subscribe</span> <i class="bi bi-arrow-right ms-2"></i></button>
             </div>
             <p class="newsletter-note">No spam. Only useful property updates.</p>
             <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
@@ -327,7 +327,7 @@
       </div>
     </section>
 
-    <section class="cta"><div class="container text-center"><h2>Ready to find your perfect home?</h2><p>Let our experts guide you through every step.</p><a href="contact.html" class="btn btn-accent btn-lg">Get in touch <i class="bi bi-envelope ms-2"></i></a></div></section>
+    <section class="cta"><div class="container text-center"><h2>Ready to find your perfect home?</h2><p>Let our experts guide you through every step.</p><a href="contact.html" class="btn btn-accent btn-lg"><span data-btn-key="footerCtaBtn">Get in touch</span> <i class="bi bi-envelope ms-2"></i></a></div></section>
   </main>
 
   <footer class="footer">
@@ -342,6 +342,6 @@
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

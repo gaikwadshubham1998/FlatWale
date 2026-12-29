@@ -69,6 +69,10 @@ public class SiteSettings {
     @Column(length = 8000)
     private String faqsJson;
 
+    // Website Button Labels (JSON object of key -> label)
+    @Column(length = 4000)
+    private String buttonLabelsJson;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getWhatsappNumber() { return whatsappNumber; }
@@ -151,4 +155,6 @@ public class SiteSettings {
     public void setThemeSurface(String themeSurface) { this.themeSurface = themeSurface; }
     public String getFaqsJson() { return faqsJson; }
     public void setFaqsJson(String faqsJson) { this.faqsJson = faqsJson; }
+    public String getButtonLabelsJson() { return buttonLabelsJson; }
+    public void setButtonLabelsJson(String buttonLabelsJson) { this.buttonLabelsJson = buttonLabelsJson; }
 }

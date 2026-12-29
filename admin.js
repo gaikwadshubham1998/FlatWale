@@ -621,6 +621,7 @@ async function loadSettings() {
     refreshAdminMapPreview();
     refreshHeroVideoPreview();
     initAdminFaqsFromSettings(s);
+    initButtonLabelsForm(s);
   } catch (error) {
     console.warn(error);
   }
@@ -851,6 +852,54 @@ document.getElementById('themeSettingsForm').addEventListener('submit', e => {
     themeAccent: document.getElementById('setThemeAccent').value,
     themeSurface: document.getElementById('setThemeSurface').value
   }, 'Website color theme saved! Refresh customer pages to see the new palette.');
+});
+
+// --- Website Button Labels ---
+const DEFAULT_BUTTON_LABELS = {
+  navCta: 'Sell Your Property',
+  heroPrimaryBtn: 'Explore Properties',
+  heroSecondaryBtn: 'Talk to an Expert',
+  searchBtn: 'Search',
+  browseLocationsBtn: 'Browse all locations',
+  loanAdvisorBtn: 'Talk to a home loan advisor',
+  viewAllPropertiesBtn: 'View all properties',
+  exploreLaunchesBtn: 'Explore all launches',
+  viewAllPrebookingsBtn: 'View all pre-bookings',
+  explorePuneBtn: 'Explore Pune Properties',
+  sellPrimaryBtn: 'Sell Your Property',
+  sellWhatsappBtn: 'Chat on WhatsApp',
+  newsletterBtn: 'Subscribe',
+  footerCtaBtn: 'Get in touch',
+  contactSubmitBtn: 'Send Enquiry',
+  popupSubmitBtn: 'Request Callback'
+};
+
+function initButtonLabelsForm(s) {
+  let saved = {};
+  if (s && s.buttonLabelsJson) {
+    try { saved = JSON.parse(s.buttonLabelsJson) || {}; } catch { saved = {}; }
+  }
+  Object.keys(DEFAULT_BUTTON_LABELS).forEach(key => {
+    const el = document.getElementById(`btnLabel_${key}`);
+    if (el) el.value = saved[key] || DEFAULT_BUTTON_LABELS[key];
+  });
+}
+
+document.getElementById('resetButtonsDefaultBtn').addEventListener('click', () => {
+  Object.entries(DEFAULT_BUTTON_LABELS).forEach(([key, val]) => {
+    const el = document.getElementById(`btnLabel_${key}`);
+    if (el) el.value = val;
+  });
+});
+
+document.getElementById('buttonLabelsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const payload = {};
+  Object.keys(DEFAULT_BUTTON_LABELS).forEach(key => {
+    const el = document.getElementById(`btnLabel_${key}`);
+    payload[key] = (el ? el.value.trim() : '') || DEFAULT_BUTTON_LABELS[key];
+  });
+  saveMergedSettings({ buttonLabelsJson: JSON.stringify(payload) }, 'Website button labels saved!');
 });
 
 // Shared modal close handlers for Hero, Article, Testimonial, Partner modals

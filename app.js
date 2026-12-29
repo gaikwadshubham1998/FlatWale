@@ -355,6 +355,7 @@ function openCompareModal(items) {
       </div>
     </div>`;
   modal.hidden = false;
+  applyButtonLabels();
   modal.querySelector('.fw-modal-close').onclick = () => { modal.hidden = true; };
   modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
 }
@@ -517,8 +518,26 @@ function applySiteTheme() {
   }
 }
 
+function applyButtonLabels() {
+  if (!siteSettings.buttonLabelsJson) return;
+  try {
+    const labels = JSON.parse(siteSettings.buttonLabelsJson);
+    if (!labels || typeof labels !== 'object') return;
+    document.querySelectorAll('[data-btn-key]').forEach(el => {
+      const val = labels[el.dataset.btnKey];
+      if (val) el.textContent = val;
+    });
+    if (labels.navCta) {
+      document.querySelectorAll('.navbar a[href*="Selling%20a%20property"]').forEach(el => {
+        el.textContent = labels.navCta;
+      });
+    }
+  } catch { /* ignore invalid json */ }
+}
+
 function initSiteSettingsUI() {
   applySiteTheme();
+  applyButtonLabels();
   const eyebrowEl = document.getElementById('heroEyebrowText');
   const titleEl = document.getElementById('heroMainTitle');
   const subEl = document.getElementById('heroMainSubtitle');
@@ -1376,6 +1395,7 @@ function openPreBookingModal(propertyId) {
       </form>
     </div>`;
   modal.hidden = false;
+  applyButtonLabels();
   modal.querySelector('.fw-modal-close').onclick = () => { modal.hidden = true; };
   modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
   document.getElementById('preBookForm').addEventListener('submit', async e => {
@@ -1508,7 +1528,7 @@ function openLeadCapturePopup() {
           <option value="Selling a property">I want to Sell My Property</option>
         </select>
         <input type="text" name="message" placeholder="Preferred Locality &amp; Budget (e.g., 3 BHK in Baner)">
-        <button type="submit" class="btn btn-accent w-100"><i class="bi bi-telephone-outbound me-2"></i>Request Callback</button>
+        <button type="submit" class="btn btn-accent w-100"><i class="bi bi-telephone-outbound me-2"></i><span data-btn-key="popupSubmitBtn">Request Callback</span></button>
         <div id="globalLeadPopupStatus" class="form-status" role="status"></div>
       </form>
       <div class="lead-popup-footer">
@@ -1516,6 +1536,7 @@ function openLeadCapturePopup() {
       </div>
     </div>`;
   modal.hidden = false;
+  applyButtonLabels();
   sessionStorage.setItem('flatwale-lead-popup-seen', '1');
   const close = () => { modal.hidden = true; };
   modal.querySelector('.lead-popup-close').onclick = close;
