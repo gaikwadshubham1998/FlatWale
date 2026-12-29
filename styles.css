@@ -2747,3 +2747,32 @@ html, body { overflow-x: clip; }
   }
   .footer-logo { height: 56px; }
 }
+
+/* Hero Breathing Room & Luxury Stats Pill */
+.hero-slider {
+  height: 700px;
+}
+.hero-copy {
+  top: 46% !important;
+}
+.hero-copy .hero-stats {
+  margin-top: 2.2rem;
+  padding: .95rem 2rem;
+  border-radius: 1rem;
+  background: rgba(16, 36, 58, .55);
+  border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(12px);
+  gap: 2.5rem;
+}
+.hero-copy .hero-stats strong {
+  color: #fff;
+  font-size: 1.55rem;
+}
+.hero-copy .hero-stats span {
+  color: var(--accent-light);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.property-search-wrap {
+  margin-top: -2.2rem;
+}

@@ -604,18 +604,22 @@ function initHeroSlider() {
         <div class="hero-slide-shade"></div>
       </article>`;
   }).join('');
-  dots.innerHTML = heroMedia.map((_, index) => `<button type="button" data-dot="${index}" aria-label="Slide ${index + 1}" class="${index === 0 ? 'is-active' : ''}"></button>`).join('');
   let current = 0;
   let timer;
   const show = index => {
     current = (index + heroMedia.length) % heroMedia.length;
     slides.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('is-active', i === current));
-    dots.querySelectorAll('button').forEach((d, i) => d.classList.toggle('is-active', i === current));
+    if (dots) dots.querySelectorAll('button').forEach((d, i) => d.classList.toggle('is-active', i === current));
   };
   const restart = () => { clearInterval(timer); timer = setInterval(() => show(current + 1), 5500); };
-  document.getElementById('heroPrev').addEventListener('click', () => { show(current - 1); restart(); });
-  document.getElementById('heroNext').addEventListener('click', () => { show(current + 1); restart(); });
-  dots.addEventListener('click', e => { const d = e.target.closest('[data-dot]'); if (d) { show(Number(d.dataset.dot)); restart(); } });
+  const prevBtn = document.getElementById('heroPrev');
+  const nextBtn = document.getElementById('heroNext');
+  if (prevBtn) prevBtn.addEventListener('click', () => { show(current - 1); restart(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { show(current + 1); restart(); });
+  if (dots) {
+    dots.innerHTML = heroMedia.map((_, index) => `<button type="button" data-dot="${index}" aria-label="Slide ${index + 1}" class="${index === 0 ? 'is-active' : ''}"></button>`).join('');
+    dots.addEventListener('click', e => { const d = e.target.closest('[data-dot]'); if (d) { show(Number(d.dataset.dot)); restart(); } });
+  }
   slider.addEventListener('mouseenter', () => clearInterval(timer));
   slider.addEventListener('mouseleave', restart);
   restart();
