@@ -1173,6 +1173,16 @@ function initSharedFooter() {
     </div>`;
 }
 
+function renderFeaturedProperties(filter = 'all') {
+  const featured = document.getElementById('featuredProperties');
+  if (!featured) return;
+  const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
+  const featuredList = pool.filter(p => p.featured);
+  const nonFeatured = pool.filter(p => !p.featured);
+  const listToShow = [...featuredList, ...nonFeatured].slice(0, 4);
+  featured.innerHTML = listToShow.map(propertyCard).join('');
+}
+
 function renderAllDynamicSections() {
   initSharedFooter();
   initSiteSettingsUI();
@@ -1182,15 +1192,8 @@ function renderAllDynamicSections() {
   initTestimonials();
   initBuilders();
   initBankPartners();
-  const featured = document.getElementById('featuredProperties');
-  if (featured) {
-    const activeTab = document.querySelector('[data-featured-tab].is-active');
-    const filter = activeTab ? activeTab.dataset.featuredTab : 'all';
-    const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
-    const featuredList = pool.filter(p => p.featured).slice(0, 4);
-    const listToShow = featuredList.length ? featuredList : pool.slice(0, 4);
-    featured.innerHTML = listToShow.map(propertyCard).join('');
-  }
+  const activeTab = document.querySelector('[data-featured-tab].is-active');
+  renderFeaturedProperties(activeTab ? activeTab.dataset.featuredTab : 'all');
   initListings();
   initPropertyDetail();
   initPropertyVideo();
@@ -1209,13 +1212,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('[data-featured-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-featured-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
-      const featured = document.getElementById('featuredProperties');
-      if (!featured) return;
-      const filter = btn.dataset.featuredTab;
-      const pool = filter === 'all' ? properties : properties.filter(p => (p.listingType || 'Sell') === filter);
-      const featuredList = pool.filter(p => p.featured).slice(0, 4);
-      const listToShow = featuredList.length ? featuredList : pool.slice(0, 4);
-      featured.innerHTML = listToShow.map(propertyCard).join('');
+      renderFeaturedProperties(btn.dataset.featuredTab);
     });
   });
   initContact();

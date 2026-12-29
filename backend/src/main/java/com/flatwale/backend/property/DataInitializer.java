@@ -67,9 +67,8 @@ public class DataInitializer implements CommandLineRunner {
                 List<Property> properties = objectMapper.readValue(stream, new TypeReference<List<Property>>() {});
                 repository.saveAll(properties);
             }
-            return;
         }
-        // Enrich any existing records that were created before USP / listingType fields existed
+        // Enrich any existing records that were created before USP / listingType / featured fields existed
         List<Property> existing = repository.findAll();
         boolean updated = false;
         boolean hasRentOrLease = false;
