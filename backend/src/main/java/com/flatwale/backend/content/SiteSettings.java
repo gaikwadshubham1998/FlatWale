@@ -15,6 +15,10 @@ public class SiteSettings {
     private String phoneNumber;
     private String contactEmail;
     private String officeAddress;
+    private String officeHours;
+    @Column(length = 1500)
+    private String mapEmbedUrl;
+
     private String heroEyebrow;
     private String heroTitle;
     @Column(length = 1000)
@@ -24,6 +28,26 @@ public class SiteSettings {
     private String statProperties;
     private String statClients;
     private String statYears;
+
+    // About Page Content
+    private String aboutEyebrow;
+    private String aboutHeadline;
+    @Column(length = 1000)
+    private String aboutSubtitle;
+    @Column(length = 1000)
+    private String aboutImage;
+    private String aboutSectionEyebrow;
+    private String aboutSectionTitle;
+    @Column(length = 2000)
+    private String aboutBody1;
+    @Column(length = 2000)
+    private String aboutBody2;
+    private String aboutStat1Value;
+    private String aboutStat1Label;
+    private String aboutStat2Value;
+    private String aboutStat2Label;
+    private String aboutStat3Value;
+    private String aboutStat3Label;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -35,6 +59,10 @@ public class SiteSettings {
     public void setContactEmail(String contactEmail) { this.contactEmail = contactEmail; }
     public String getOfficeAddress() { return officeAddress; }
     public void setOfficeAddress(String officeAddress) { this.officeAddress = officeAddress; }
+    public String getOfficeHours() { return officeHours; }
+    public void setOfficeHours(String officeHours) { this.officeHours = officeHours; }
+    public String getMapEmbedUrl() { return mapEmbedUrl; }
+    public void setMapEmbedUrl(String mapEmbedUrl) { this.mapEmbedUrl = mapEmbedUrl; }
     public String getHeroEyebrow() { return heroEyebrow; }
     public void setHeroEyebrow(String heroEyebrow) { this.heroEyebrow = heroEyebrow; }
     public String getHeroTitle() { return heroTitle; }
@@ -49,4 +77,33 @@ public class SiteSettings {
     public void setStatClients(String statClients) { this.statClients = statClients; }
     public String getStatYears() { return statYears; }
     public void setStatYears(String statYears) { this.statYears = statYears; }
+
+    public String getAboutEyebrow() { return aboutEyebrow; }
+    public void setAboutEyebrow(String aboutEyebrow) { this.aboutEyebrow = aboutEyebrow; }
+    public String getAboutHeadline() { return aboutHeadline; }
+    public void setAboutHeadline(String aboutHeadline) { this.aboutHeadline = aboutHeadline; }
+    public String getAboutSubtitle() { return aboutSubtitle; }
+    public void setAboutSubtitle(String aboutSubtitle) { this.aboutSubtitle = aboutSubtitle; }
+    public String getAboutImage() { return aboutImage; }
+    public void setAboutImage(String aboutImage) { this.aboutImage = aboutImage; }
+    public String getAboutSectionEyebrow() { return aboutSectionEyebrow; }
+    public void setAboutSectionEyebrow(String aboutSectionEyebrow) { this.aboutSectionEyebrow = aboutSectionEyebrow; }
+    public String getAboutSectionTitle() { return aboutSectionTitle; }
+    public void setAboutSectionTitle(String aboutSectionTitle) { this.aboutSectionTitle = aboutSectionTitle; }
+    public String getAboutBody1() { return aboutBody1; }
+    public void setAboutBody1(String aboutBody1) { this.aboutBody1 = aboutBody1; }
+    public String getAboutBody2() { return aboutBody2; }
+    public void setAboutBody2(String aboutBody2) { this.aboutBody2 = aboutBody2; }
+    public String getAboutStat1Value() { return aboutStat1Value; }
+    public void setAboutStat1Value(String aboutStat1Value) { this.aboutStat1Value = aboutStat1Value; }
+    public String getAboutStat1Label() { return aboutStat1Label; }
+    public void setAboutStat1Label(String aboutStat1Label) { this.aboutStat1Label = aboutStat1Label; }
+    public String getAboutStat2Value() { return aboutStat2Value; }
+    public void setAboutStat2Value(String aboutStat2Value) { this.aboutStat2Value = aboutStat2Value; }
+    public String getAboutStat2Label() { return aboutStat2Label; }
+    public void setAboutStat2Label(String aboutStat2Label) { this.aboutStat2Label = aboutStat2Label; }
+    public String getAboutStat3Value() { return aboutStat3Value; }
+    public void setAboutStat3Value(String aboutStat3Value) { this.aboutStat3Value = aboutStat3Value; }
+    public String getAboutStat3Label() { return aboutStat3Label; }
+    public void setAboutStat3Label(String aboutStat3Label) { this.aboutStat3Label = aboutStat3Label; }
 }

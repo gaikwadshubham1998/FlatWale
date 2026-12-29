@@ -383,10 +383,37 @@ public class DataInitializer implements CommandLineRunner {
     private void seedSiteSettings() {
         SiteSettings s = siteSettingsRepository.findById(1L).orElse(null);
         if (s != null) {
+            boolean changed = false;
             if (s.getHeroVideoUrl() == null || s.getHeroVideoUrl().isBlank() || s.getHeroVideoUrl().contains("TrMbWc3s7DU")) {
                 s.setHeroVideoUrl("https://www.youtube.com/watch?v=jPkBJY1KI_Q");
-                siteSettingsRepository.save(s);
+                changed = true;
             }
+            if (s.getOfficeHours() == null || s.getOfficeHours().isBlank()) {
+                s.setOfficeHours("Monday–Saturday, 9:00 AM–7:00 PM");
+                changed = true;
+            }
+            if (s.getMapEmbedUrl() == null || s.getMapEmbedUrl().isBlank()) {
+                s.setMapEmbedUrl("https://maps.google.com/maps?q=Koregaon+Park+Pune,Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed");
+                changed = true;
+            }
+            if (s.getAboutHeadline() == null || s.getAboutHeadline().isBlank()) {
+                s.setAboutEyebrow("Our story");
+                s.setAboutHeadline("Real estate, elevated by trust");
+                s.setAboutSubtitle("We bring clarity, care and local knowledge to every property journey.");
+                s.setAboutImage("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&auto=format&fit=crop&q=85");
+                s.setAboutSectionEyebrow("Who we are");
+                s.setAboutSectionTitle("A better way to find a home");
+                s.setAboutBody1("FLATWALE was built to make premium real estate simpler and more transparent. We combine carefully selected properties with advisors who take the time to understand your goals.");
+                s.setAboutBody2("From a first apartment to a legacy villa, our approach stays personal, informed and honest.");
+                s.setAboutStat1Value("200+");
+                s.setAboutStat1Label("Properties");
+                s.setAboutStat2Value("15+");
+                s.setAboutStat2Label("Experts");
+                s.setAboutStat3Value("12");
+                s.setAboutStat3Label("Pune Localities");
+                changed = true;
+            }
+            if (changed) siteSettingsRepository.save(s);
             return;
         }
         s = new SiteSettings();
@@ -395,6 +422,8 @@ public class DataInitializer implements CommandLineRunner {
         s.setPhoneNumber("+91 98765 43210");
         s.setContactEmail("hello@flatwale.com");
         s.setOfficeAddress("Premium Realty House, Koregaon Park Annexe, Pune, Maharashtra");
+        s.setOfficeHours("Monday–Saturday, 9:00 AM–7:00 PM");
+        s.setMapEmbedUrl("https://maps.google.com/maps?q=Koregaon+Park+Pune,Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed");
         s.setHeroEyebrow("Baner · Pashan · Balewadi · Kharadi");
         s.setHeroTitle("Find Your Perfect Home.");
         s.setHeroSubtitle("Discover RERA-verified luxury flats with transparent USPs, live video walkthroughs, and direct advisor support across Pune's finest neighbourhoods.");
@@ -402,6 +431,20 @@ public class DataInitializer implements CommandLineRunner {
         s.setStatProperties("24+");
         s.setStatClients("98%");
         s.setStatYears("10+ Yrs");
+        s.setAboutEyebrow("Our story");
+        s.setAboutHeadline("Real estate, elevated by trust");
+        s.setAboutSubtitle("We bring clarity, care and local knowledge to every property journey.");
+        s.setAboutImage("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&auto=format&fit=crop&q=85");
+        s.setAboutSectionEyebrow("Who we are");
+        s.setAboutSectionTitle("A better way to find a home");
+        s.setAboutBody1("FLATWALE was built to make premium real estate simpler and more transparent. We combine carefully selected properties with advisors who take the time to understand your goals.");
+        s.setAboutBody2("From a first apartment to a legacy villa, our approach stays personal, informed and honest.");
+        s.setAboutStat1Value("200+");
+        s.setAboutStat1Label("Properties");
+        s.setAboutStat2Value("15+");
+        s.setAboutStat2Label("Experts");
+        s.setAboutStat3Value("12");
+        s.setAboutStat3Label("Pune Localities");
         siteSettingsRepository.save(s);
     }
 }

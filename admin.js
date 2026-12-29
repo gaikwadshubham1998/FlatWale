@@ -527,6 +527,8 @@ async function loadSettings() {
     document.getElementById('setPhone').value = s.phoneNumber || '';
     document.getElementById('setEmail').value = s.contactEmail || '';
     document.getElementById('setAddress').value = s.officeAddress || '';
+    document.getElementById('setOfficeHours').value = s.officeHours || '';
+    document.getElementById('setMapUrl').value = s.mapEmbedUrl || '';
     document.getElementById('setHeroEyebrow').value = s.heroEyebrow || '';
     document.getElementById('setHeroTitle').value = s.heroTitle || '';
     document.getElementById('setHeroSubtitle').value = s.heroSubtitle || '';
@@ -534,10 +536,30 @@ async function loadSettings() {
     document.getElementById('setStatProps').value = s.statProperties || '';
     document.getElementById('setStatClients').value = s.statClients || '';
     document.getElementById('setStatYears').value = s.statYears || '';
+    document.getElementById('setAboutEyebrow').value = s.aboutEyebrow || '';
+    document.getElementById('setAboutHeadline').value = s.aboutHeadline || '';
+    document.getElementById('setAboutSubtitle').value = s.aboutSubtitle || '';
+    document.getElementById('setAboutImage').value = s.aboutImage || '';
+    document.getElementById('aboutImagePreview').innerHTML = s.aboutImage ? `<img src="${normalizeImageUrl(s.aboutImage)}" ${driveFallbackAttr(s.aboutImage)}>` : '';
+    document.getElementById('setAboutSectionEyebrow').value = s.aboutSectionEyebrow || '';
+    document.getElementById('setAboutSectionTitle').value = s.aboutSectionTitle || '';
+    document.getElementById('setAboutBody1').value = s.aboutBody1 || '';
+    document.getElementById('setAboutBody2').value = s.aboutBody2 || '';
+    document.getElementById('setAboutStat1Val').value = s.aboutStat1Value || '';
+    document.getElementById('setAboutStat1Lbl').value = s.aboutStat1Label || '';
+    document.getElementById('setAboutStat2Val').value = s.aboutStat2Value || '';
+    document.getElementById('setAboutStat2Lbl').value = s.aboutStat2Label || '';
+    document.getElementById('setAboutStat3Val').value = s.aboutStat3Value || '';
+    document.getElementById('setAboutStat3Lbl').value = s.aboutStat3Label || '';
   } catch (error) {
     console.warn(error);
   }
 }
+
+document.getElementById('setAboutImage').addEventListener('input', e => {
+  const url = normalizeImageUrl(e.target.value);
+  document.getElementById('aboutImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
+});
 
 document.getElementById('settingsForm').addEventListener('submit', async event => {
   event.preventDefault();
@@ -549,13 +571,29 @@ document.getElementById('settingsForm').addEventListener('submit', async event =
         phoneNumber: document.getElementById('setPhone').value.trim(),
         contactEmail: document.getElementById('setEmail').value.trim(),
         officeAddress: document.getElementById('setAddress').value.trim(),
+        officeHours: document.getElementById('setOfficeHours').value.trim(),
+        mapEmbedUrl: document.getElementById('setMapUrl').value.trim(),
         heroEyebrow: document.getElementById('setHeroEyebrow').value.trim(),
         heroTitle: document.getElementById('setHeroTitle').value.trim(),
         heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
         heroVideoUrl: document.getElementById('setHeroVideoUrl').value.trim(),
         statProperties: document.getElementById('setStatProps').value.trim(),
         statClients: document.getElementById('setStatClients').value.trim(),
-        statYears: document.getElementById('setStatYears').value.trim()
+        statYears: document.getElementById('setStatYears').value.trim(),
+        aboutEyebrow: document.getElementById('setAboutEyebrow').value.trim(),
+        aboutHeadline: document.getElementById('setAboutHeadline').value.trim(),
+        aboutSubtitle: document.getElementById('setAboutSubtitle').value.trim(),
+        aboutImage: normalizeImageUrl(document.getElementById('setAboutImage').value),
+        aboutSectionEyebrow: document.getElementById('setAboutSectionEyebrow').value.trim(),
+        aboutSectionTitle: document.getElementById('setAboutSectionTitle').value.trim(),
+        aboutBody1: document.getElementById('setAboutBody1').value.trim(),
+        aboutBody2: document.getElementById('setAboutBody2').value.trim(),
+        aboutStat1Value: document.getElementById('setAboutStat1Val').value.trim(),
+        aboutStat1Label: document.getElementById('setAboutStat1Lbl').value.trim(),
+        aboutStat2Value: document.getElementById('setAboutStat2Val').value.trim(),
+        aboutStat2Label: document.getElementById('setAboutStat2Lbl').value.trim(),
+        aboutStat3Value: document.getElementById('setAboutStat3Val').value.trim(),
+        aboutStat3Label: document.getElementById('setAboutStat3Lbl').value.trim()
       })
     });
     setStatus('Site settings saved.', 'success');

@@ -450,6 +450,17 @@ function addWhatsappButton() {
   document.body.appendChild(link);
 }
 
+function normalizeMapEmbedUrl(raw) {
+  const val = (raw || '').trim();
+  if (!val) return 'https://maps.google.com/maps?q=Koregaon+Park+Pune,Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed';
+  if (val.includes('output=embed') || val.includes('/maps/embed')) return val;
+  if (val.startsWith('<iframe')) {
+    const match = val.match(/src=["']([^"']+)["']/);
+    if (match && match[1]) return match[1];
+  }
+  return `https://maps.google.com/maps?q=${encodeURIComponent(val)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+}
+
 function initSiteSettingsUI() {
   const eyebrowEl = document.getElementById('heroEyebrowText');
   const titleEl = document.getElementById('heroMainTitle');
@@ -467,6 +478,56 @@ function initSiteSettingsUI() {
   if (statProps && siteSettings.statProperties) statProps.textContent = siteSettings.statProperties;
   if (statClients && siteSettings.statClients) statClients.textContent = siteSettings.statClients;
   if (statYears && siteSettings.statYears) statYears.textContent = siteSettings.statYears;
+
+  // Contact page hydration
+  const contactHours = document.getElementById('contactHours');
+  const contactPhoneText = document.getElementById('contactPhoneText');
+  const contactPhoneLink = document.getElementById('contactPhoneLink');
+  const contactWhatsappLink = document.getElementById('contactWhatsappLink');
+  const contactEmailText = document.getElementById('contactEmailText');
+  const contactEmailLink = document.getElementById('contactEmailLink');
+  const contactAddressText = document.getElementById('contactAddressText');
+  const contactMapFrame = document.getElementById('contactMapFrame');
+  const contactMapOpenLink = document.getElementById('contactMapOpenLink');
+
+  if (contactHours && siteSettings.officeHours) contactHours.textContent = `Our team is available ${siteSettings.officeHours}.`;
+  if (contactPhoneText && siteSettings.phoneNumber) contactPhoneText.textContent = siteSettings.phoneNumber;
+  if (contactPhoneLink && siteSettings.phoneNumber) contactPhoneLink.href = `tel:${siteSettings.phoneNumber.replace(/\s+/g, '')}`;
+  if (contactWhatsappLink) contactWhatsappLink.href = whatsappUrl('Hello FLATWALE, I would like to speak with an advisor.');
+  if (contactEmailText && siteSettings.contactEmail) contactEmailText.textContent = siteSettings.contactEmail;
+  if (contactEmailLink && siteSettings.contactEmail) contactEmailLink.href = `mailto:${siteSettings.contactEmail}`;
+  if (contactAddressText && siteSettings.officeAddress) contactAddressText.textContent = siteSettings.officeAddress;
+  if (contactMapFrame) {
+    const embedSrc = normalizeMapEmbedUrl(siteSettings.mapEmbedUrl || siteSettings.officeAddress);
+    if (contactMapFrame.dataset.src !== embedSrc) {
+      contactMapFrame.dataset.src = embedSrc;
+      contactMapFrame.innerHTML = `<iframe src="${embedSrc}" title="FLATWALE Office Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    }
+    if (contactMapOpenLink) {
+      const q = siteSettings.officeAddress || 'Pune, Maharashtra';
+      contactMapOpenLink.href = `https://maps.google.com/?q=${encodeURIComponent(q)}`;
+    }
+  }
+
+  // About page hydration
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+  setTxt('aboutEyebrow', siteSettings.aboutEyebrow);
+  setTxt('aboutHeadline', siteSettings.aboutHeadline);
+  setTxt('aboutSubtitle', siteSettings.aboutSubtitle);
+  setTxt('aboutSectionEyebrow', siteSettings.aboutSectionEyebrow);
+  setTxt('aboutSectionTitle', siteSettings.aboutSectionTitle);
+  setTxt('aboutBody1', siteSettings.aboutBody1);
+  setTxt('aboutBody2', siteSettings.aboutBody2);
+  setTxt('aboutStat1Val', siteSettings.aboutStat1Value);
+  setTxt('aboutStat1Lbl', siteSettings.aboutStat1Label);
+  setTxt('aboutStat2Val', siteSettings.aboutStat2Value);
+  setTxt('aboutStat2Lbl', siteSettings.aboutStat2Label);
+  setTxt('aboutStat3Val', siteSettings.aboutStat3Value);
+  setTxt('aboutStat3Lbl', siteSettings.aboutStat3Label);
+  const aboutImg = document.getElementById('aboutImage');
+  if (aboutImg && siteSettings.aboutImage) {
+    aboutImg.src = normalizeImageUrl(siteSettings.aboutImage, aboutImg.src);
+  }
 }
 
 function initLocationShowcase() {
