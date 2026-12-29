@@ -299,16 +299,24 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedSiteSettings() {
-        if (siteSettingsRepository.count() > 0) return;
-        SiteSettings s = new SiteSettings();
+        SiteSettings s = siteSettingsRepository.findById(1L).orElse(null);
+        if (s != null) {
+            if (s.getHeroVideoUrl() == null || s.getHeroVideoUrl().isBlank()) {
+                s.setHeroVideoUrl("https://www.youtube.com/watch?v=TrMbWc3s7DU");
+                siteSettingsRepository.save(s);
+            }
+            return;
+        }
+        s = new SiteSettings();
         s.setId(1L);
         s.setWhatsappNumber("919876543210");
         s.setPhoneNumber("+91 98765 43210");
         s.setContactEmail("hello@flatwale.com");
         s.setOfficeAddress("Premium Realty House, Koregaon Park Annexe, Pune, Maharashtra");
-        s.setHeroEyebrow("Verified Flats & Residences in Pune");
+        s.setHeroEyebrow("Baner · Pashan · Balewadi · Kharadi");
         s.setHeroTitle("Find Your Perfect Home.");
-        s.setHeroSubtitle("Discover RERA-verified flats with transparent USPs, video walkthroughs, and direct advisor support across Pune's prime neighbourhoods.");
+        s.setHeroSubtitle("Discover RERA-verified luxury flats with transparent USPs, live video walkthroughs, and direct advisor support across Pune's finest neighbourhoods.");
+        s.setHeroVideoUrl("https://www.youtube.com/watch?v=TrMbWc3s7DU");
         s.setStatProperties("24+");
         s.setStatClients("98%");
         s.setStatYears("10+ Yrs");

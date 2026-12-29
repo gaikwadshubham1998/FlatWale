@@ -19,6 +19,8 @@ public class SiteSettings {
     private String heroTitle;
     @Column(length = 1000)
     private String heroSubtitle;
+    @Column(length = 1000)
+    private String heroVideoUrl;
     private String statProperties;
     private String statClients;
     private String statYears;
@@ -39,6 +41,8 @@ public class SiteSettings {
     public void setHeroTitle(String heroTitle) { this.heroTitle = heroTitle; }
     public String getHeroSubtitle() { return heroSubtitle; }
     public void setHeroSubtitle(String heroSubtitle) { this.heroSubtitle = heroSubtitle; }
+    public String getHeroVideoUrl() { return heroVideoUrl; }
+    public void setHeroVideoUrl(String heroVideoUrl) { this.heroVideoUrl = heroVideoUrl; }
     public String getStatProperties() { return statProperties; }
     public void setStatProperties(String statProperties) { this.statProperties = statProperties; }
     public String getStatClients() { return statClients; }

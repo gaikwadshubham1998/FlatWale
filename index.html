@@ -37,13 +37,26 @@
     <section class="hero">
       <div class="hero-slider" id="heroSlider" aria-label="Featured property showcase">
         <div class="hero-slides" id="heroSlides"></div>
+        <div class="hero-video-bg" id="heroVideoBg" aria-hidden="true"></div>
         <div class="hero-copy">
+          <div class="hero-brand-pill">
+            <img src="flatwale-logo.png" alt="FLATWALE">
+            <span>Baner · Pashan · Balewadi · Kharadi</span>
+          </div>
           <div class="eyebrow" id="heroEyebrowText"><i class="bi bi-stars"></i> Verified Flats & Residences in Pune</div>
           <h1 id="heroMainTitle">Find Your<br>Perfect <span>Home.</span></h1>
-          <p class="lead" id="heroMainSubtitle">Discover RERA-verified flats with transparent USPs, video walkthroughs, and direct advisor support across Pune's prime neighbourhoods.</p>
+          <p class="lead" id="heroMainSubtitle">Discover RERA-verified luxury flats with transparent USPs, live video walkthroughs, and direct advisor support across Pune's finest neighbourhoods.</p>
           <div class="d-flex flex-wrap gap-3">
             <a href="properties.html" class="btn btn-accent btn-lg">Explore Properties <i class="bi bi-arrow-right ms-2"></i></a>
             <a href="contact.html" class="btn btn-outline-brand btn-lg">Talk to an Expert</a>
+          </div>
+          <div class="hero-locality-pills" aria-label="Explore prime Pune localities">
+            <span>Explore:</span>
+            <a href="properties.html?location=Baner">Baner</a>
+            <a href="properties.html?location=Pashan">Pashan</a>
+            <a href="properties.html?location=Balewadi">Balewadi</a>
+            <a href="properties.html?location=Kharadi">Kharadi</a>
+            <a href="properties.html?location=Koregaon%20Park">Koregaon Park</a>
           </div>
           <div class="hero-stats">
             <div><strong id="statPropertiesVal">24+</strong><span>Verified Flats</span></div>
@@ -51,6 +64,9 @@
             <div><strong id="statYearsVal">10+ Yrs</strong><span>Pune Expertise</span></div>
           </div>
         </div>
+        <button type="button" class="hero-sound-btn" id="heroSoundToggle" aria-label="Unmute background tour video">
+          <i class="bi bi-volume-mute-fill"></i><span>Muted Tour</span>
+        </button>
         <div class="hero-slider-controls">
           <button type="button" id="heroPrev" aria-label="Previous property"><i class="bi bi-chevron-left"></i></button>
           <div class="hero-dots" id="heroDots"></div>
