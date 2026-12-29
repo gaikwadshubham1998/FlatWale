@@ -919,3 +919,231 @@ body.admin-login-page {
 @media (max-width: 575px) {
   .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* =========================================================
+   UNIFIED ADMIN BUTTONS & MOBILE-FIRST POLISH
+   ========================================================= */
+.admin-shell .btn,
+.admin-topbar .admin-tab,
+.admin-topbar .admin-preview-link,
+.admin-topbar .admin-user button,
+.admin-property-actions .btn-action-pill,
+.lead-actions .delete-lead,
+.btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  border-radius: 999px !important;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: .85rem;
+  line-height: 1;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease;
+  cursor: pointer;
+}
+
+.admin-shell .btn:hover,
+.admin-property-actions .btn-action-pill:hover,
+.btn-mini:hover {
+  transform: translateY(-1px);
+}
+
+.admin-shell .btn-accent {
+  height: 42px;
+  padding: 0 1.25rem;
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  color: var(--primary);
+  box-shadow: 0 6px 16px rgba(200, 166, 106, .25);
+}
+.admin-shell .btn-accent:hover {
+  background: #b89357;
+  border-color: #b89357;
+  color: var(--primary);
+}
+
+.admin-shell .btn-outline-brand {
+  height: 42px;
+  padding: 0 1.15rem;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  color: var(--primary);
+}
+.admin-shell .btn-outline-brand:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Unified Card Action Pills (Preview / Edit / Delete) */
+.admin-property-actions {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+.admin-property-actions .btn-action-pill {
+  height: 36px !important;
+  padding: 0 .95rem !important;
+  font-size: .8rem !important;
+  border: 1.5px solid #dbe3ec;
+  background: #f8fafc;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.admin-property-actions .btn-action-pill:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.admin-property-actions .edit-property,
+.admin-property-actions .edit-hs,
+.admin-property-actions .edit-art,
+.admin-property-actions .edit-test,
+.admin-property-actions .edit-part {
+  background: #fbf7ee;
+  border-color: #e6d5b2;
+  color: var(--primary);
+}
+.admin-property-actions .edit-property:hover,
+.admin-property-actions .edit-hs:hover,
+.admin-property-actions .edit-art:hover,
+.admin-property-actions .edit-test:hover,
+.admin-property-actions .edit-part:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--primary);
+}
+.admin-property-actions .delete-property,
+.admin-property-actions .delete-item,
+.lead-actions .delete-lead {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  color: #b42318;
+}
+.admin-property-actions .delete-property:hover,
+.admin-property-actions .delete-item:hover,
+.lead-actions .delete-lead:hover {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
+}
+.lead-actions .delete-lead {
+  height: 36px;
+  padding: 0 .85rem;
+}
+
+.btn-mini {
+  height: 40px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Mobile & Tablet Responsive Refinements */
+@media (max-width: 991px) {
+  .admin-topbar-inner {
+    padding: .65rem 1rem;
+    gap: .65rem;
+  }
+  .admin-tabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: .2rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-tab {
+    flex-shrink: 0;
+    padding: .48rem .85rem;
+    font-size: .8rem;
+  }
+  .admin-filter-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-property-list {
+    max-height: none;
+    min-height: 0;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .admin-shell {
+    padding: 1rem .75rem 2.5rem;
+  }
+  .admin-brand span { display: none; }
+  .admin-brand img { height: 38px; }
+  .admin-preview-link span,
+  .admin-user button span { display: none; }
+  .admin-preview-link,
+  .admin-user button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  .admin-drive-banner {
+    padding: .8rem .95rem;
+    font-size: .82rem;
+  }
+  .admin-form,
+  .admin-list-panel {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .admin-list-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-list-heading .btn {
+    width: 100%;
+  }
+  .admin-filter-bar {
+    grid-template-columns: 1fr;
+  }
+  .admin-property-card {
+    grid-template-columns: 74px 1fr;
+    gap: .75rem;
+    padding: .75rem;
+  }
+  .admin-property-card img {
+    width: 74px;
+    height: 64px;
+  }
+  .admin-property-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+    width: 100%;
+  }
+  .admin-property-actions .btn-action-pill {
+    width: 100%;
+  }
+  .leads-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-modal-backdrop {
+    padding: .5rem;
+  }
+  .admin-modal-dialog {
+    width: 100%;
+    max-height: 94vh;
+  }
+  .admin-modal-form .admin-form-heading,
+  .admin-modal-body,
+  .admin-modal-footer {
+    padding: .9rem 1rem;
+  }
+  .admin-modal-footer {
+    flex-wrap: wrap;
+  }
+  .admin-modal-footer .btn {
+    flex: 1 1 auto;
+  }
+}
