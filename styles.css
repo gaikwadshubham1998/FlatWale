@@ -2483,3 +2483,97 @@ html, body { overflow-x: clip; }
   }
   .hero-locality-pills { margin-top: 1rem; }
 }
+
+/* =========================================================
+   PRE-BOOKING & LAUNCHING SOON SECTION
+   ========================================================= */
+.prebooking-section {
+  padding: 5.5rem 0;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(200, 166, 106, .18), transparent 36%),
+    linear-gradient(155deg, #0b1a2b 0%, #10243a 60%, #163250 100%);
+  color: #fff;
+}
+.prebooking-section .section-heading span { color: var(--accent); }
+.prebooking-section .section-heading h2 { color: #fff; }
+.prebooking-section .section-heading p { color: rgba(255, 255, 255, .75); margin-top: .5rem; }
+
+.prebooking-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(10px);
+  transition: transform .22s ease, border-color .22s ease;
+}
+.prebooking-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.prebooking-media {
+  position: relative;
+}
+.prebooking-media img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+.launch-offer-pill {
+  position: absolute;
+  left: .85rem;
+  right: .85rem;
+  bottom: .85rem;
+  padding: .4rem .75rem;
+  border-radius: .65rem;
+  background: rgba(16, 36, 58, .9);
+  border: 1px solid rgba(200, 166, 106, .5);
+  color: var(--accent-light);
+  font-size: .78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.prebooking-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.prebooking-body h3 {
+  margin: .45rem 0 .2rem;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #fff;
+}
+.prebooking-body .location {
+  color: rgba(255, 255, 255, .72);
+  font-size: .86rem;
+  margin-bottom: .75rem;
+}
+.prebooking-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+  padding-top: .5rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.prebooking-price-row strong {
+  font-size: 1.28rem;
+  color: var(--accent-light);
+}
+.prebooking-price-row span {
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .68);
+}
+.prebooking-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .55rem;
+}

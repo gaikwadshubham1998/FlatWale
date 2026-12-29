@@ -235,6 +235,8 @@ function propertyRequestBody() {
     parking: document.getElementById('parking').value.trim(),
     furnishing: document.getElementById('furnishing').value,
     featured: document.getElementById('featured').checked,
+    preBookingAvailable: document.getElementById('preBookingAvailable').checked,
+    launchOffer: document.getElementById('launchOffer').value.trim(),
     image: mainImage,
     videoUrl: document.getElementById('videoUrl').value.trim(),
     videoUrls,
@@ -354,6 +356,8 @@ function editProperty(id) {
   document.getElementById('parking').value = p.parking || '';
   document.getElementById('furnishing').value = p.furnishing || 'Semi-Furnished';
   document.getElementById('featured').checked = Boolean(p.featured);
+  document.getElementById('preBookingAvailable').checked = Boolean(p.preBookingAvailable);
+  document.getElementById('launchOffer').value = p.launchOffer || '';
   document.getElementById('image').value = p.image || '';
   document.getElementById('videoUrl').value = p.videoUrl || '';
   document.getElementById('videoUrls').value = (p.videoUrls || []).join('\n');
@@ -526,7 +530,6 @@ async function loadSettings() {
     document.getElementById('setHeroEyebrow').value = s.heroEyebrow || '';
     document.getElementById('setHeroTitle').value = s.heroTitle || '';
     document.getElementById('setHeroSubtitle').value = s.heroSubtitle || '';
-    document.getElementById('setHeroVideoUrl').value = s.heroVideoUrl || '';
     document.getElementById('setStatProps').value = s.statProperties || '';
     document.getElementById('setStatClients').value = s.statClients || '';
     document.getElementById('setStatYears').value = s.statYears || '';
@@ -548,7 +551,6 @@ document.getElementById('settingsForm').addEventListener('submit', async event =
         heroEyebrow: document.getElementById('setHeroEyebrow').value.trim(),
         heroTitle: document.getElementById('setHeroTitle').value.trim(),
         heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
-        heroVideoUrl: document.getElementById('setHeroVideoUrl').value.trim(),
         statProperties: document.getElementById('setStatProps').value.trim(),
         statClients: document.getElementById('setStatClients').value.trim(),
         statYears: document.getElementById('setStatYears').value.trim()

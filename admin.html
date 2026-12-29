@@ -79,7 +79,7 @@
         <div class="admin-filter-bar">
           <label><span><i class="bi bi-search me-1"></i>Search</span><input id="adminSearch" type="search" placeholder="Title, location or area"></label>
           <label><span>Listing</span><select id="adminListingTypeFilter"><option value="all">All (Sell/Rent/Lease)</option><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Lease">Lease</option><option value="Commercial">Commercial</option></select></label>
-          <label><span>Status</span><select id="adminStatusFilter"><option value="all">Any status</option><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option></select></label>
+          <label><span>Status</span><select id="adminStatusFilter"><option value="all">Any status</option><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option><option>Launching Soon</option><option>Pre-Booking Open</option></select></label>
           <label><span>BHK</span><select id="adminBhkFilter"><option value="all">Any BHK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>6 BHK</option></select></label>
           <label><span>Type</span><select id="adminTypeFilter"><option value="all">Any type</option><option>Apartment</option><option>Penthouse</option><option>Villa</option><option>House</option><option>Row House</option></select></label>
           <button type="button" class="btn btn-outline-brand" id="resetAdminFilters">Clear</button>
@@ -113,7 +113,7 @@
                 <div class="col-sm-6"><label for="location">Full Location</label><input id="location" placeholder="Kharadi, Pune" required></div>
                 <div class="col-sm-6"><label for="area">Pune Locality / Area</label><input id="area" placeholder="Kharadi" required></div>
                 <div class="col-sm-4"><label for="listingType">Listing Type</label><select id="listingType"><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Lease">Lease</option><option value="Commercial">Commercial</option></select></div>
-                <div class="col-sm-4"><label for="status">Status</label><select id="status"><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option></select></div>
+                <div class="col-sm-4"><label for="status">Status</label><select id="status"><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option><option>Launching Soon</option><option>Pre-Booking Open</option></select></div>
                 <div class="col-sm-4"><label for="bhk">Configuration (BHK)</label><select id="bhk"><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>6 BHK</option></select></div>
                 <div class="col-sm-6"><label for="price">Display Price</label><input id="price" placeholder="₹ 4.2 Cr or ₹ 45,000 / mo" required></div>
                 <div class="col-sm-6"><label for="value">Numeric Value (Cr, e.g. 0.085 for 85k)</label><input id="value" type="number" min="0.01" step="0.005" placeholder="4.2" required></div>
@@ -131,7 +131,14 @@
                 <div class="col-sm-4"><label for="facing">Facing</label><input id="facing" placeholder="East Facing"></div>
                 <div class="col-sm-4"><label for="floorInfo">Floor Info</label><input id="floorInfo" placeholder="14th of 22 Floors"></div>
                 <div class="col-sm-4"><label for="parking">Parking</label><input id="parking" placeholder="2 Covered"></div>
-                <div class="col-12"><label for="furnishing">Furnishing Status</label><select id="furnishing"><option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option><option>Designer Furnished</option></select></div>
+                <div class="col-sm-6"><label for="furnishing">Furnishing Status</label><select id="furnishing"><option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option><option>Designer Furnished</option></select></div>
+                <div class="col-sm-6"><label for="launchOffer">Launch / Pre-Booking Offer <small>(optional)</small></label><input id="launchOffer" placeholder="e.g. Early-Bird ₹4L Off · Zero Floor Rise"></div>
+                <div class="col-12">
+                  <label class="admin-switch">
+                    <input type="checkbox" id="preBookingAvailable">
+                    <span>Show in Priority Pre-Booking Section</span>
+                  </label>
+                </div>
 
                 <!-- KEY USPs -->
                 <div class="col-12">
@@ -228,7 +235,6 @@
               <div class="col-12"><label for="setAddress">Office Address</label><input id="setAddress"></div>
               <div class="col-12"><label for="setHeroTitle">Hero Headline</label><input id="setHeroTitle"></div>
               <div class="col-12"><label for="setHeroSubtitle">Hero Subtitle</label><textarea id="setHeroSubtitle" rows="2"></textarea></div>
-              <div class="col-12"><label for="setHeroVideoUrl">Hero Background YouTube Video URL <small>(plays muted &amp; looped)</small></label><input id="setHeroVideoUrl" placeholder="https://www.youtube.com/watch?v=..."></div>
               <div class="col-sm-4"><label for="setStatProps">Stat: Properties</label><input id="setStatProps" placeholder="24+"></div>
               <div class="col-sm-4"><label for="setStatClients">Stat: Clients</label><input id="setStatClients" placeholder="98%"></div>
               <div class="col-sm-4"><label for="setStatYears">Stat: Experience</label><input id="setStatYears" placeholder="10+ Yrs"></div>

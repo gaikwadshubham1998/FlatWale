@@ -68,6 +68,8 @@ public class Property {
     private String parking;
     private String furnishing;
     private Boolean featured = Boolean.FALSE;
+    private Boolean preBookingAvailable = Boolean.FALSE;
+    private String launchOffer;
 
     @Column(length = 4000)
     private String description;
@@ -142,6 +144,10 @@ public class Property {
     public void setFurnishing(String furnishing) { this.furnishing = furnishing; }
     public Boolean getFeatured() { return featured; }
     public void setFeatured(Boolean featured) { this.featured = featured != null ? featured : Boolean.FALSE; }
+    public Boolean getPreBookingAvailable() { return preBookingAvailable; }
+    public void setPreBookingAvailable(Boolean preBookingAvailable) { this.preBookingAvailable = preBookingAvailable != null ? preBookingAvailable : Boolean.FALSE; }
+    public String getLaunchOffer() { return launchOffer; }
+    public void setLaunchOffer(String launchOffer) { this.launchOffer = launchOffer; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     public List<String> getUsps() { return usps; }

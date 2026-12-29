@@ -72,12 +72,23 @@ public class DataInitializer implements CommandLineRunner {
         List<Property> existing = repository.findAll();
         boolean updated = false;
         boolean hasRentOrLease = false;
+        boolean hasLaunchingSoon = false;
         for (Property p : existing) {
             if ("Rent".equalsIgnoreCase(p.getListingType()) || "Lease".equalsIgnoreCase(p.getListingType())) {
                 hasRentOrLease = true;
             }
+            if ("Launching Soon".equalsIgnoreCase(p.getStatus()) || "Pre-Booking Open".equalsIgnoreCase(p.getStatus())) {
+                hasLaunchingSoon = true;
+            }
             if (p.getListingType() == null || p.getListingType().isBlank()) {
                 p.setListingType("Sell");
+                updated = true;
+            }
+            if ("New Launch".equalsIgnoreCase(p.getStatus()) && !Boolean.TRUE.equals(p.getPreBookingAvailable())) {
+                p.setPreBookingAvailable(true);
+                if (p.getLaunchOffer() == null || p.getLaunchOffer().isBlank()) {
+                    p.setLaunchOffer("Early-Bird Launch Benefit · Priority Floor Choice");
+                }
                 updated = true;
             }
             if (p.getUsps() == null || p.getUsps().isEmpty()) {
@@ -103,6 +114,77 @@ public class DataInitializer implements CommandLineRunner {
         if (!hasRentOrLease) {
             seedRentAndLeaseSamples();
         }
+        if (!hasLaunchingSoon) {
+            seedLaunchAndPreBookingSamples();
+        }
+    }
+
+    private void seedLaunchAndPreBookingSamples() {
+        Property p1 = new Property();
+        p1.setTitle("Balewadi Crest Residences");
+        p1.setLocation("Balewadi, Pune");
+        p1.setArea("Balewadi");
+        p1.setStatus("Launching Soon");
+        p1.setListingType("Sell");
+        p1.setBhk("3 BHK");
+        p1.setPrice("₹ 2.6 Cr");
+        p1.setValue(2.6);
+        p1.setType("Apartment");
+        p1.setBeds(3);
+        p1.setBaths(3);
+        p1.setSqft(1650);
+        p1.setCarpetArea(1285);
+        p1.setImage("assets/properties/skyview.jpg");
+        p1.setVideoUrl("https://www.youtube.com/watch?v=TrMbWc3s7DU");
+        p1.setTag("Launching Soon");
+        p1.setPossession("Dec 2028");
+        p1.setBuilderName("VTP Realty");
+        p1.setReraId("P52100051101");
+        p1.setFacing("East Facing");
+        p1.setFloorInfo("High-Rise · 28 Floors");
+        p1.setParking("2 Covered");
+        p1.setFurnishing("Unfurnished");
+        p1.setFeatured(false);
+        p1.setPreBookingAvailable(true);
+        p1.setLaunchOffer("Pre-Booking ₹4L Early-Bird Benefit");
+        p1.setUsps(List.of("2 mins from Balewadi High Street", "Rooftop Infinity Pool & Sky Lounge", "Zero Floor Rise on Pre-Booking", "IGBC Gold Pre-Certified"));
+        p1.setAmenities(List.of("Infinity Pool", "Clubhouse", "Sky Lounge", "EV Charging"));
+        p1.setGallery(List.of("assets/properties/skyview.jpg", "assets/properties/apartment.jpg", "assets/properties/clubhouse.jpg"));
+        p1.setDescription("Upcoming luxury 3 BHK high-rise residences in Balewadi with priority pre-booking advantages.");
+
+        Property p2 = new Property();
+        p2.setTitle("Pashan Hilltop Reserve");
+        p2.setLocation("Pashan, Pune");
+        p2.setArea("Pashan");
+        p2.setStatus("Pre-Booking Open");
+        p2.setListingType("Sell");
+        p2.setBhk("4 BHK");
+        p2.setPrice("₹ 4.1 Cr");
+        p2.setValue(4.1);
+        p2.setType("Apartment");
+        p2.setBeds(4);
+        p2.setBaths(4);
+        p2.setSqft(2450);
+        p2.setCarpetArea(1910);
+        p2.setImage("assets/properties/garden-home.jpg");
+        p2.setVideoUrl("https://www.youtube.com/watch?v=TrMbWc3s7DU");
+        p2.setTag("Pre-Booking");
+        p2.setPossession("Mar 2029");
+        p2.setBuilderName("Rohan Builders");
+        p2.setReraId("P52100051102");
+        p2.setFacing("North-East Facing");
+        p2.setFloorInfo("Low-Density · 2 Flats/Floor");
+        p2.setParking("2 Covered");
+        p2.setFurnishing("Semi-Furnished");
+        p2.setFeatured(false);
+        p2.setPreBookingAvailable(true);
+        p2.setLaunchOffer("Priority Unit Selection + Flexible Payment Plan");
+        p2.setUsps(List.of("Overlooking Pashan Lake & Forest", "Only 2 Residences Per Floor", "Private Elevator Lobby", "100% Vastu Compliant"));
+        p2.setAmenities(List.of("Forest Trail", "Clubhouse", "Gym", "24x7 Security"));
+        p2.setGallery(List.of("assets/properties/garden-home.jpg", "assets/properties/villa.jpg", "assets/properties/marina.jpg"));
+        p2.setDescription("Exclusive low-density 4 BHK hilltop residences in Pashan now open for priority pre-booking.");
+
+        repository.saveAll(List.of(p1, p2));
     }
 
     private void seedRentAndLeaseSamples() {

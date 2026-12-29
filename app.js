@@ -573,37 +573,9 @@ function initEmiCalculator(defaultLoan = 5000000) {
   calculate();
 }
 
-function initHeroVideo() {
-  const container = document.getElementById('heroVideoBg');
-  const soundBtn = document.getElementById('heroSoundToggle');
-  if (!container) return;
-  const videoId = extractYoutubeId(siteSettings.heroVideoUrl || DEFAULT_PROPERTY_VIDEO) || 'TrMbWc3s7DU';
-  if (container.dataset.videoId === videoId) return;
-  container.dataset.videoId = videoId;
-  const src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&enablejsapi=1`;
-  container.innerHTML = `<iframe id="heroBgIframe" src="${src}" title="FLATWALE Pune Luxury Flats Walkthrough" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="hero-slide-shade"></div>`;
-
-  if (soundBtn && !soundBtn.dataset.bound) {
-    soundBtn.dataset.bound = '1';
-    let muted = true;
-    soundBtn.addEventListener('click', () => {
-      const iframe = document.getElementById('heroBgIframe');
-      if (!iframe || !iframe.contentWindow) return;
-      muted = !muted;
-      const cmd = muted ? 'mute' : 'unMute';
-      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: cmd, args: '' }), '*');
-      soundBtn.innerHTML = muted
-        ? '<i class="bi bi-volume-mute-fill"></i><span>Muted Tour</span>'
-        : '<i class="bi bi-volume-up-fill"></i><span>Sound On</span>';
-      soundBtn.classList.toggle('is-unmuted', !muted);
-    });
-  }
-}
-
 function initHeroSlider() {
   const slider = document.getElementById('heroSlider');
   if (!slider) return;
-  initHeroVideo();
   const slides = document.getElementById('heroSlides');
   const dots = document.getElementById('heroDots');
   slides.innerHTML = heroMedia.map((p, index) => {
@@ -1202,6 +1174,110 @@ function initSharedFooter() {
     </div>`;
 }
 
+function openPreBookingModal(propertyId) {
+  const p = properties.find(item => item.id === Number(propertyId));
+  if (!p) return;
+  let modal = document.getElementById('preBookModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'preBookModal';
+    modal.className = 'fw-modal-backdrop';
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `
+    <div class="fw-modal-dialog" style="width:min(520px,94vw)" role="dialog" aria-modal="true" aria-label="Pre-Book Priority Slot">
+      <div class="fw-modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:.25rem;display:inline-block"><i class="bi bi-lightning-charge-fill"></i> Priority Pre-Booking</span>
+          <h3 class="m-0">${p.title}</h3>
+          <small class="text-muted">${p.location} · ${p.price}${p.launchOffer ? ` · ${p.launchOffer}` : ''}</small>
+        </div>
+        <button type="button" class="fw-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="preBookForm" class="lead-mini-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" required>
+        <input type="email" name="email" placeholder="Email Address (optional)">
+        <textarea name="message" rows="2" placeholder="Preferred configuration or floor (e.g., 3 BHK Higher Floor)"></textarea>
+        <button type="submit" class="btn btn-accent w-100"><i class="bi bi-check2-circle me-2"></i>Reserve Priority Pre-Booking</button>
+        <div id="preBookStatus" class="form-status" role="status"></div>
+      </form>
+    </div>`;
+  modal.hidden = false;
+  modal.querySelector('.fw-modal-close').onclick = () => { modal.hidden = true; };
+  modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+  document.getElementById('preBookForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const statusEl = document.getElementById('preBookStatus');
+    const fd = new FormData(form);
+    statusEl.textContent = 'Submitting priority pre-booking...';
+    try {
+      const res = await fetch(`${API_BASE}/api/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fd.get('name'),
+          phone: fd.get('phone'),
+          email: fd.get('email'),
+          interest: 'Pre-Booking Request',
+          propertyId: p.id,
+          propertyTitle: p.title,
+          message: fd.get('message') || `Priority pre-booking for ${p.title}`
+        })
+      });
+      if (!res.ok) throw new Error('Request failed');
+      statusEl.textContent = 'Pre-booking slot requested! Our advisor will call you with floor plans & priority pricing.';
+      statusEl.style.color = '#027a48';
+      form.reset();
+    } catch {
+      window.open(whatsappUrl(`Hello FLATWALE, I want to Pre-Book ${p.title} (${p.location}).`), '_blank', 'noopener');
+      modal.hidden = true;
+    }
+  });
+}
+
+function renderNewLaunchAndPreBooking() {
+  const newLaunchGrid = document.getElementById('newLaunchGrid');
+  if (newLaunchGrid) {
+    const launches = properties.filter(p => p.status === 'Launching Soon' || p.status === 'New Launch').slice(0, 4);
+    newLaunchGrid.innerHTML = launches.length
+      ? launches.map(propertyCard).join('')
+      : '<div class="col-12 text-muted">New launches coming soon. Check back shortly.</div>';
+  }
+
+  const preBookingGrid = document.getElementById('preBookingGrid');
+  if (preBookingGrid) {
+    const preBookings = properties.filter(p => p.preBookingAvailable || p.status === 'Pre-Booking Open').slice(0, 3);
+    preBookingGrid.innerHTML = preBookings.map(p => `
+      <div class="col-md-6 col-lg-4">
+        <article class="prebooking-card">
+          <div class="prebooking-media">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" ${imgFallbackAttr(p.image)}>
+            <span class="launch-offer-pill"><i class="bi bi-gift-fill"></i> ${p.launchOffer || 'Early-Bird Pre-Booking Open'}</span>
+          </div>
+          <div class="prebooking-body">
+            <div class="property-labels">
+              <span class="badge-accent">${p.status}</span>
+              <span>${p.bhk}</span>
+              <span>Possession: ${p.possession || 'Upcoming'}</span>
+            </div>
+            <h3>${p.title}</h3>
+            <p class="location"><i class="bi bi-geo-alt-fill"></i> ${p.location}</p>
+            <div class="prebooking-price-row">
+              <strong>${p.price}</strong>
+              <span>${p.builderName || 'Verified Developer'}</span>
+            </div>
+            <div class="prebooking-actions">
+              <button type="button" class="btn btn-accent btn-sm" onclick="openPreBookingModal(${p.id})"><i class="bi bi-lightning-charge-fill me-1"></i> Pre-Book Now</button>
+              <a href="property.html?id=${p.id}" class="btn btn-outline-light btn-sm">View USPs</a>
+            </div>
+          </div>
+        </article>
+      </div>`).join('');
+  }
+}
+
 function renderFeaturedProperties(filter = 'all') {
   const featured = document.getElementById('featuredProperties');
   if (!featured) return;
@@ -1223,6 +1299,7 @@ function renderAllDynamicSections() {
   initBankPartners();
   const activeTab = document.querySelector('[data-featured-tab].is-active');
   renderFeaturedProperties(activeTab ? activeTab.dataset.featuredTab : 'all');
+  renderNewLaunchAndPreBooking();
   initListings();
   initPropertyDetail();
   initPropertyVideo();

@@ -61,6 +61,8 @@ public class PropertyService {
         property.setParking(request.parking());
         property.setFurnishing(request.furnishing());
         property.setFeatured(request.featured());
+        property.setPreBookingAvailable(request.preBookingAvailable());
+        property.setLaunchOffer(request.launchOffer());
         property.setDescription(request.description());
         property.setUsps(request.usps());
         property.setAmenities(request.amenities());

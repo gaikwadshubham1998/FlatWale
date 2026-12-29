@@ -31,6 +31,8 @@ public record PropertyRequest(
     String parking,
     String furnishing,
     Boolean featured,
+    Boolean preBookingAvailable,
+    String launchOffer,
     String description,
     List<String> usps,
     List<String> amenities,
