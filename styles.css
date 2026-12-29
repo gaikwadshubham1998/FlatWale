@@ -2869,3 +2869,67 @@ html, body { overflow-x: clip; }
   .contact-map-head { padding: 1rem; }
   .contact-map-frame iframe { height: 280px; }
 }
+
+/* =========================================================
+   GLOBAL CUSTOMER LEAD CAPTURE POPUP
+   ========================================================= */
+.lead-popup-dialog {
+  position: relative;
+  width: min(480px, 94vw);
+  padding: 2rem 1.75rem 1.5rem;
+  border-top: 5px solid var(--accent);
+}
+.lead-popup-close {
+  position: absolute;
+  top: .9rem;
+  right: .9rem;
+}
+.lead-popup-brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+.lead-popup-brand img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+.lead-popup-brand span {
+  font-size: .74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.lead-popup-dialog h3 {
+  margin: 0 0 .35rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.lead-popup-sub {
+  margin: 0 0 1.15rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.lead-popup-dialog select {
+  width: 100%;
+  border: 1.5px solid #dbe3ec;
+  border-radius: .75rem;
+  padding: .65rem .85rem;
+  font: inherit;
+  font-size: .9rem;
+  background: #fff;
+  color: var(--primary);
+}
+.lead-popup-footer {
+  margin-top: .9rem;
+  text-align: center;
+  color: var(--muted);
+}
+.lead-popup-footer i { color: #027a48; }
+@media (max-width: 575px) {
+  .lead-popup-dialog { padding: 1.5rem 1.2rem 1.25rem; }
+  .lead-popup-dialog h3 { font-size: 1.25rem; }
+}

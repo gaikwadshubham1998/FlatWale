@@ -1428,6 +1428,92 @@ function renderAllDynamicSections() {
   initBlogDetail();
 }
 
+function openLeadCapturePopup() {
+  let modal = document.getElementById('leadPopupModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'leadPopupModal';
+    modal.className = 'fw-modal-backdrop';
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `
+    <div class="fw-modal-dialog lead-popup-dialog" role="dialog" aria-modal="true" aria-label="Request a Callback from FLATWALE">
+      <button type="button" class="fw-modal-close lead-popup-close" aria-label="Close popup">&times;</button>
+      <div class="lead-popup-brand">
+        <img src="flatwale-logo.png" alt="FLATWALE">
+        <span><i class="bi bi-stars"></i> Free Property Advisory</span>
+      </div>
+      <h3>Looking for your ideal flat in Pune?</h3>
+      <p class="lead-popup-sub">Share your details and our specialist will connect with floor plans, best pricing &amp; site visit options.</p>
+      <form id="globalLeadPopupForm" class="lead-mini-form">
+        <input type="text" name="name" placeholder="Your Full Name *" required>
+        <input type="tel" name="phone" placeholder="Phone / WhatsApp Number *" required>
+        <input type="email" name="email" placeholder="Email Address (optional)">
+        <select name="interest" required>
+          <option value="Buying a home">I want to Buy a Flat</option>
+          <option value="Renting a flat">I want to Rent a Flat</option>
+          <option value="Leasing a property">I want to Lease a Property</option>
+          <option value="Pre-Booking Request">Pre-Booking / New Launch Offers</option>
+          <option value="Selling a property">I want to Sell My Property</option>
+        </select>
+        <input type="text" name="message" placeholder="Preferred Locality &amp; Budget (e.g., 3 BHK in Baner)">
+        <button type="submit" class="btn btn-accent w-100"><i class="bi bi-telephone-outbound me-2"></i>Request Callback</button>
+        <div id="globalLeadPopupStatus" class="form-status" role="status"></div>
+      </form>
+      <div class="lead-popup-footer">
+        <small><i class="bi bi-shield-check"></i> 100% Privacy · Zero Spam · Zero Brokerage</small>
+      </div>
+    </div>`;
+  modal.hidden = false;
+  sessionStorage.setItem('flatwale-lead-popup-seen', '1');
+  const close = () => { modal.hidden = true; };
+  modal.querySelector('.lead-popup-close').onclick = close;
+  modal.onclick = e => { if (e.target === modal) close(); };
+
+  document.getElementById('globalLeadPopupForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const statusEl = document.getElementById('globalLeadPopupStatus');
+    const fd = new FormData(form);
+    statusEl.textContent = 'Connecting you with an advisor...';
+    statusEl.style.color = '';
+    try {
+      const res = await fetch(`${API_BASE}/api/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fd.get('name'),
+          phone: fd.get('phone'),
+          email: fd.get('email'),
+          interest: fd.get('interest'),
+          message: fd.get('message') || 'Callback requested via website popup'
+        })
+      });
+      if (!res.ok) throw new Error('Request failed');
+      statusEl.textContent = 'Thank you! Our FLATWALE advisor will call you shortly.';
+      statusEl.style.color = '#027a48';
+      form.reset();
+      setTimeout(close, 2200);
+    } catch {
+      statusEl.textContent = 'Could not reach server. Opening WhatsApp...';
+      window.open(whatsappUrl(`Hello FLATWALE, my name is ${fd.get('name')} (${fd.get('phone')}). Interest: ${fd.get('interest')}. ${fd.get('message') || ''}`), '_blank', 'noopener');
+      close();
+    }
+  });
+}
+
+function initLeadPopup() {
+  const page = document.body.dataset.page || '';
+  if (page === 'admin' || page === 'contact') return;
+  if (!sessionStorage.getItem('flatwale-lead-popup-seen')) {
+    setTimeout(() => {
+      if (!document.querySelector('.fw-modal-backdrop:not([hidden])')) {
+        openLeadCapturePopup();
+      }
+    }, 6000);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   await loadWebsiteData();
   setActiveNav();
@@ -1445,4 +1531,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   initContact();
   initNewsletter();
   renderCompareBar();
+  initLeadPopup();
 });
