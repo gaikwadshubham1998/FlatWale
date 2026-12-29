@@ -2577,3 +2577,173 @@ html, body { overflow-x: clip; }
   grid-template-columns: 1fr auto;
   gap: .55rem;
 }
+
+/* =========================================================
+   CENTERED HERO TEXT OVER VIDEO & MOBILE-FIRST POLISH
+   ========================================================= */
+.hero-slide-shade {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(9, 20, 34, .56) 0%, rgba(9, 20, 34, .78) 100%),
+    linear-gradient(to top, rgba(9, 20, 34, .62) 0%, transparent 45%) !important;
+}
+
+.hero-copy {
+  left: 50% !important;
+  top: 49% !important;
+  right: auto !important;
+  width: min(840px, 92%) !important;
+  max-width: 840px !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-copy .lead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 620px;
+}
+.hero-copy .d-flex {
+  justify-content: center;
+}
+.hero-locality-pills {
+  justify-content: center;
+}
+.hero-copy .hero-stats {
+  justify-content: center;
+}
+
+/* Complete Mobile Responsiveness (<= 767px & <= 575px) */
+@media (max-width: 767px) {
+  .navbar { padding: .65rem 0; }
+  .navbar-brand-logo { height: 44px; max-width: 180px; }
+
+  .hero-slider {
+    height: auto !important;
+    min-height: 560px;
+    padding: 3.25rem 1rem 4.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-copy {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    padding: 0 .25rem;
+  }
+  .hero-brand-pill {
+    display: inline-flex !important;
+    margin-bottom: .75rem;
+  }
+  .hero-brand-pill img { height: 22px; }
+  .hero-brand-pill span { font-size: .68rem; }
+  .hero-copy h1 {
+    font-size: clamp(2.15rem, 9vw, 2.95rem) !important;
+    line-height: 1.02;
+  }
+  .hero-copy .lead {
+    font-size: .96rem !important;
+    margin: 1rem auto 1.25rem !important;
+  }
+  .hero-copy .btn-lg {
+    padding: .68rem 1.25rem;
+    font-size: .92rem;
+  }
+  .hero-copy .hero-stats {
+    gap: 1.35rem;
+    margin-top: 1.4rem !important;
+    flex-wrap: wrap;
+  }
+  .hero-stats strong { font-size: 1.35rem; }
+  .hero-stats span { font-size: .78rem; }
+  .hero-slider-controls {
+    bottom: 1.15rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .property-search-wrap { margin-top: -1.5rem; }
+  .property-search {
+    padding: 1.15rem;
+    border-radius: 1.25rem;
+  }
+  .search-heading h2 { font-size: 1.35rem; }
+  .search-quick-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: .25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .search-quick-tabs::-webkit-scrollbar { display: none; }
+  .search-quick-tabs button,
+  .search-tab-link {
+    flex-shrink: 0;
+    font-size: .78rem;
+    padding: .38rem .85rem;
+  }
+
+  .section,
+  .prebooking-section {
+    padding: 3.5rem 0;
+  }
+  .section-heading h2 {
+    font-size: clamp(1.65rem, 6.5vw, 2.15rem);
+  }
+  .heading-row .btn {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .property-card-media img { height: 200px; }
+  .prebooking-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr !important;
+    padding: 1rem;
+  }
+  .results-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .detail-hero-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+  .detail-price-box { text-align: left; }
+  .property-main-image { height: 260px !important; }
+  .property-gallery-thumbs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: .45rem;
+  }
+  .property-gallery-thumb img { height: 64px !important; }
+
+  .compare-float-bar {
+    bottom: .75rem;
+    padding: .65rem .85rem;
+  }
+  .compare-float-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  body[data-page="property"] .call-float,
+  body[data-page="property"] .whatsapp-float {
+    display: none;
+  }
+
+  .footer {
+    padding: 3rem 0 2rem;
+  }
+  .footer-logo { height: 56px; }
+}
