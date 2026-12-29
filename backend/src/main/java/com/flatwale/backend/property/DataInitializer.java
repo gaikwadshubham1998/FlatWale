@@ -388,8 +388,8 @@ public class DataInitializer implements CommandLineRunner {
                 s.setHeroVideoUrl("https://www.youtube.com/watch?v=jPkBJY1KI_Q");
                 changed = true;
             }
-            if (s.getOfficeHours() == null || s.getOfficeHours().isBlank()) {
-                s.setOfficeHours("Monday–Saturday, 9:00 AM–7:00 PM");
+            if (s.getOfficeHours() == null || s.getOfficeHours().isBlank() || s.getOfficeHours().contains("â")) {
+                s.setOfficeHours("Monday - Saturday, 9:00 AM - 7:00 PM");
                 changed = true;
             }
             if (s.getMapEmbedUrl() == null || s.getMapEmbedUrl().isBlank()) {
@@ -422,7 +422,7 @@ public class DataInitializer implements CommandLineRunner {
         s.setPhoneNumber("+91 98765 43210");
         s.setContactEmail("hello@flatwale.com");
         s.setOfficeAddress("Premium Realty House, Koregaon Park Annexe, Pune, Maharashtra");
-        s.setOfficeHours("Monday–Saturday, 9:00 AM–7:00 PM");
+        s.setOfficeHours("Monday - Saturday, 9:00 AM - 7:00 PM");
         s.setMapEmbedUrl("https://maps.google.com/maps?q=Koregaon+Park+Pune,Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed");
         s.setHeroEyebrow("Baner · Pashan · Balewadi · Kharadi");
         s.setHeroTitle("Find Your Perfect Home.");

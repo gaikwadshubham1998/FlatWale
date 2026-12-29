@@ -1218,6 +1218,7 @@ function initSharedFooter() {
   const phone = siteSettings.phoneNumber || '+91 98765 43210';
   const email = siteSettings.contactEmail || 'hello@flatwale.com';
   const addr = siteSettings.officeAddress || 'Premium Realty House, Pune, Maharashtra';
+  const hours = siteSettings.officeHours || 'Monday - Saturday, 9:00 AM - 7:00 PM';
   footer.innerHTML = `
     <div class="container">
       <div class="row g-4">
@@ -1248,6 +1249,7 @@ function initSharedFooter() {
         <div class="col-lg-3">
           <h3>Visit us</h3>
           <p>${addr}</p>
+          <p style="font-size:.82rem;opacity:.8;margin-bottom:.5rem;"><i class="bi bi-clock me-1"></i> ${hours}</p>
           <a href="tel:${phone.replace(/\s+/g, '')}">${phone}</a>
           <a href="mailto:${email}">${email}</a>
         </div>

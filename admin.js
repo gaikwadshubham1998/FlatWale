@@ -518,11 +518,33 @@ leadsList.addEventListener('click', async event => {
 });
 
 // ========================
-// 3. SITE SETTINGS & HERO SLIDES
+// 3. SITE SETTINGS (HERO, ABOUT, CONTACT & MAP)
 // ========================
+let currentSiteSettings = {};
+
+function normalizeAdminMapUrl(raw) {
+  const val = (raw || '').trim();
+  if (!val) return 'https://maps.google.com/maps?q=Koregaon+Park+Pune,Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed';
+  if (val.includes('output=embed') || val.includes('/maps/embed')) return val;
+  if (val.startsWith('<iframe')) {
+    const match = val.match(/src=["']([^"']+)["']/);
+    if (match && match[1]) return match[1];
+  }
+  return `https://maps.google.com/maps?q=${encodeURIComponent(val)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+}
+
+function refreshAdminMapPreview() {
+  const mapPreview = document.getElementById('adminMapPreview');
+  if (!mapPreview) return;
+  const raw = document.getElementById('setMapUrl').value || document.getElementById('setAddress').value;
+  const src = normalizeAdminMapUrl(raw);
+  mapPreview.innerHTML = `<iframe src="${src}" title="Google Map Preview" loading="lazy"></iframe>`;
+}
+
 async function loadSettings() {
   try {
     const s = await apiRequest('/api/settings');
+    currentSiteSettings = s || {};
     document.getElementById('setWhatsapp').value = s.whatsappNumber || '';
     document.getElementById('setPhone').value = s.phoneNumber || '';
     document.getElementById('setEmail').value = s.contactEmail || '';
@@ -551,6 +573,7 @@ async function loadSettings() {
     document.getElementById('setAboutStat2Lbl').value = s.aboutStat2Label || '';
     document.getElementById('setAboutStat3Val').value = s.aboutStat3Value || '';
     document.getElementById('setAboutStat3Lbl').value = s.aboutStat3Label || '';
+    refreshAdminMapPreview();
   } catch (error) {
     console.warn(error);
   }
@@ -560,46 +583,64 @@ document.getElementById('setAboutImage').addEventListener('input', e => {
   const url = normalizeImageUrl(e.target.value);
   document.getElementById('aboutImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
 });
+document.getElementById('setMapUrl').addEventListener('input', refreshAdminMapPreview);
 
-document.getElementById('settingsForm').addEventListener('submit', async event => {
-  event.preventDefault();
+async function saveMergedSettings(patch, successMsg) {
   try {
-    await apiRequest('/api/settings', {
+    const merged = { ...currentSiteSettings, ...patch };
+    currentSiteSettings = await apiRequest('/api/settings', {
       method: 'PUT',
-      body: JSON.stringify({
-        whatsappNumber: document.getElementById('setWhatsapp').value.trim(),
-        phoneNumber: document.getElementById('setPhone').value.trim(),
-        contactEmail: document.getElementById('setEmail').value.trim(),
-        officeAddress: document.getElementById('setAddress').value.trim(),
-        officeHours: document.getElementById('setOfficeHours').value.trim(),
-        mapEmbedUrl: document.getElementById('setMapUrl').value.trim(),
-        heroEyebrow: document.getElementById('setHeroEyebrow').value.trim(),
-        heroTitle: document.getElementById('setHeroTitle').value.trim(),
-        heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
-        heroVideoUrl: document.getElementById('setHeroVideoUrl').value.trim(),
-        statProperties: document.getElementById('setStatProps').value.trim(),
-        statClients: document.getElementById('setStatClients').value.trim(),
-        statYears: document.getElementById('setStatYears').value.trim(),
-        aboutEyebrow: document.getElementById('setAboutEyebrow').value.trim(),
-        aboutHeadline: document.getElementById('setAboutHeadline').value.trim(),
-        aboutSubtitle: document.getElementById('setAboutSubtitle').value.trim(),
-        aboutImage: normalizeImageUrl(document.getElementById('setAboutImage').value),
-        aboutSectionEyebrow: document.getElementById('setAboutSectionEyebrow').value.trim(),
-        aboutSectionTitle: document.getElementById('setAboutSectionTitle').value.trim(),
-        aboutBody1: document.getElementById('setAboutBody1').value.trim(),
-        aboutBody2: document.getElementById('setAboutBody2').value.trim(),
-        aboutStat1Value: document.getElementById('setAboutStat1Val').value.trim(),
-        aboutStat1Label: document.getElementById('setAboutStat1Lbl').value.trim(),
-        aboutStat2Value: document.getElementById('setAboutStat2Val').value.trim(),
-        aboutStat2Label: document.getElementById('setAboutStat2Lbl').value.trim(),
-        aboutStat3Value: document.getElementById('setAboutStat3Val').value.trim(),
-        aboutStat3Label: document.getElementById('setAboutStat3Lbl').value.trim()
-      })
+      body: JSON.stringify(merged)
     });
-    setStatus('Site settings saved.', 'success');
+    setStatus(successMsg, 'success');
   } catch (error) {
     setStatus(error.message, 'error');
   }
+}
+
+document.getElementById('heroSettingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  saveMergedSettings({
+    heroEyebrow: document.getElementById('setHeroEyebrow').value.trim(),
+    heroTitle: document.getElementById('setHeroTitle').value.trim(),
+    heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
+    heroVideoUrl: document.getElementById('setHeroVideoUrl').value.trim(),
+    statProperties: document.getElementById('setStatProps').value.trim(),
+    statClients: document.getElementById('setStatClients').value.trim(),
+    statYears: document.getElementById('setStatYears').value.trim()
+  }, 'Hero settings saved.');
+});
+
+document.getElementById('aboutSettingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  saveMergedSettings({
+    aboutEyebrow: document.getElementById('setAboutEyebrow').value.trim(),
+    aboutHeadline: document.getElementById('setAboutHeadline').value.trim(),
+    aboutSubtitle: document.getElementById('setAboutSubtitle').value.trim(),
+    aboutImage: normalizeImageUrl(document.getElementById('setAboutImage').value),
+    aboutSectionEyebrow: document.getElementById('setAboutSectionEyebrow').value.trim(),
+    aboutSectionTitle: document.getElementById('setAboutSectionTitle').value.trim(),
+    aboutBody1: document.getElementById('setAboutBody1').value.trim(),
+    aboutBody2: document.getElementById('setAboutBody2').value.trim(),
+    aboutStat1Value: document.getElementById('setAboutStat1Val').value.trim(),
+    aboutStat1Label: document.getElementById('setAboutStat1Lbl').value.trim(),
+    aboutStat2Value: document.getElementById('setAboutStat2Val').value.trim(),
+    aboutStat2Label: document.getElementById('setAboutStat2Lbl').value.trim(),
+    aboutStat3Value: document.getElementById('setAboutStat3Val').value.trim(),
+    aboutStat3Label: document.getElementById('setAboutStat3Lbl').value.trim()
+  }, 'About page updated successfully.');
+});
+
+document.getElementById('contactSettingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  saveMergedSettings({
+    phoneNumber: document.getElementById('setPhone').value.trim(),
+    whatsappNumber: document.getElementById('setWhatsapp').value.trim(),
+    contactEmail: document.getElementById('setEmail').value.trim(),
+    officeHours: document.getElementById('setOfficeHours').value.trim(),
+    officeAddress: document.getElementById('setAddress').value.trim(),
+    mapEmbedUrl: document.getElementById('setMapUrl').value.trim()
+  }, 'Contact details & Google Map saved.');
 });
 
 // Shared modal close handlers for Hero, Article, Testimonial, Partner modals
