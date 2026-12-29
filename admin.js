@@ -620,6 +620,7 @@ async function loadSettings() {
     refreshThemePreview();
     refreshAdminMapPreview();
     refreshHeroVideoPreview();
+    initAdminFaqsFromSettings(s);
   } catch (error) {
     console.warn(error);
   }
@@ -705,6 +706,104 @@ document.getElementById('contactSettingsForm').addEventListener('submit', e => {
     officeAddress: document.getElementById('setAddress').value.trim(),
     mapEmbedUrl: document.getElementById('setMapUrl').value.trim()
   }, 'Contact details & Google Map saved.');
+});
+
+// --- FAQs Management ---
+const DEFAULT_FAQS = [
+  { question: 'How do I schedule a property visit?', answer: 'Submit an enquiry with the property name, and our advisor will arrange a convenient visit.' },
+  { question: 'Are the listed properties verified?', answer: 'Yes. Our team checks ownership details and key property information before listing.' },
+  { question: 'Do you help with financing?', answer: 'We can connect you with trusted home-loan partners and explain available options.' }
+];
+let adminFaqs = [...DEFAULT_FAQS];
+
+function initAdminFaqsFromSettings(s) {
+  if (s && s.faqsJson) {
+    try {
+      const parsed = JSON.parse(s.faqsJson);
+      if (Array.isArray(parsed) && parsed.length) {
+        adminFaqs = parsed;
+      }
+    } catch { /* keep defaults */ }
+  }
+  renderAdminFaqs();
+}
+
+function escapeAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderAdminFaqs() {
+  const list = document.getElementById('adminFaqList');
+  if (!list) return;
+  if (!adminFaqs.length) {
+    list.innerHTML = '<div class="admin-empty">No FAQs added yet. Click "+ Add FAQ" to create one.</div>';
+    return;
+  }
+  list.innerHTML = adminFaqs.map((faq, idx) => `
+    <div class="admin-faq-item" data-faq-index="${idx}">
+      <div class="admin-faq-item-head">
+        <strong>FAQ #${idx + 1}</strong>
+        <div class="admin-faq-actions">
+          <button type="button" class="btn-action-pill" data-faq-move="-1" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up"><i class="bi bi-arrow-up"></i></button>
+          <button type="button" class="btn-action-pill" data-faq-move="1" data-idx="${idx}" ${idx === adminFaqs.length - 1 ? 'disabled' : ''} title="Move Down"><i class="bi bi-arrow-down"></i></button>
+          <button type="button" class="btn-action-pill is-danger" data-faq-delete="${idx}" title="Delete FAQ"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+      </div>
+      <div class="row g-2">
+        <div class="col-12">
+          <label>Question</label>
+          <input type="text" class="faq-q-input" value="${escapeAttr(faq.question)}" placeholder="Enter question...">
+        </div>
+        <div class="col-12">
+          <label>Answer</label>
+          <textarea rows="2" class="faq-a-input" placeholder="Enter answer...">${escapeAttr(faq.answer)}</textarea>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.admin-faq-item').forEach(card => {
+    const idx = Number(card.dataset.faqIndex);
+    card.querySelector('.faq-q-input').addEventListener('input', e => { adminFaqs[idx].question = e.target.value; });
+    card.querySelector('.faq-a-input').addEventListener('input', e => { adminFaqs[idx].answer = e.target.value; });
+  });
+
+  list.querySelectorAll('[data-faq-move]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.idx);
+      const dir = Number(btn.dataset.faqMove);
+      const target = idx + dir;
+      if (target < 0 || target >= adminFaqs.length) return;
+      [adminFaqs[idx], adminFaqs[target]] = [adminFaqs[target], adminFaqs[idx]];
+      renderAdminFaqs();
+    });
+  });
+
+  list.querySelectorAll('[data-faq-delete]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.faqDelete);
+      adminFaqs.splice(idx, 1);
+      renderAdminFaqs();
+    });
+  });
+}
+
+document.getElementById('addFaqBtn').addEventListener('click', () => {
+  adminFaqs.push({ question: '', answer: '' });
+  renderAdminFaqs();
+});
+
+document.getElementById('saveFaqsBtn').addEventListener('click', () => {
+  const cleaned = adminFaqs
+    .map(f => ({ question: (f.question || '').trim(), answer: (f.answer || '').trim() }))
+    .filter(f => f.question && f.answer);
+  if (!cleaned.length) {
+    setStatus('Please add at least one FAQ with both a question and an answer.', 'error');
+    return;
+  }
+  adminFaqs = cleaned;
+  renderAdminFaqs();
+  saveMergedSettings({ faqsJson: JSON.stringify(cleaned) }, 'FAQs updated successfully.');
 });
 
 // --- Theme Studio ---

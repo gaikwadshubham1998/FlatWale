@@ -65,6 +65,10 @@ public class SiteSettings {
     private String themeAccent;
     private String themeSurface;
 
+    // Contact Page FAQs (JSON array of {question, answer})
+    @Column(length = 8000)
+    private String faqsJson;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getWhatsappNumber() { return whatsappNumber; }
@@ -145,4 +149,6 @@ public class SiteSettings {
     public void setThemeAccent(String themeAccent) { this.themeAccent = themeAccent; }
     public String getThemeSurface() { return themeSurface; }
     public void setThemeSurface(String themeSurface) { this.themeSurface = themeSurface; }
+    public String getFaqsJson() { return faqsJson; }
+    public void setFaqsJson(String faqsJson) { this.faqsJson = faqsJson; }
 }

@@ -1638,3 +1638,49 @@ body.admin-login-page {
     padding: .45rem .65rem;
   }
 }
+
+.admin-faq-editor-list {
+  display: grid;
+  gap: 1rem;
+}
+.admin-faq-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1rem 1.15rem;
+  background: #f8fafc;
+}
+.admin-faq-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .65rem;
+}
+.admin-faq-item-head strong {
+  color: var(--primary);
+  font-size: .88rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.admin-faq-actions {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.admin-faq-item label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: .25rem;
+}
+.admin-faq-item input,
+.admin-faq-item textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  padding: .6rem .8rem;
+  font: inherit;
+  font-size: .9rem;
+  background: #fff;
+}

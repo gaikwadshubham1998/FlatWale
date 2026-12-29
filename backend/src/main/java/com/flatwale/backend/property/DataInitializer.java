@@ -430,6 +430,10 @@ public class DataInitializer implements CommandLineRunner {
                 s.setAboutValue3Desc("Only properties and advice that meet our standards.");
                 changed = true;
             }
+            if (s.getFaqsJson() == null || s.getFaqsJson().isBlank()) {
+                s.setFaqsJson("[{\"question\":\"How do I schedule a property visit?\",\"answer\":\"Submit an enquiry with the property name, and our advisor will arrange a convenient visit.\"},{\"question\":\"Are the listed properties verified?\",\"answer\":\"Yes. Our team checks ownership details and key property information before listing.\"},{\"question\":\"Do you help with financing?\",\"answer\":\"We can connect you with trusted home-loan partners and explain available options.\"}]");
+                changed = true;
+            }
             if (changed) siteSettingsRepository.save(s);
             return;
         }
@@ -473,6 +477,7 @@ public class DataInitializer implements CommandLineRunner {
         s.setThemePrimary("#10243a");
         s.setThemeAccent("#c8a66a");
         s.setThemeSurface("#f5f3ee");
+        s.setFaqsJson("[{\"question\":\"How do I schedule a property visit?\",\"answer\":\"Submit an enquiry with the property name, and our advisor will arrange a convenient visit.\"},{\"question\":\"Are the listed properties verified?\",\"answer\":\"Yes. Our team checks ownership details and key property information before listing.\"},{\"question\":\"Do you help with financing?\",\"answer\":\"We can connect you with trusted home-loan partners and explain available options.\"}]");
         siteSettingsRepository.save(s);
     }
 }

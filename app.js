@@ -568,6 +568,25 @@ function initSiteSettingsUI() {
     }
   }
 
+  const faqListEl = document.getElementById('contactFaqList');
+  if (faqListEl && siteSettings.faqsJson) {
+    try {
+      const parsedFaqs = JSON.parse(siteSettings.faqsJson);
+      if (Array.isArray(parsedFaqs) && parsedFaqs.length) {
+        faqListEl.innerHTML = parsedFaqs
+          .filter(item => item && item.question && item.answer)
+          .map(item => `
+            <details>
+              <summary>
+                <span>${item.question}</span>
+                <span class="faq-arrow" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+              </summary>
+              <p>${item.answer}</p>
+            </details>`).join('');
+      }
+    } catch { /* keep default fallback FAQs */ }
+  }
+
   // About page hydration
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
   setTxt('aboutEyebrow', siteSettings.aboutEyebrow);
