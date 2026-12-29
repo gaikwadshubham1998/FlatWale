@@ -62,11 +62,17 @@ function driveFallbackAttr(url) {
 // --- YouTube Helper ---
 function extractYoutubeId(url) {
   if (!url) return '';
-  const trimmed = url.trim();
+  let trimmed = String(url).trim();
+  if (!trimmed) return '';
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  if (!/^https?:\/\//i.test(trimmed) && (trimmed.includes('youtube.com') || trimmed.includes('youtu.be'))) {
+    trimmed = `https://${trimmed}`;
+  }
   if (trimmed.includes('/embed/')) return trimmed.split('/embed/')[1].split(/[?&#]/)[0];
   try {
     const parsed = new URL(trimmed);
-    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1).split(/[?&#]/)[0];
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (host === 'youtu.be') return parsed.pathname.slice(1).split(/[?&#]/)[0];
     if (parsed.pathname.startsWith('/shorts/')) return parsed.pathname.split('/shorts/')[1].split(/[?&#]/)[0];
     if (parsed.pathname.startsWith('/live/')) return parsed.pathname.split('/live/')[1].split(/[?&#]/)[0];
     return parsed.searchParams.get('v') || '';
@@ -613,11 +619,21 @@ async function loadSettings() {
     document.getElementById('setThemeSurface').value = s.themeSurface || '#f5f3ee';
     refreshThemePreview();
     refreshAdminMapPreview();
+    refreshHeroVideoPreview();
   } catch (error) {
     console.warn(error);
   }
 }
 
+function refreshHeroVideoPreview() {
+  const input = document.getElementById('setHeroVideoUrl');
+  const box = document.getElementById('heroVideoPreview');
+  if (!input || !box) return;
+  const embed = youtubeEmbedUrl(input.value);
+  box.innerHTML = embed ? `<iframe src="${embed}" title="Hero YouTube Preview" allowfullscreen></iframe>` : '';
+}
+
+document.getElementById('setHeroVideoUrl').addEventListener('input', refreshHeroVideoPreview);
 document.getElementById('setAboutImage').addEventListener('input', e => {
   const url = normalizeImageUrl(e.target.value);
   document.getElementById('aboutImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
@@ -631,6 +647,7 @@ async function saveMergedSettings(patch, successMsg) {
       method: 'PUT',
       body: JSON.stringify(merged)
     });
+    try { localStorage.removeItem('flatwale-bootstrap-v1'); } catch { /* ignore */ }
     setStatus(successMsg, 'success');
   } catch (error) {
     setStatus(error.message, 'error');

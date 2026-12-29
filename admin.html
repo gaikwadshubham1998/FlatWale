@@ -271,7 +271,11 @@
               <div class="col-12"><label for="setHeroEyebrow">Hero Eyebrow <span class="admin-tip" data-tooltip="Small gold uppercase label displayed above the main hero title.">?</span></label><input id="setHeroEyebrow" placeholder="Verified Flats & Residences in Pune"></div>
               <div class="col-12"><label for="setHeroTitle">Hero Headline <span class="admin-tip" data-tooltip="Main big title over the hero video (the last word highlights in gold).">?</span></label><input id="setHeroTitle" placeholder="Find Your Perfect Home."></div>
               <div class="col-12"><label for="setHeroSubtitle">Hero Subtitle</label><textarea id="setHeroSubtitle" rows="2"></textarea></div>
-              <div class="col-12"><label for="setHeroVideoUrl">Hero Background YouTube Video URL <span class="admin-tip" data-tooltip="Plays muted and looped automatically behind the hero text. Leave empty to show the Hero Slides image carousel instead.">?</span></label><input id="setHeroVideoUrl" placeholder="https://www.youtube.com/watch?v=jPkBJY1KI_Q"></div>
+              <div class="col-12">
+                <label for="setHeroVideoUrl">Hero Background YouTube Video URL <span class="admin-tip" data-tooltip="Plays muted and looped automatically behind the hero text. Leave empty to show the Hero Slides image carousel instead.">?</span></label>
+                <input id="setHeroVideoUrl" placeholder="https://www.youtube.com/watch?v=jPkBJY1KI_Q">
+                <div class="media-preview video-preview mt-2" id="heroVideoPreview"></div>
+              </div>
               <div class="col-sm-4"><label for="setStatProps">Stat: Flats</label><input id="setStatProps" placeholder="24+"></div>
               <div class="col-sm-4"><label for="setStatClients">Stat: Clients</label><input id="setStatClients" placeholder="98%"></div>
               <div class="col-sm-4"><label for="setStatYears">Stat: Experience</label><input id="setStatYears" placeholder="10+ Yrs"></div>
@@ -625,6 +629,6 @@
     </div><!-- /.admin-main-area -->
   </div><!-- /.admin-app -->
 
-  <script src="admin.js?v=16"></script>
+  <script src="admin.js?v=17"></script>
 </body>
 </html>

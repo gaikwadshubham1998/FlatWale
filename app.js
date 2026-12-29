@@ -119,11 +119,17 @@ function imgFallbackAttr(rawUrl, fallback = 'assets/properties/apartment.jpg') {
 
 function extractYoutubeId(url) {
   if (!url) return '';
-  const trimmed = String(url).trim();
+  let trimmed = String(url).trim();
+  if (!trimmed) return '';
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  if (!/^https?:\/\//i.test(trimmed) && (trimmed.includes('youtube.com') || trimmed.includes('youtu.be'))) {
+    trimmed = `https://${trimmed}`;
+  }
   if (trimmed.includes('/embed/')) return trimmed.split('/embed/')[1].split(/[?&#]/)[0];
   try {
     const parsed = new URL(trimmed);
-    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1).split(/[?&#]/)[0];
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (host === 'youtu.be') return parsed.pathname.slice(1).split(/[?&#]/)[0];
     if (parsed.pathname.startsWith('/shorts/')) return parsed.pathname.split('/shorts/')[1].split(/[?&#]/)[0];
     if (parsed.pathname.startsWith('/live/')) return parsed.pathname.split('/live/')[1].split(/[?&#]/)[0];
     return parsed.searchParams.get('v') || '';
@@ -206,7 +212,7 @@ async function loadWebsiteData() {
 
   const refreshFromNetwork = async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/bootstrap`);
+      const res = await fetch(`${API_BASE}/api/bootstrap`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       applyBootstrapPayload(data);
@@ -470,12 +476,36 @@ function mixHexColor(hex, whiteRatio) {
   return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
+function hexToRgba(hex, alpha) {
+  const clean = (hex || '').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '';
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function darkenHexColor(hex, blackRatio) {
+  const clean = (hex || '').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '';
+  const r = Math.round(parseInt(clean.slice(0, 2), 16) * (1 - blackRatio));
+  const g = Math.round(parseInt(clean.slice(2, 4), 16) * (1 - blackRatio));
+  const b = Math.round(parseInt(clean.slice(4, 6), 16) * (1 - blackRatio));
+  return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
 function applySiteTheme() {
   const root = document.documentElement;
   if (siteSettings.themePrimary) {
     root.style.setProperty('--primary', siteSettings.themePrimary);
     const soft = mixHexColor(siteSettings.themePrimary, 0.12);
+    const deep = darkenHexColor(siteSettings.themePrimary, 0.35);
+    const navBg = hexToRgba(siteSettings.themePrimary, 0.97);
+    const navScrolled = hexToRgba(siteSettings.themePrimary, 0.84);
     if (soft) root.style.setProperty('--primary-soft', soft);
+    if (deep) root.style.setProperty('--primary-deep', deep);
+    if (navBg) root.style.setProperty('--navbar-bg', navBg);
+    if (navScrolled) root.style.setProperty('--navbar-bg-scrolled', navScrolled);
   }
   if (siteSettings.themeAccent) {
     root.style.setProperty('--accent', siteSettings.themeAccent);
@@ -674,7 +704,9 @@ function initEmiCalculator(defaultLoan = 5000000) {
 function initHeroVideo() {
   const container = document.getElementById('heroVideoBg');
   if (!container) return;
-  const rawUrl = siteSettings.heroVideoUrl !== undefined ? siteSettings.heroVideoUrl : 'https://www.youtube.com/watch?v=jPkBJY1KI_Q';
+  const rawUrl = siteSettings.heroVideoUrl !== undefined && siteSettings.heroVideoUrl !== null
+    ? siteSettings.heroVideoUrl
+    : 'https://www.youtube.com/watch?v=jPkBJY1KI_Q';
   const videoId = extractYoutubeId(rawUrl);
   if (!videoId) {
     container.innerHTML = '';
