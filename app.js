@@ -676,19 +676,24 @@ function initLocationShowcase() {
 
 function initTestimonials() {
   const container = document.getElementById('testimonialGrid');
-  if (!container) return;
-  container.innerHTML = testimonials.map(item => `
-    <div class="col-md-6 col-lg-4">
-      <article class="testimonial">
-        <div class="testimonial-top">
-          <span class="testimonial-avatar">${item.initials || item.name.split(' ').map(w => w[0]).slice(0, 2).join('')}</span>
-          <span class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</span>
-        </div>
-        <i class="bi bi-quote"></i>
-        <p>${item.quote}</p>
-        <div><strong>${item.name}</strong><small>${item.role}</small></div>
-      </article>
-    </div>`).join('');
+  if (!container || !testimonials.length) return;
+  let items = [...testimonials];
+  while (items.length < 4) {
+    items = [...items, ...testimonials];
+  }
+  const cards = items.map(item => `
+    <article class="testimonial testimonial-slide-card">
+      <div class="testimonial-top">
+        <span class="testimonial-avatar">${item.initials || item.name.split(' ').map(w => w[0]).slice(0, 2).join('')}</span>
+        <span class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</span>
+      </div>
+      <i class="bi bi-quote"></i>
+      <p>${item.quote}</p>
+      <div class="mt-auto"><strong>${item.name}</strong><small>${item.role}</small></div>
+    </article>`).join('');
+  container.innerHTML = `
+    <div class="testimonial-track-group">${cards}</div>
+    <div class="testimonial-track-group" aria-hidden="true">${cards}</div>`;
 }
 
 function initBuilders() {
