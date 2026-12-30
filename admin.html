@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="flatwale-logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="admin.css?v=12">
+  <link rel="stylesheet" href="admin.css?v=13">
 </head>
 <body data-page="admin">
   <div class="admin-app">
@@ -91,7 +91,7 @@
         <div class="admin-list-heading">
           <div>
             <span>Catalog management</span>
-            <h2>Properties Catalog <span class="admin-tip" data-tooltip="Click + Add New Property to create a listing, or Edit on any row to update its price, USPs, Google Drive photos, or YouTube tour.">?</span></h2>
+            <h2>Properties Catalog <span class="admin-tip" data-tooltip="Click + Add New Property to create a listing, or Edit on any row to update its price, USPs, Google Drive photos, or YouTube tour."><i class="bi bi-info"></i></span></h2>
           </div>
           <div class="d-flex gap-2 flex-wrap">
             <button type="button" class="btn btn-outline-brand" id="refreshProperties"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
@@ -133,12 +133,12 @@
               <div class="row g-3">
                 <div class="col-12"><label for="title">Property title</label><input id="title" placeholder="e.g. Skyline 4 BHK Corner Penthouse" required></div>
                 <div class="col-sm-6"><label for="location">Full Location</label><input id="location" placeholder="Kharadi, Pune" required></div>
-                <div class="col-sm-6"><label for="area">Pune Locality / Area <span class="admin-tip" data-tooltip="Used for locality filters & Explore Pune cards (e.g., Baner, Kharadi, Pashan, Balewadi).">?</span></label><input id="area" placeholder="Kharadi" required></div>
-                <div class="col-sm-4"><label for="listingType">Listing Type <span class="admin-tip" data-tooltip="Choose whether this flat is For Sale, Rent, Lease, or Commercial.">?</span></label><select id="listingType"><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Lease">Lease</option><option value="Commercial">Commercial</option></select></div>
-                <div class="col-sm-4"><label for="status">Status <span class="admin-tip" data-tooltip="Launching Soon & Pre-Booking Open automatically appear in the homepage Launch & Pre-Booking sections.">?</span></label><select id="status"><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option><option>Launching Soon</option><option>Pre-Booking Open</option></select></div>
+                <div class="col-sm-6"><label for="area">Pune Locality / Area <span class="admin-tip" data-tooltip="Used for locality filters & Explore Pune cards (e.g., Baner, Kharadi, Pashan, Balewadi)."><i class="bi bi-info"></i></span></label><input id="area" placeholder="Kharadi" required></div>
+                <div class="col-sm-4"><label for="listingType">Listing Type <span class="admin-tip" data-tooltip="Choose whether this flat is For Sale, Rent, Lease, or Commercial."><i class="bi bi-info"></i></span></label><select id="listingType"><option value="Sell">Sell</option><option value="Rent">Rent</option><option value="Lease">Lease</option><option value="Commercial">Commercial</option></select></div>
+                <div class="col-sm-4"><label for="status">Status <span class="admin-tip" data-tooltip="Launching Soon & Pre-Booking Open automatically appear in the homepage Launch & Pre-Booking sections."><i class="bi bi-info"></i></span></label><select id="status"><option>Ready to Move</option><option>Under Construction</option><option>New Launch</option><option>Launching Soon</option><option>Pre-Booking Open</option></select></div>
                 <div class="col-sm-4"><label for="bhk">Configuration (BHK)</label><select id="bhk"><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>6 BHK</option></select></div>
-                <div class="col-sm-6"><label for="price">Display Price <span class="admin-tip" data-tooltip="Shown on cards (e.g. ₹ 4.2 Cr for Sale, or ₹ 45,000 / mo for Rent).">?</span></label><input id="price" placeholder="₹ 4.2 Cr or ₹ 45,000 / mo" required></div>
-                <div class="col-sm-6"><label for="value">Numeric Value (in Cr) <span class="admin-tip" data-tooltip="Used for budget sorting/filtering (e.g. 4.2 for ₹4.2 Cr, or 0.085 for ₹85k/mo).">?</span></label><input id="value" type="number" min="0.01" step="0.005" placeholder="4.2" required></div>
+                <div class="col-sm-6"><label for="price">Display Price <span class="admin-tip" data-tooltip="Shown on cards (e.g. ₹ 4.2 Cr for Sale, or ₹ 45,000 / mo for Rent)."><i class="bi bi-info"></i></span></label><input id="price" placeholder="₹ 4.2 Cr or ₹ 45,000 / mo" required></div>
+                <div class="col-sm-6"><label for="value">Numeric Value (in Cr) <span class="admin-tip" data-tooltip="Used for budget sorting/filtering (e.g. 4.2 for ₹4.2 Cr, or 0.085 for ₹85k/mo)."><i class="bi bi-info"></i></span></label><input id="value" type="number" min="0.01" step="0.005" placeholder="4.2" required></div>
                 <div class="col-sm-6"><label for="type">Property Type</label><select id="type"><option>Apartment</option><option>Penthouse</option><option>Villa</option><option>House</option><option>Row House</option></select></div>
                 <div class="col-sm-6"><label for="tag">Highlight Badge</label><input id="tag" placeholder="Featured / Hot Deal / Exclusive"></div>
 
@@ -154,17 +154,17 @@
                 <div class="col-sm-4"><label for="floorInfo">Floor Info</label><input id="floorInfo" placeholder="14th of 22 Floors"></div>
                 <div class="col-sm-4"><label for="parking">Parking</label><input id="parking" placeholder="2 Covered"></div>
                 <div class="col-sm-6"><label for="furnishing">Furnishing Status</label><select id="furnishing"><option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option><option>Designer Furnished</option></select></div>
-                <div class="col-sm-6"><label for="launchOffer">Launch / Pre-Booking Offer <span class="admin-tip" data-tooltip="Shown on the Priority Pre-Booking card (e.g., Early-Bird ₹4L Off · Zero Floor Rise).">?</span></label><input id="launchOffer" placeholder="e.g. Early-Bird ₹4L Off · Zero Floor Rise"></div>
+                <div class="col-sm-6"><label for="launchOffer">Launch / Pre-Booking Offer <span class="admin-tip" data-tooltip="Shown on the Priority Pre-Booking card (e.g., Early-Bird ₹4L Off · Zero Floor Rise)."><i class="bi bi-info"></i></span></label><input id="launchOffer" placeholder="e.g. Early-Bird ₹4L Off · Zero Floor Rise"></div>
                 <div class="col-12">
                   <label class="admin-switch">
                     <input type="checkbox" id="preBookingAvailable">
-                    <span>Show in Priority Pre-Booking Section <span class="admin-tip" data-tooltip="Feature this flat in the dark-and-gold Pre-Booking section on the homepage.">?</span></span>
+                    <span>Show in Priority Pre-Booking Section <span class="admin-tip" data-tooltip="Feature this flat in the dark-and-gold Pre-Booking section on the homepage."><i class="bi bi-info"></i></span></span>
                   </label>
                 </div>
 
                 <!-- KEY USPs -->
                 <div class="col-12">
-                  <label for="usps">Key USPs (Selling Points) <span class="admin-tip" data-tooltip="Top selling highlights shown prominently on cards and the property detail page to convert buyers.">?</span></label>
+                  <label for="usps">Key USPs (Selling Points) <span class="admin-tip" data-tooltip="Top selling highlights shown prominently on cards and the property detail page to convert buyers."><i class="bi bi-info"></i></span></label>
                   <div class="usp-quick-pills" id="uspQuickPills">
                     <button type="button" data-usp="RERA Verified & Clear Title">+ RERA Verified</button>
                     <button type="button" data-usp="Zero Brokerage Direct Deal">+ Zero Brokerage</button>
@@ -178,7 +178,7 @@
 
                 <!-- GOOGLE DRIVE MAIN IMAGE -->
                 <div class="col-12">
-                  <label for="image">Main Image URL (Google Drive link or path) <span class="admin-tip" data-tooltip="Paste any Google Drive share link (Anyone with the link). Click Convert or Save and it auto-converts to a fast image URL.">?</span></label>
+                  <label for="image">Main Image URL (Google Drive link or path) <span class="admin-tip" data-tooltip="Paste any Google Drive share link (Anyone with the link). Click Convert or Save and it auto-converts to a fast image URL."><i class="bi bi-info"></i></span></label>
                   <div class="input-with-action">
                     <input id="image" placeholder="Paste Google Drive share link or assets/properties/apartment.jpg" required>
                     <button type="button" class="btn-mini" id="convertMainDriveBtn"><i class="bi bi-google"></i> Convert</button>
@@ -188,7 +188,7 @@
 
                 <!-- GOOGLE DRIVE GALLERY -->
                 <div class="col-12">
-                  <label for="gallery">Gallery Image URLs <span class="admin-tip" data-tooltip="Add multiple Google Drive photo links one by one or paste one per line.">?</span></label>
+                  <label for="gallery">Gallery Image URLs <span class="admin-tip" data-tooltip="Add multiple Google Drive photo links one by one or paste one per line."><i class="bi bi-info"></i></span></label>
                   <div class="input-with-action mb-2">
                     <input id="driveGalleryAdder" placeholder="Paste a Google Drive link & click Add to Gallery...">
                     <button type="button" class="btn-mini" id="addDriveGalleryBtn"><i class="bi bi-plus-lg"></i> Add</button>
@@ -199,7 +199,7 @@
 
                 <!-- YOUTUBE VIDEOS -->
                 <div class="col-12">
-                  <label for="videoUrl">Primary YouTube Video Walkthrough URL <span class="admin-tip" data-tooltip="Paste any YouTube watch, youtu.be, Shorts, or embed URL for the property tour.">?</span></label>
+                  <label for="videoUrl">Primary YouTube Video Walkthrough URL <span class="admin-tip" data-tooltip="Paste any YouTube watch, youtu.be, Shorts, or embed URL for the property tour."><i class="bi bi-info"></i></span></label>
                   <input id="videoUrl" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
                   <div class="media-preview video-preview" id="videoPreview"></div>
                 </div>
@@ -234,7 +234,7 @@
       </div>
       <div class="admin-list-panel">
         <div class="admin-list-heading">
-          <div><span>Lead Management</span><h2>Leads, Site Visits &amp; Seller Requests</h2></div>
+          <div><span>Lead Management</span><h2>Leads, Site Visits &amp; Seller Requests <span class="admin-tip" data-tooltip="View every enquiry from Property pages, Pre-Booking buttons, Callback popup, and Contact Us. Update lead status as your team follows up."><i class="bi bi-info"></i></span></h2></div>
           <div class="d-flex gap-2 align-items-center flex-wrap">
             <select id="leadStatusFilter" class="admin-inline-select" style="width:auto;min-width:160px;">
               <option value="ALL">All Statuses</option>
@@ -262,13 +262,13 @@
       <div class="row g-4 align-items-start">
         <div class="col-xl-5">
           <form class="admin-form" id="heroSettingsForm">
-            <div class="admin-form-heading"><div><span>Homepage hero</span><h2>Hero Copy, Stats &amp; Video</h2></div></div>
+            <div class="admin-form-heading"><div><span>Homepage hero</span><h2>Hero Copy, Stats &amp; Video <span class="admin-tip" data-tooltip="Edit the main hero headline, eyebrow, subtitle, key stats, and looping YouTube background video on index.html."><i class="bi bi-info"></i></span></h2></div></div>
             <div class="row g-3">
-              <div class="col-12"><label for="setHeroEyebrow">Hero Eyebrow <span class="admin-tip" data-tooltip="Small gold uppercase label displayed above the main hero title.">?</span></label><input id="setHeroEyebrow" placeholder="Verified Flats & Residences in Pune"></div>
-              <div class="col-12"><label for="setHeroTitle">Hero Headline <span class="admin-tip" data-tooltip="Main big title over the hero video (the last word highlights in gold).">?</span></label><input id="setHeroTitle" placeholder="Find Your Perfect Home."></div>
+              <div class="col-12"><label for="setHeroEyebrow">Hero Eyebrow <span class="admin-tip" data-tooltip="Small gold uppercase label displayed above the main hero title."><i class="bi bi-info"></i></span></label><input id="setHeroEyebrow" placeholder="Verified Flats & Residences in Pune"></div>
+              <div class="col-12"><label for="setHeroTitle">Hero Headline <span class="admin-tip" data-tooltip="Main big title over the hero video (the last word highlights in gold)."><i class="bi bi-info"></i></span></label><input id="setHeroTitle" placeholder="Find Your Perfect Home."></div>
               <div class="col-12"><label for="setHeroSubtitle">Hero Subtitle</label><textarea id="setHeroSubtitle" rows="2"></textarea></div>
               <div class="col-12">
-                <label for="setHeroVideoUrl">Hero Background YouTube Video URL <span class="admin-tip" data-tooltip="Plays muted and looped automatically behind the hero text. Leave empty to show the Hero Slides image carousel instead.">?</span></label>
+                <label for="setHeroVideoUrl">Hero Background YouTube Video URL <span class="admin-tip" data-tooltip="Plays muted and looped automatically behind the hero text. Leave empty to show the Hero Slides image carousel instead."><i class="bi bi-info"></i></span></label>
                 <input id="setHeroVideoUrl" placeholder="https://www.youtube.com/watch?v=jPkBJY1KI_Q">
                 <div class="media-preview video-preview mt-2" id="heroVideoPreview"></div>
               </div>
@@ -282,7 +282,7 @@
         <div class="col-xl-7">
           <div class="admin-list-panel">
             <div class="admin-list-heading">
-              <div><span>Fallback &amp; carousel</span><h2>Hero Slides <span class="admin-tip" data-tooltip="Shown while the hero video loads or whenever Hero Video URL is left blank.">?</span></h2></div>
+              <div><span>Fallback &amp; carousel</span><h2>Hero Slides <span class="admin-tip" data-tooltip="Shown while the hero video loads or whenever Hero Video URL is left blank."><i class="bi bi-info"></i></span></h2></div>
               <button type="button" class="btn btn-accent" id="openAddHeroSlideBtn"><i class="bi bi-plus-lg"></i> Add New Slide</button>
             </div>
             <div id="heroSlideList" class="admin-property-list"></div>
@@ -290,11 +290,11 @@
 
           <form class="admin-form mt-4" id="showcaseSettingsForm">
             <div class="admin-form-heading">
-              <div><span>Homepage Banner</span><h2>Pune Showcase Banner Section <span class="admin-tip" data-tooltip="Edit the branded showcase image, headline, description, and buttons on the homepage.">?</span></h2></div>
+              <div><span>Homepage Banner</span><h2>Pune Showcase Banner Section <span class="admin-tip" data-tooltip="Edit the branded showcase image, headline, description, and buttons on the homepage."><i class="bi bi-info"></i></span></h2></div>
             </div>
             <div class="row g-3">
               <div class="col-12">
-                <label for="setShowcaseImage">Showcase Image URL <span class="admin-tip" data-tooltip="Paste any Google Drive share link or image path (default: assets/brand-showcase-pune.jpg).">?</span></label>
+                <label for="setShowcaseImage">Showcase Image URL <span class="admin-tip" data-tooltip="Paste any Google Drive share link or image path (default: assets/brand-showcase-pune.jpg)."><i class="bi bi-info"></i></span></label>
                 <input id="setShowcaseImage" placeholder="assets/brand-showcase-pune.jpg or Google Drive link">
                 <div class="media-preview mt-2" id="showcaseImagePreview"></div>
               </div>
@@ -355,7 +355,7 @@
       </div>
       <form class="admin-form" id="aboutSettingsForm">
         <div class="admin-form-heading">
-          <div><span>Company profile</span><h2>About Us Page Content</h2></div>
+          <div><span>Company profile</span><h2>About Us Page Content <span class="admin-tip" data-tooltip="Update the story, office photo, stats, and 3 core value cards shown on about.html."><i class="bi bi-info"></i></span></h2></div>
           <a href="about.html" target="_blank" rel="noopener" class="btn btn-outline-brand"><i class="bi bi-eye"></i> Preview About Page</a>
         </div>
         <div class="row g-4">
@@ -377,7 +377,7 @@
             </div>
           </div>
           <div class="col-lg-5">
-            <label for="setAboutImage">Office / Team Image URL <span class="admin-tip" data-tooltip="Paste any Google Drive share link or image URL. Updates the photo next to your story on about.html.">?</span></label>
+            <label for="setAboutImage">Office / Team Image URL <span class="admin-tip" data-tooltip="Paste any Google Drive share link or image URL. Updates the photo next to your story on about.html."><i class="bi bi-info"></i></span></label>
             <input id="setAboutImage" placeholder="https://drive.google.com/file/d/.../view">
             <div class="media-preview" id="aboutImagePreview"></div>
           </div>
@@ -409,17 +409,17 @@
         <div class="col-xl-6">
           <form class="admin-form" id="contactSettingsForm">
             <div class="admin-form-heading">
-              <div><span>Reachability</span><h2>Contact Info &amp; Office Hours</h2></div>
+              <div><span>Reachability</span><h2>Contact Info &amp; Office Hours <span class="admin-tip" data-tooltip="Update your phone number, WhatsApp number, email, office hours, address, and Google Map location across the website."><i class="bi bi-info"></i></span></h2></div>
               <a href="contact.html" target="_blank" rel="noopener" class="btn btn-outline-brand"><i class="bi bi-eye"></i> Preview Contact Page</a>
             </div>
             <div class="row g-3">
               <div class="col-sm-6"><label for="setPhone">Display Phone Number</label><input id="setPhone" placeholder="+91 98765 43210"></div>
-              <div class="col-sm-6"><label for="setWhatsapp">WhatsApp Number <span class="admin-tip" data-tooltip="Include country code without + (e.g. 919876543210). Used by all Chat on WhatsApp buttons.">?</span></label><input id="setWhatsapp" placeholder="919876543210"></div>
+              <div class="col-sm-6"><label for="setWhatsapp">WhatsApp Number <span class="admin-tip" data-tooltip="Include country code without + (e.g. 919876543210). Used by all Chat on WhatsApp buttons."><i class="bi bi-info"></i></span></label><input id="setWhatsapp" placeholder="919876543210"></div>
               <div class="col-sm-6"><label for="setEmail">Contact Email</label><input id="setEmail" type="email" placeholder="hello@flatwale.com"></div>
-              <div class="col-sm-6"><label for="setOfficeHours">Office Hours <span class="admin-tip" data-tooltip="Displayed on Contact Us and in the website Footer.">?</span></label><input id="setOfficeHours" placeholder="Monday - Saturday, 9:00 AM - 7:00 PM"></div>
+              <div class="col-sm-6"><label for="setOfficeHours">Office Hours <span class="admin-tip" data-tooltip="Displayed on Contact Us and in the website Footer."><i class="bi bi-info"></i></span></label><input id="setOfficeHours" placeholder="Monday - Saturday, 9:00 AM - 7:00 PM"></div>
               <div class="col-12"><label for="setAddress">Office Address</label><input id="setAddress" placeholder="Premium Realty House, Koregaon Park Annexe, Pune"></div>
               <div class="col-12">
-                <label for="setMapUrl">Google Map Location / Embed URL <span class="admin-tip" data-tooltip="Paste a Google Maps Embed URL, iframe code, or simply type your office address (e.g., Baner High Street, Pune) and it converts automatically.">?</span></label>
+                <label for="setMapUrl">Google Map Location / Embed URL <span class="admin-tip" data-tooltip="Paste a Google Maps Embed URL, iframe code, or simply type your office address (e.g., Baner High Street, Pune) and it converts automatically."><i class="bi bi-info"></i></span></label>
                 <input id="setMapUrl" placeholder="Baner High Street, Pune or https://maps.google.com/...">
               </div>
               <div class="col-12"><button type="submit" class="btn btn-accent"><i class="bi bi-save"></i> Save Contact &amp; Map</button></div>
@@ -428,7 +428,7 @@
         </div>
         <div class="col-xl-6">
           <div class="admin-list-panel">
-            <div class="admin-list-heading"><div><span>Live preview</span><h2>Google Map Preview</h2></div></div>
+            <div class="admin-list-heading"><div><span>Live preview</span><h2>Google Map Preview <span class="admin-tip" data-tooltip="Live preview of the interactive Google Map embedded on contact.html."><i class="bi bi-info"></i></span></h2></div></div>
             <div id="adminMapPreview" class="admin-map-preview"></div>
           </div>
         </div>
@@ -438,7 +438,7 @@
         <div class="admin-list-heading">
           <div>
             <span>Contact Page FAQs</span>
-            <h2>Frequently Asked Questions <span class="admin-tip" data-tooltip="Add, edit, or delete the questions shown in the FAQ accordion on the Contact Us page.">?</span></h2>
+            <h2>Frequently Asked Questions <span class="admin-tip" data-tooltip="Add, edit, or delete the questions shown in the FAQ accordion on the Contact Us page."><i class="bi bi-info"></i></span></h2>
           </div>
           <div class="d-flex gap-2 flex-wrap">
             <button type="button" class="btn btn-outline-brand" id="addFaqBtn"><i class="bi bi-plus-lg"></i> Add FAQ</button>
@@ -462,7 +462,7 @@
         <div class="col-xl-6">
           <form class="admin-form" id="themeSettingsForm">
             <div class="admin-form-heading">
-              <div><span>Brand palette</span><h2>Color Theme &amp; Presets <span class="admin-tip" data-tooltip="Primary controls Navbar, Headings & Dark Cards. Accent controls Buttons & Gold Highlights. Surface controls Light Sections.">?</span></h2></div>
+              <div><span>Brand palette</span><h2>Color Theme &amp; Presets <span class="admin-tip" data-tooltip="Primary controls Navbar, Headings & Dark Cards. Accent controls Buttons & Gold Highlights. Surface controls Light Sections."><i class="bi bi-info"></i></span></h2></div>
               <button type="button" class="btn btn-outline-brand" id="resetThemeDefaultBtn">Reset Default</button>
             </div>
             <label class="mb-2">1-Click Luxury Presets</label>
@@ -509,7 +509,7 @@
         </div>
         <div class="col-xl-6">
           <div class="admin-list-panel">
-            <div class="admin-list-heading"><div><span>Live preview</span><h2>Theme Preview</h2></div></div>
+            <div class="admin-list-heading"><div><span>Live preview</span><h2>Theme Preview <span class="admin-tip" data-tooltip="Live preview of how your selected Primary, Accent, and Surface colors look across all customer pages."><i class="bi bi-info"></i></span></h2></div></div>
             <div class="theme-live-preview" id="themeLivePreview">
               <div class="tlp-nav" id="tlpNav"><span>FLATWALE</span><button type="button" id="tlpBtn">Explore Flats</button></div>
               <div class="tlp-body" id="tlpBody">
@@ -538,7 +538,7 @@
         <div class="admin-form-heading">
           <div>
             <span>Complete Control</span>
-            <h2>Edit Website Button Text <span class="admin-tip" data-tooltip="Change any button label below and save. Updates apply across all customer pages immediately.">?</span></h2>
+            <h2>Edit Website Button Text <span class="admin-tip" data-tooltip="Change any button label below and save. Updates apply across all customer pages immediately."><i class="bi bi-info"></i></span></h2>
           </div>
           <button type="button" class="btn btn-outline-brand" id="resetButtonsDefaultBtn"><i class="bi bi-arrow-counterclockwise"></i> Reset Defaults</button>
         </div>
@@ -577,7 +577,7 @@
         <div class="col-xl-6">
           <div class="admin-list-panel">
             <div class="admin-list-heading">
-              <div><span>Journal</span><h2>Published Blogs</h2></div>
+              <div><span>Journal</span><h2>Published Blogs <span class="admin-tip" data-tooltip="Create, edit, or delete real-estate articles and buying guides published on blogs.html."><i class="bi bi-info"></i></span></h2></div>
               <button type="button" class="btn btn-accent" id="openAddArticleBtn"><i class="bi bi-plus-lg"></i> Add New Blog</button>
             </div>
             <div id="articleList" class="admin-property-list"></div>
@@ -587,7 +587,7 @@
         <div class="col-xl-6">
           <div class="admin-list-panel">
             <div class="admin-list-heading">
-              <div><span>Social proof</span><h2>Client Testimonials</h2></div>
+              <div><span>Social proof</span><h2>Client Testimonials <span class="admin-tip" data-tooltip="Manage the verified customer reviews shown in the auto-sliding reviews marquee on the homepage."><i class="bi bi-info"></i></span></h2></div>
               <button type="button" class="btn btn-accent" id="openAddTestimonialBtn"><i class="bi bi-plus-lg"></i> Add New Review</button>
             </div>
             <div id="testimonialList" class="admin-property-list"></div>
@@ -611,7 +611,7 @@
                 <div class="col-12"><label for="artTitle">Article Title</label><input id="artTitle" required></div>
                 <div class="col-12"><label for="artImage">Cover Image (Google Drive link or URL)</label><input id="artImage"><div class="media-preview" id="artImagePreview"></div></div>
                 <div class="col-12"><label for="artIntro">Intro Summary</label><textarea id="artIntro" rows="2"></textarea></div>
-                <div class="col-12"><label for="artSections">Sections <span class="admin-tip" data-tooltip="Format each section on a new line as Heading||Paragraph text.">?</span></label><textarea id="artSections" rows="4" placeholder="Location Advantage||Kharadi offers..."></textarea></div>
+                <div class="col-12"><label for="artSections">Sections <span class="admin-tip" data-tooltip="Format each section on a new line as Heading||Paragraph text."><i class="bi bi-info"></i></span></label><textarea id="artSections" rows="4" placeholder="Location Advantage||Kharadi offers..."></textarea></div>
               </div>
             </div>
             <div class="admin-form-actions admin-modal-footer">
@@ -661,7 +661,7 @@
       </div>
       <div class="admin-list-panel">
         <div class="admin-list-heading">
-          <div><span>Ecosystem</span><h2>Developers &amp; Banks</h2></div>
+          <div><span>Ecosystem</span><h2>Developers &amp; Banks <span class="admin-tip" data-tooltip="Add or edit trusted Pune builders and home-loan bank partners shown in the homepage partner sliders."><i class="bi bi-info"></i></span></h2></div>
           <button type="button" class="btn btn-accent" id="openAddPartnerBtn"><i class="bi bi-plus-lg"></i> Add New Partner</button>
         </div>
         <div id="partnerList" class="admin-property-list"></div>
@@ -680,7 +680,7 @@
               <div class="row g-3">
                 <div class="col-sm-6"><label for="partCategory">Category</label><select id="partCategory"><option value="BUILDER">Developer / Builder</option><option value="BANK">Bank / Loan Partner</option></select></div>
                 <div class="col-sm-6"><label for="partName">Partner Name</label><input id="partName" required></div>
-                <div class="col-sm-6"><label for="partDomain">Website Domain <span class="admin-tip" data-tooltip="Auto-fetches the official company logo (e.g. hdfcbank.com) if Custom Logo URL is blank.">?</span></label><input id="partDomain" placeholder="e.g. hdfcbank.com"></div>
+                <div class="col-sm-6"><label for="partDomain">Website Domain <span class="admin-tip" data-tooltip="Auto-fetches the official company logo (e.g. hdfcbank.com) if Custom Logo URL is blank."><i class="bi bi-info"></i></span></label><input id="partDomain" placeholder="e.g. hdfcbank.com"></div>
                 <div class="col-sm-6"><label for="partTagline">Tagline</label><input id="partTagline" placeholder="Home loans / Trusted legacy"></div>
                 <div class="col-12"><label for="partLogo">Custom Logo URL (optional, Google Drive supported)</label><input id="partLogo"></div>
               </div>

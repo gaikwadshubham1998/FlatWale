@@ -1343,16 +1343,20 @@ body.admin-login-page {
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   margin-left: .25rem;
   border-radius: 50%;
   background: #e2e8f0;
   color: var(--primary);
-  font-size: .7rem;
+  font-size: .78rem;
   font-weight: 800;
   vertical-align: middle;
   cursor: help;
+}
+.admin-tip i {
+  font-size: .88rem;
+  line-height: 1;
 }
 .admin-tip:hover {
   background: var(--accent);
