@@ -116,6 +116,16 @@ img { max-width: 100%; }
   color: var(--primary);
   box-shadow: 0 10px 24px rgba(200,166,106,.22);
 }
+.btn-accent span,
+.btn-accent [data-btn-key],
+.btn-accent:hover span,
+.btn-accent:hover [data-btn-key] {
+  color: var(--primary) !important;
+  text-transform: none !important;
+  letter-spacing: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
 .btn-accent:hover {
   background: #b89357;
   border-color: #b89357;
@@ -124,6 +134,16 @@ img { max-width: 100%; }
 }
 .btn-outline-brand { border: 1.5px solid var(--primary); color: var(--primary); }
 .btn-outline-brand:hover { background: var(--primary); color: #fff; }
+.btn-outline-brand span,
+.btn-outline-brand [data-btn-key],
+.btn-outline-light span,
+.btn-outline-light [data-btn-key] {
+  color: inherit !important;
+  text-transform: none !important;
+  letter-spacing: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
 
 .hero {
   padding: 0;
