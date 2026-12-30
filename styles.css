@@ -1417,6 +1417,92 @@ img { max-width: 100%; }
 }
 .faq-list p { color: var(--muted); padding-top: .8rem; margin: 0; }
 
+/* Branded Pune Showcase Banner */
+.brand-banner-section {
+  padding: 4.5rem 0;
+  background: var(--cream);
+}
+.brand-banner-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px rgba(16, 36, 58, .08);
+}
+.brand-banner-media {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(16, 36, 58, .12);
+}
+.brand-banner-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.brand-banner-copy {
+  padding: .5rem .75rem;
+}
+.brand-banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  background: rgba(200, 166, 106, .16);
+  color: var(--primary);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: .9rem;
+}
+.brand-banner-copy h2 {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -.03em;
+  line-height: 1.12;
+  margin-bottom: .85rem;
+}
+.brand-banner-copy p {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+.brand-bhk-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.brand-bhk-pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: .88rem;
+  transition: all .18s ease;
+}
+.brand-bhk-pills a:hover,
+.brand-bhk-pills a.is-highlighted {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.brand-bhk-pills a.is-highlighted:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--primary);
+}
+@media (max-width: 767px) {
+  .brand-banner-section { padding: 3rem 0; }
+  .brand-banner-card { padding: 1.15rem; border-radius: 1.35rem; }
+  .brand-banner-copy { padding: .35rem .15rem; }
+}
+
 .property-detail img {
   width: 100%;
   height: 540px;
