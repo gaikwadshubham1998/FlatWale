@@ -826,6 +826,42 @@ function initHeroLocations() {
   });
 }
 
+function initDynamicBudgetOptions() {
+  const values = properties.map(p => Number(p.value)).filter(v => Number.isFinite(v) && v > 0);
+  if (!values.length) return;
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values);
+  const candidateTiers = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 5, 8, 10, 15, 20, 25, 35, 50, 75, 100];
+  const tiers = [];
+  let addedMaxCap = false;
+  candidateTiers.forEach(t => {
+    if (t >= minVal && t <= maxVal) {
+      tiers.push(t);
+    } else if (!addedMaxCap && t > maxVal) {
+      tiers.push(t);
+      addedMaxCap = true;
+    }
+  });
+  if (!tiers.length) tiers.push(Math.ceil(maxVal));
+
+  const formatLabel = t => (t < 1 ? `Up to ₹${Math.round(t * 100)} Lakh` : `Up to ₹${t} Cr`);
+  ['heroBudget', 'budgetFilter'].forEach(id => {
+    const select = document.getElementById(id);
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML = '<option value="all">Any budget</option>';
+    tiers.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = String(t);
+      opt.textContent = formatLabel(t);
+      select.appendChild(opt);
+    });
+    if (prev && [...select.options].some(o => o.value === prev)) {
+      select.value = prev;
+    }
+  });
+}
+
 function initHeroSearchTabs() {
   const tabs = document.querySelectorAll('[data-search-tab]');
   const form = document.getElementById('propertySearch');
@@ -1508,6 +1544,7 @@ function renderAllDynamicSections() {
   initSiteSettingsUI();
   initHeroSlider();
   initHeroLocations();
+  initDynamicBudgetOptions();
   initLocationShowcase();
   initTestimonials();
   initBuilders();
