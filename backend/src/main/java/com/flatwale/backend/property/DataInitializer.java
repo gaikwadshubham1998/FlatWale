@@ -434,6 +434,15 @@ public class DataInitializer implements CommandLineRunner {
                 s.setFaqsJson("[{\"question\":\"How do I schedule a property visit?\",\"answer\":\"Submit an enquiry with the property name, and our advisor will arrange a convenient visit.\"},{\"question\":\"Are the listed properties verified?\",\"answer\":\"Yes. Our team checks ownership details and key property information before listing.\"},{\"question\":\"Do you help with financing?\",\"answer\":\"We can connect you with trusted home-loan partners and explain available options.\"}]");
                 changed = true;
             }
+            if (s.getShowcaseTitle() == null || s.getShowcaseTitle().isBlank()) {
+                s.setShowcaseImage("assets/brand-showcase-pune.jpg");
+                s.setShowcaseEyebrow("Your Dream Home, Simplified");
+                s.setShowcaseTitle("Best options for buying flats in Pune");
+                s.setShowcaseDescription("Explore RERA-verified 1, 2 & 3 BHK residences from trusted developers in Pune's top neighbourhoods — backed by transparent pricing and direct advisor support.");
+                s.setShowcasePrimaryBtn("View All Options");
+                s.setShowcaseSecondaryBtn("Book a Site Visit");
+                changed = true;
+            }
             if (changed) siteSettingsRepository.save(s);
             return;
         }
@@ -478,6 +487,12 @@ public class DataInitializer implements CommandLineRunner {
         s.setThemeAccent("#c8a66a");
         s.setThemeSurface("#f5f3ee");
         s.setFaqsJson("[{\"question\":\"How do I schedule a property visit?\",\"answer\":\"Submit an enquiry with the property name, and our advisor will arrange a convenient visit.\"},{\"question\":\"Are the listed properties verified?\",\"answer\":\"Yes. Our team checks ownership details and key property information before listing.\"},{\"question\":\"Do you help with financing?\",\"answer\":\"We can connect you with trusted home-loan partners and explain available options.\"}]");
+        s.setShowcaseImage("assets/brand-showcase-pune.jpg");
+        s.setShowcaseEyebrow("Your Dream Home, Simplified");
+        s.setShowcaseTitle("Best options for buying flats in Pune");
+        s.setShowcaseDescription("Explore RERA-verified 1, 2 & 3 BHK residences from trusted developers in Pune's top neighbourhoods — backed by transparent pricing and direct advisor support.");
+        s.setShowcasePrimaryBtn("View All Options");
+        s.setShowcaseSecondaryBtn("Book a Site Visit");
         siteSettingsRepository.save(s);
     }
 }

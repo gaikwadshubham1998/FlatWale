@@ -73,6 +73,16 @@ public class SiteSettings {
     @Column(length = 4000)
     private String buttonLabelsJson;
 
+    // Homepage Branded Showcase Banner
+    @Column(length = 1000)
+    private String showcaseImage;
+    private String showcaseEyebrow;
+    private String showcaseTitle;
+    @Column(length = 1500)
+    private String showcaseDescription;
+    private String showcasePrimaryBtn;
+    private String showcaseSecondaryBtn;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getWhatsappNumber() { return whatsappNumber; }
@@ -157,4 +167,16 @@ public class SiteSettings {
     public void setFaqsJson(String faqsJson) { this.faqsJson = faqsJson; }
     public String getButtonLabelsJson() { return buttonLabelsJson; }
     public void setButtonLabelsJson(String buttonLabelsJson) { this.buttonLabelsJson = buttonLabelsJson; }
+    public String getShowcaseImage() { return showcaseImage; }
+    public void setShowcaseImage(String showcaseImage) { this.showcaseImage = showcaseImage; }
+    public String getShowcaseEyebrow() { return showcaseEyebrow; }
+    public void setShowcaseEyebrow(String showcaseEyebrow) { this.showcaseEyebrow = showcaseEyebrow; }
+    public String getShowcaseTitle() { return showcaseTitle; }
+    public void setShowcaseTitle(String showcaseTitle) { this.showcaseTitle = showcaseTitle; }
+    public String getShowcaseDescription() { return showcaseDescription; }
+    public void setShowcaseDescription(String showcaseDescription) { this.showcaseDescription = showcaseDescription; }
+    public String getShowcasePrimaryBtn() { return showcasePrimaryBtn; }
+    public void setShowcasePrimaryBtn(String showcasePrimaryBtn) { this.showcasePrimaryBtn = showcasePrimaryBtn; }
+    public String getShowcaseSecondaryBtn() { return showcaseSecondaryBtn; }
+    public void setShowcaseSecondaryBtn(String showcaseSecondaryBtn) { this.showcaseSecondaryBtn = showcaseSecondaryBtn; }
 }

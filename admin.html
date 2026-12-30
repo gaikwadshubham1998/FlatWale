@@ -287,6 +287,25 @@
             </div>
             <div id="heroSlideList" class="admin-property-list"></div>
           </div>
+
+          <form class="admin-form mt-4" id="showcaseSettingsForm">
+            <div class="admin-form-heading">
+              <div><span>Homepage Banner</span><h2>Pune Showcase Banner Section <span class="admin-tip" data-tooltip="Edit the branded showcase image, headline, description, and buttons on the homepage.">?</span></h2></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="setShowcaseImage">Showcase Image URL <span class="admin-tip" data-tooltip="Paste any Google Drive share link or image path (default: assets/brand-showcase-pune.jpg).">?</span></label>
+                <input id="setShowcaseImage" placeholder="assets/brand-showcase-pune.jpg or Google Drive link">
+                <div class="media-preview mt-2" id="showcaseImagePreview"></div>
+              </div>
+              <div class="col-sm-6"><label for="setShowcaseEyebrow">Eyebrow Badge</label><input id="setShowcaseEyebrow" placeholder="Your Dream Home, Simplified"></div>
+              <div class="col-sm-6"><label for="setShowcaseTitle">Section Headline</label><input id="setShowcaseTitle" placeholder="Best options for buying flats in Pune"></div>
+              <div class="col-12"><label for="setShowcaseDesc">Description</label><textarea id="setShowcaseDesc" rows="2"></textarea></div>
+              <div class="col-sm-6"><label for="setShowcasePriBtn">Primary Button Text</label><input id="setShowcasePriBtn" placeholder="View All Options"></div>
+              <div class="col-sm-6"><label for="setShowcaseSecBtn">Secondary Button Text</label><input id="setShowcaseSecBtn" placeholder="Book a Site Visit"></div>
+              <div class="col-12"><button type="submit" class="btn btn-accent"><i class="bi bi-save"></i> Save Showcase Section</button></div>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -679,6 +698,6 @@
     </div><!-- /.admin-main-area -->
   </div><!-- /.admin-app -->
 
-  <script src="admin.js?v=19"></script>
+  <script src="admin.js?v=20"></script>
 </body>
 </html>

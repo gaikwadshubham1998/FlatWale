@@ -591,6 +591,14 @@ async function loadSettings() {
     document.getElementById('setStatProps').value = s.statProperties || '';
     document.getElementById('setStatClients').value = s.statClients || '';
     document.getElementById('setStatYears').value = s.statYears || '';
+    document.getElementById('setShowcaseImage').value = s.showcaseImage || 'assets/brand-showcase-pune.jpg';
+    const scPreviewUrl = normalizeImageUrl(s.showcaseImage || 'assets/brand-showcase-pune.jpg');
+    document.getElementById('showcaseImagePreview').innerHTML = scPreviewUrl ? `<img src="${scPreviewUrl}" ${driveFallbackAttr(scPreviewUrl)}>` : '';
+    document.getElementById('setShowcaseEyebrow').value = s.showcaseEyebrow || 'Your Dream Home, Simplified';
+    document.getElementById('setShowcaseTitle').value = s.showcaseTitle || 'Best options for buying flats in Pune';
+    document.getElementById('setShowcaseDesc').value = s.showcaseDescription || '';
+    document.getElementById('setShowcasePriBtn').value = s.showcasePrimaryBtn || 'View All Options';
+    document.getElementById('setShowcaseSecBtn').value = s.showcaseSecondaryBtn || 'Book a Site Visit';
     document.getElementById('setAboutEyebrow').value = s.aboutEyebrow || '';
     document.getElementById('setAboutHeadline').value = s.aboutHeadline || '';
     document.getElementById('setAboutSubtitle').value = s.aboutSubtitle || '';
@@ -636,6 +644,10 @@ function refreshHeroVideoPreview() {
 }
 
 document.getElementById('setHeroVideoUrl').addEventListener('input', refreshHeroVideoPreview);
+document.getElementById('setShowcaseImage').addEventListener('input', e => {
+  const url = normalizeImageUrl(e.target.value);
+  document.getElementById('showcaseImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
+});
 document.getElementById('setAboutImage').addEventListener('input', e => {
   const url = normalizeImageUrl(e.target.value);
   document.getElementById('aboutImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
@@ -667,6 +679,18 @@ document.getElementById('heroSettingsForm').addEventListener('submit', e => {
     statClients: document.getElementById('setStatClients').value.trim(),
     statYears: document.getElementById('setStatYears').value.trim()
   }, 'Hero settings saved.');
+});
+
+document.getElementById('showcaseSettingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  saveMergedSettings({
+    showcaseImage: normalizeImageUrl(document.getElementById('setShowcaseImage').value),
+    showcaseEyebrow: document.getElementById('setShowcaseEyebrow').value.trim(),
+    showcaseTitle: document.getElementById('setShowcaseTitle').value.trim(),
+    showcaseDescription: document.getElementById('setShowcaseDesc').value.trim(),
+    showcasePrimaryBtn: document.getElementById('setShowcasePriBtn').value.trim(),
+    showcaseSecondaryBtn: document.getElementById('setShowcaseSecBtn').value.trim()
+  }, 'Showcase banner section updated.');
 });
 
 document.getElementById('aboutSettingsForm').addEventListener('submit', e => {

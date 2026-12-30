@@ -555,6 +555,24 @@ function initSiteSettingsUI() {
   if (statClients && siteSettings.statClients) statClients.textContent = siteSettings.statClients;
   if (statYears && siteSettings.statYears) statYears.textContent = siteSettings.statYears;
 
+  // Homepage Branded Showcase Banner hydration
+  const scImg = document.getElementById('showcaseBannerImage');
+  const scEyebrow = document.getElementById('showcaseBannerEyebrow');
+  const scTitle = document.getElementById('showcaseBannerTitle');
+  const scDesc = document.getElementById('showcaseBannerDesc');
+  const scPriBtn = document.getElementById('showcaseBannerPrimaryBtn');
+  const scSecBtn = document.getElementById('showcaseBannerSecondaryBtn');
+  if (scImg && siteSettings.showcaseImage) {
+    scImg.src = normalizeImageUrl(siteSettings.showcaseImage, 'assets/brand-showcase-pune.jpg');
+  }
+  if (scEyebrow && siteSettings.showcaseEyebrow) {
+    scEyebrow.innerHTML = `<i class="bi bi-phone-vibrate me-1"></i> ${siteSettings.showcaseEyebrow}`;
+  }
+  if (scTitle && siteSettings.showcaseTitle) scTitle.textContent = siteSettings.showcaseTitle;
+  if (scDesc && siteSettings.showcaseDescription) scDesc.textContent = siteSettings.showcaseDescription;
+  if (scPriBtn && siteSettings.showcasePrimaryBtn) scPriBtn.textContent = siteSettings.showcasePrimaryBtn;
+  if (scSecBtn && siteSettings.showcaseSecondaryBtn) scSecBtn.textContent = siteSettings.showcaseSecondaryBtn;
+
   // Contact page hydration
   const contactHours = document.getElementById('contactHours');
   const contactHoursText = document.getElementById('contactHoursText');
