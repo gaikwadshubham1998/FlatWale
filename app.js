@@ -1674,6 +1674,97 @@ function renderAllDynamicSections() {
   initPropertyVideo();
   initBlogsList();
   initBlogDetail();
+  initThemedSelects();
+}
+
+function initThemedSelects() {
+  const selects = document.querySelectorAll('.search-card select, .filter-bar select');
+  selects.forEach(select => {
+    if (select.dataset.themedInit) {
+      if (typeof select._syncThemed === 'function') select._syncThemed();
+      return;
+    }
+    select.dataset.themedInit = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'fw-select-wrap';
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.classList.add('fw-native-select');
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'fw-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const menu = document.createElement('div');
+    menu.className = 'fw-select-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.hidden = true;
+
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
+
+    const sync = () => {
+      const selectedOpt = select.options[select.selectedIndex] || select.options[0];
+      trigger.innerHTML = `<span>${selectedOpt ? selectedOpt.textContent : ''}</span><i class="bi bi-chevron-down"></i>`;
+      menu.innerHTML = '';
+      [...select.options].forEach(opt => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `fw-select-option${opt.value === select.value ? ' is-selected' : ''}`;
+        item.textContent = opt.textContent;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', opt.value === select.value ? 'true' : 'false');
+        item.addEventListener('click', e => {
+          e.stopPropagation();
+          select.value = opt.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          menu.hidden = true;
+          wrap.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          sync();
+        });
+        menu.appendChild(item);
+      });
+    };
+
+    select._syncThemed = sync;
+    sync();
+
+    select.addEventListener('change', sync);
+    const mo = new MutationObserver(sync);
+    mo.observe(select, { childList: true });
+
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      document.querySelectorAll('.fw-select-wrap.is-open').forEach(w => {
+        w.classList.remove('is-open');
+        const m = w.querySelector('.fw-select-menu');
+        const t = w.querySelector('.fw-select-trigger');
+        if (m) m.hidden = true;
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+      menu.hidden = !willOpen;
+      wrap.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+
+  if (!document.body.dataset.themedSelectGlobal) {
+    document.body.dataset.themedSelectGlobal = '1';
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.fw-select-wrap.is-open').forEach(w => {
+        w.classList.remove('is-open');
+        const m = w.querySelector('.fw-select-menu');
+        const t = w.querySelector('.fw-select-trigger');
+        if (m) m.hidden = true;
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 }
 
 function openLeadCapturePopup() {
@@ -1765,20 +1856,18 @@ function initBackToTop() {
   btn.innerHTML = '<i class="bi bi-arrow-up"></i>';
   document.body.appendChild(btn);
 
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(entries => {
-      btn.classList.toggle('is-visible', Boolean(entries[0] && entries[0].isIntersecting));
-    }, { threshold: 0.05 });
-    obs.observe(footer);
-  } else {
-    const toggle = () => {
-      btn.classList.toggle('is-visible', footer.getBoundingClientRect().top < window.innerHeight);
-    };
-    window.addEventListener('scroll', toggle, { passive: true });
-    toggle();
-  }
+  const toggle = () => {
+    const rect = footer.getBoundingClientRect();
+    const scrolledDown = (window.scrollY || document.documentElement.scrollTop || 0) > 80;
+    const footerInView = rect.top <= window.innerHeight + 60;
+    btn.classList.toggle('is-visible', scrolledDown && footerInView);
+  };
+  window.addEventListener('scroll', toggle, { passive: true });
+  window.addEventListener('resize', toggle, { passive: true });
+  toggle();
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
@@ -1795,6 +1884,8 @@ function initLeadPopup() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initBackToTop();
+  initThemedSelects();
   await loadWebsiteData();
   setActiveNav();
   initScrolledNavbar();
@@ -1811,6 +1902,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   initContact();
   initNewsletter();
   renderCompareBar();
-  initBackToTop();
   initLeadPopup();
 });
