@@ -87,6 +87,16 @@ public class SiteSettings {
     @JsonIgnore
     private String adminPasswordHash;
 
+    // About Page Founder Section
+    private String founderName;
+    private String founderRole;
+    @Column(length = 1000)
+    private String founderImage;
+    @Column(length = 2000)
+    private String founderBio;
+    @Column(length = 1000)
+    private String founderQuote;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getWhatsappNumber() { return whatsappNumber; }
@@ -185,4 +195,14 @@ public class SiteSettings {
     public void setShowcaseSecondaryBtn(String showcaseSecondaryBtn) { this.showcaseSecondaryBtn = showcaseSecondaryBtn; }
     public String getAdminPasswordHash() { return adminPasswordHash; }
     public void setAdminPasswordHash(String adminPasswordHash) { this.adminPasswordHash = adminPasswordHash; }
+    public String getFounderName() { return founderName; }
+    public void setFounderName(String founderName) { this.founderName = founderName; }
+    public String getFounderRole() { return founderRole; }
+    public void setFounderRole(String founderRole) { this.founderRole = founderRole; }
+    public String getFounderImage() { return founderImage; }
+    public void setFounderImage(String founderImage) { this.founderImage = founderImage; }
+    public String getFounderBio() { return founderBio; }
+    public void setFounderBio(String founderBio) { this.founderBio = founderBio; }
+    public String getFounderQuote() { return founderQuote; }
+    public void setFounderQuote(String founderQuote) { this.founderQuote = founderQuote; }
 }

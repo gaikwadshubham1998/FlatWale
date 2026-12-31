@@ -622,6 +622,12 @@ async function loadSettings() {
     document.getElementById('setAboutVal2Desc').value = s.aboutValue2Desc || '';
     document.getElementById('setAboutVal3Title').value = s.aboutValue3Title || '';
     document.getElementById('setAboutVal3Desc').value = s.aboutValue3Desc || '';
+    document.getElementById('setFounderName').value = s.founderName || '';
+    document.getElementById('setFounderRole').value = s.founderRole || '';
+    document.getElementById('setFounderImage').value = s.founderImage || '';
+    document.getElementById('founderImagePreview').innerHTML = s.founderImage ? `<img src="${normalizeImageUrl(s.founderImage)}" ${driveFallbackAttr(s.founderImage)}>` : '';
+    document.getElementById('setFounderBio').value = s.founderBio || '';
+    document.getElementById('setFounderQuote').value = s.founderQuote || '';
     document.getElementById('setThemePrimary').value = s.themePrimary || '#10243a';
     document.getElementById('setThemeAccent').value = s.themeAccent || '#c8a66a';
     document.getElementById('setThemeSurface').value = s.themeSurface || '#f5f3ee';
@@ -651,6 +657,10 @@ document.getElementById('setShowcaseImage').addEventListener('input', e => {
 document.getElementById('setAboutImage').addEventListener('input', e => {
   const url = normalizeImageUrl(e.target.value);
   document.getElementById('aboutImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
+});
+document.getElementById('setFounderImage').addEventListener('input', e => {
+  const url = normalizeImageUrl(e.target.value);
+  document.getElementById('founderImagePreview').innerHTML = url ? `<img src="${url}" ${driveFallbackAttr(url)}>` : '';
 });
 document.getElementById('setMapUrl').addEventListener('input', refreshAdminMapPreview);
 
@@ -717,7 +727,12 @@ document.getElementById('aboutSettingsForm').addEventListener('submit', e => {
     aboutValue2Title: document.getElementById('setAboutVal2Title').value.trim(),
     aboutValue2Desc: document.getElementById('setAboutVal2Desc').value.trim(),
     aboutValue3Title: document.getElementById('setAboutVal3Title').value.trim(),
-    aboutValue3Desc: document.getElementById('setAboutVal3Desc').value.trim()
+    aboutValue3Desc: document.getElementById('setAboutVal3Desc').value.trim(),
+    founderName: document.getElementById('setFounderName').value.trim(),
+    founderRole: document.getElementById('setFounderRole').value.trim(),
+    founderImage: normalizeImageUrl(document.getElementById('setFounderImage').value),
+    founderBio: document.getElementById('setFounderBio').value.trim(),
+    founderQuote: document.getElementById('setFounderQuote').value.trim()
   }, 'About page updated successfully.');
 });
 

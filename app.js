@@ -651,6 +651,14 @@ function initSiteSettingsUI() {
   if (aboutImg && siteSettings.aboutImage) {
     aboutImg.src = normalizeImageUrl(siteSettings.aboutImage, aboutImg.src);
   }
+  setTxt('founderName', siteSettings.founderName);
+  setTxt('founderRole', siteSettings.founderRole);
+  setTxt('founderBio', siteSettings.founderBio);
+  setTxt('founderQuote', siteSettings.founderQuote);
+  const founderImg = document.getElementById('founderImage');
+  if (founderImg && siteSettings.founderImage) {
+    founderImg.src = normalizeImageUrl(siteSettings.founderImage, founderImg.src);
+  }
 }
 
 function getUniqueLocations() {

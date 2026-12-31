@@ -596,6 +596,26 @@
               <div class="col-md-4"><label for="setAboutVal3Title">Value 3 Title</label><input id="setAboutVal3Title"
                   placeholder="Quality"><label class="mt-2" for="setAboutVal3Desc">Value 3 Description</label><textarea
                   id="setAboutVal3Desc" rows="2"></textarea></div>
+              <div class="col-12 mt-2 pt-3 border-top">
+                <span class="text-uppercase fw-bold small" style="color:var(--accent);letter-spacing:.08em;">Founder
+                  Section (Meet the Founder)</span>
+              </div>
+              <div class="col-sm-6"><label for="setFounderName">Founder Name</label><input id="setFounderName"
+                  placeholder="MR.Shubham Gaikwad"></div>
+              <div class="col-sm-6"><label for="setFounderRole">Founder Role</label><input id="setFounderRole"
+                  placeholder="Founder, FLATWALE"></div>
+              <div class="col-lg-7">
+                <label for="setFounderBio">Founder Bio</label><textarea id="setFounderBio" rows="3"></textarea>
+                <label class="mt-2" for="setFounderQuote">Founder Quote</label><textarea id="setFounderQuote"
+                  rows="2"></textarea>
+              </div>
+              <div class="col-lg-5">
+                <label for="setFounderImage">Founder Photo URL <span class="admin-tip"
+                    data-tooltip="Paste a Google Drive share link or image URL for the Founder photo on about.html."><i
+                      class="bi bi-info"></i></span></label>
+                <input id="setFounderImage" placeholder="https://...">
+                <div class="media-preview" id="founderImagePreview"></div>
+              </div>
               <div class="col-12 pt-2">
                 <button type="submit" class="btn btn-accent"><i class="bi bi-save"></i> Save About Page</button>
               </div>
@@ -1218,7 +1238,7 @@
     </div><!-- /.admin-main-area -->
   </div><!-- /.admin-app -->
 
-  <script src="admin.js?v=22"></script>
+  <script src="admin.js?v=23"></script>
 </body>
 
 </html>
