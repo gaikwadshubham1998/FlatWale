@@ -723,14 +723,11 @@ function initTestimonials() {
   if (!container) return;
   const activeItems = testimonials.filter(t => t && t.active !== false);
   if (!activeItems.length) {
-    container.innerHTML = '<div class="text-center text-muted py-4 px-3">Customer stories will appear here soon.</div>';
+    container.innerHTML = '<div class="text-center text-muted py-4 px-3 w-100">Customer stories will appear here soon.</div>';
     return;
   }
-  let items = [...activeItems];
-  while (items.length < 4) {
-    items = [...items, ...activeItems];
-  }
-  const cards = items.map(item => {
+
+  container.innerHTML = activeItems.map(item => {
     const vid = extractYoutubeId(item.videoUrl || item.videoId || '');
     const initials = item.initials || (item.name || 'FW').split(' ').map(w => w[0]).slice(0, 2).join('');
     const customThumb = item.thumbnailUrl ? normalizeImageUrl(item.thumbnailUrl, '') : '';
@@ -738,12 +735,17 @@ function initTestimonials() {
     const titleHtml = item.reviewTitle ? `<h4 class="testimonial-review-title">${item.reviewTitle}</h4>` : '';
     const descHtml = item.quote ? `<p>${item.quote}</p>` : '';
     const roleHtml = item.role ? `<small>${item.role}</small>` : '';
+    const safeTitle = (item.reviewTitle || item.name || 'Customer Review').replace(/"/g, '&quot;');
+    const safeMeta = [item.name, item.role].filter(Boolean).join(' · ').replace(/"/g, '&quot;');
     const mediaHtml = vid ? `
-      <button type="button" class="testimonial-video-thumb" data-play-vid="${vid}" data-vid-title="${(item.reviewTitle || item.name || 'Customer Review').replace(/"/g, '&quot;')}" data-vid-meta="${[item.name, item.role].filter(Boolean).join(' · ').replace(/"/g, '&quot;')}" aria-label="Play video review from ${item.name}">
-        <img src="${thumb}" alt="${item.reviewTitle || item.name} video review" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/${vid}/hqdefault.jpg'">
-        <span class="testimonial-play-btn"><i class="bi bi-play-fill"></i></span>
-        <span class="testimonial-video-pill"><i class="bi bi-youtube"></i> Watch Story</span>
-      </button>` : '';
+      <div class="testimonial-video-box" data-autoplay-vid="${vid}">
+        <img class="testimonial-video-poster" src="${thumb}" alt="${safeTitle}" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/${vid}/hqdefault.jpg'">
+        <div class="testimonial-video-slot"></div>
+        <button type="button" class="testimonial-video-overlay" data-play-vid="${vid}" data-vid-title="${safeTitle}" data-vid-meta="${safeMeta}" aria-label="Play review with sound from ${item.name}">
+          <span class="testimonial-play-btn"><i class="bi bi-volume-up-fill"></i></span>
+          <span class="testimonial-video-pill"><i class="bi bi-youtube"></i> Tap for Sound</span>
+        </button>
+      </div>` : '';
     return `
       <article class="testimonial testimonial-slide-card ${vid ? 'has-video' : ''}">
         <div class="testimonial-top">
@@ -757,9 +759,26 @@ function initTestimonials() {
         <div class="mt-auto"><strong>${item.name}</strong>${roleHtml}</div>
       </article>`;
   }).join('');
-  container.innerHTML = `
-    <div class="testimonial-track-group">${cards}</div>
-    <div class="testimonial-track-group" aria-hidden="true">${cards}</div>`;
+
+  // Lazy-load muted autoplay preview only when video review cards enter viewport
+  const videoBoxes = container.querySelectorAll('.testimonial-video-box[data-autoplay-vid]');
+  if (videoBoxes.length && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const box = entry.target;
+        const vid = box.dataset.autoplayVid;
+        const slot = box.querySelector('.testimonial-video-slot');
+        if (vid && slot && !slot.dataset.loaded) {
+          slot.dataset.loaded = '1';
+          const src = `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&mute=1&loop=1&playlist=${vid}&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1`;
+          slot.innerHTML = `<iframe src="${src}" title="Muted customer review preview" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        }
+        observer.unobserve(box);
+      });
+    }, { threshold: 0.25 });
+    videoBoxes.forEach(box => obs.observe(box));
+  }
 
   if (!container.dataset.videoBound) {
     container.dataset.videoBound = '1';
@@ -767,6 +786,23 @@ function initTestimonials() {
       const btn = e.target.closest('[data-play-vid]');
       if (!btn) return;
       openTestimonialVideoModal(btn.dataset.playVid, btn.dataset.vidTitle, btn.dataset.vidMeta);
+    });
+  }
+
+  const prevBtn = document.getElementById('testimonialPrevBtn');
+  const nextBtn = document.getElementById('testimonialNextBtn');
+  if (prevBtn && !prevBtn.dataset.bound) {
+    prevBtn.dataset.bound = '1';
+    prevBtn.addEventListener('click', () => {
+      const step = Math.min(390, container.clientWidth * 0.85);
+      container.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+  }
+  if (nextBtn && !nextBtn.dataset.bound) {
+    nextBtn.dataset.bound = '1';
+    nextBtn.addEventListener('click', () => {
+      const step = Math.min(390, container.clientWidth * 0.85);
+      container.scrollBy({ left: step, behavior: 'smooth' });
     });
   }
 }
@@ -1718,6 +1754,8 @@ function openLeadCapturePopup() {
 function initBackToTop() {
   const page = document.body.dataset.page || '';
   if (page === 'admin' || document.getElementById('backToTopBtn')) return;
+  const footer = document.querySelector('.footer');
+  if (!footer) return;
   const btn = document.createElement('button');
   btn.id = 'backToTopBtn';
   btn.type = 'button';
@@ -1727,11 +1765,18 @@ function initBackToTop() {
   btn.innerHTML = '<i class="bi bi-arrow-up"></i>';
   document.body.appendChild(btn);
 
-  const toggle = () => {
-    btn.classList.toggle('is-visible', window.scrollY > 320);
-  };
-  window.addEventListener('scroll', toggle, { passive: true });
-  toggle();
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      btn.classList.toggle('is-visible', Boolean(entries[0] && entries[0].isIntersecting));
+    }, { threshold: 0.05 });
+    obs.observe(footer);
+  } else {
+    const toggle = () => {
+      btn.classList.toggle('is-visible', footer.getBoundingClientRect().top < window.innerHeight);
+    };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+  }
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
