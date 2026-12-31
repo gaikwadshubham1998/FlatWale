@@ -194,7 +194,7 @@ function applyBootstrapPayload(data) {
   if (Array.isArray(data.articles) && data.articles.length) {
     articles = data.articles;
   }
-  if (data.settings && data.settings.whatsappNumber) {
+  if (data.settings && typeof data.settings === 'object') {
     siteSettings = { ...siteSettings, ...data.settings };
   }
 }
@@ -653,11 +653,42 @@ function initSiteSettingsUI() {
   }
   setTxt('founderName', siteSettings.founderName);
   setTxt('founderRole', siteSettings.founderRole);
-  setTxt('founderBio', siteSettings.founderBio);
+  const founderBioEl = document.getElementById('founderBio');
+  if (founderBioEl && siteSettings.founderBio) {
+    const paragraphs = String(siteSettings.founderBio)
+      .split(/\n+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    if (paragraphs.length) {
+      founderBioEl.innerHTML = '';
+      paragraphs.forEach(text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        founderBioEl.appendChild(p);
+      });
+    }
+  }
   setTxt('founderQuote', siteSettings.founderQuote);
   const founderImg = document.getElementById('founderImage');
   if (founderImg && siteSettings.founderImage) {
-    founderImg.src = normalizeImageUrl(siteSettings.founderImage, founderImg.src);
+    const defaultSrc = founderImg.getAttribute('src') || 'https://shubhamtravels.in/images/shubham-gaikwad.jpg';
+    const driveId = extractDriveFileId(siteSettings.founderImage);
+    founderImg.dataset.fb = '';
+    founderImg.onerror = driveId
+      ? function () {
+          if (!this.dataset.fb) {
+            this.dataset.fb = '1';
+            this.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+          } else {
+            this.onerror = null;
+            this.src = defaultSrc;
+          }
+        }
+      : function () {
+          this.onerror = null;
+          this.src = defaultSrc;
+        };
+    founderImg.src = normalizeImageUrl(siteSettings.founderImage, defaultSrc);
   }
 }
 
