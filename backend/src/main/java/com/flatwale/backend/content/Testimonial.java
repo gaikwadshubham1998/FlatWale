@@ -18,14 +18,27 @@ public class Testimonial {
     @NotBlank
     private String name;
 
-    @NotBlank
     private String role;
 
-    @NotBlank
     @Column(length = 1500)
     private String quote;
 
     private String initials;
+
+    private String reviewTitle;
+
+    @Column(length = 1000)
+    private String videoUrl;
+
+    private String videoId;
+
+    @Column(length = 1000)
+    private String embedUrl;
+
+    @Column(length = 1000)
+    private String thumbnailUrl;
+
+    private Boolean active = Boolean.TRUE;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -37,4 +50,16 @@ public class Testimonial {
     public void setQuote(String quote) { this.quote = quote; }
     public String getInitials() { return initials; }
     public void setInitials(String initials) { this.initials = initials; }
+    public String getReviewTitle() { return reviewTitle; }
+    public void setReviewTitle(String reviewTitle) { this.reviewTitle = reviewTitle; }
+    public String getVideoUrl() { return videoUrl; }
+    public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
+    public String getVideoId() { return videoId; }
+    public void setVideoId(String videoId) { this.videoId = videoId; }
+    public String getEmbedUrl() { return embedUrl; }
+    public void setEmbedUrl(String embedUrl) { this.embedUrl = embedUrl; }
+    public String getThumbnailUrl() { return thumbnailUrl; }
+    public void setThumbnailUrl(String thumbnailUrl) { this.thumbnailUrl = thumbnailUrl; }
+    public boolean isActive() { return active == null || active; }
+    public void setActive(Boolean active) { this.active = active; }
 }

@@ -1139,20 +1139,59 @@ const testimonialList = document.getElementById('testimonialList');
 
 async function loadTestimonials() {
   adminTestimonials = await apiRequest('/api/testimonials');
-  testimonialList.innerHTML = adminTestimonials.map(t => `
-    <article class="admin-property-card">
-      <div style="width:96px;height:64px;border-radius:.75rem;background:#10243a;color:#c8a66a;display:grid;place-items:center;font-weight:800;font-size:1.2rem;">${t.initials || 'FW'}</div>
-      <div><h3>${t.name}</h3><p>${t.role}</p><p class="text-truncate" style="max-width:300px">${t.quote}</p></div>
-      <div class="admin-property-actions">
-        <button type="button" class="edit-test btn-action-pill" data-id="${t.id}"><i class="bi bi-pencil"></i> Edit</button>
-        <button type="button" class="delete-item delete-test btn-action-pill" data-id="${t.id}"><i class="bi bi-trash"></i> Delete</button>
-      </div>
-    </article>`).join('') || '<div class="admin-empty">No testimonials yet. Click "Add New Review" to add one.</div>';
+  testimonialList.innerHTML = adminTestimonials.map(t => {
+    const vid = extractYoutubeId(t.videoUrl || t.videoId || '');
+    const customThumb = t.thumbnailUrl ? normalizeImageUrl(t.thumbnailUrl) : '';
+    const thumb = customThumb || (vid ? `https://img.youtube.com/vi/${vid}/hqdefault.jpg` : '');
+    const isActive = t.active !== false;
+    const statusPill = isActive
+      ? '<span class="admin-pill-badge is-active">Active</span>'
+      : '<span class="admin-pill-badge is-muted">Inactive</span>';
+    const videoPill = vid ? '<span class="admin-pill-badge is-video"><i class="bi bi-youtube"></i> Video</span>' : '';
+    const thumbHtml = thumb
+      ? `<img src="${thumb}" alt="${t.name}" style="width:96px;height:64px;object-fit:cover;border-radius:.75rem;">`
+      : `<div style="width:96px;height:64px;border-radius:.75rem;background:#10243a;color:#c8a66a;display:grid;place-items:center;font-weight:800;font-size:1.2rem;">${t.initials || 'FW'}</div>`;
+    return `
+      <article class="admin-property-card">
+        ${thumbHtml}
+        <div>
+          <h3>${t.reviewTitle || t.name} ${statusPill} ${videoPill}</h3>
+          <p>${t.name}${t.role ? ` · ${t.role}` : ''}</p>
+          ${t.quote ? `<p class="text-truncate" style="max-width:300px">${t.quote}</p>` : ''}
+        </div>
+        <div class="admin-property-actions">
+          <button type="button" class="edit-test btn-action-pill" data-id="${t.id}"><i class="bi bi-pencil"></i> Edit</button>
+          <button type="button" class="delete-item delete-test btn-action-pill" data-id="${t.id}"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+      </article>`;
+  }).join('') || '<div class="admin-empty">No testimonials yet. Click "Add New Review" to add one.</div>';
 }
+
+function refreshTestVideoPreview() {
+  const input = document.getElementById('testVideoUrl');
+  const box = document.getElementById('testVideoPreview');
+  if (!input || !box) return;
+  const val = input.value.trim();
+  if (!val) {
+    box.innerHTML = '';
+    return;
+  }
+  const vid = extractYoutubeId(val);
+  if (!vid) {
+    box.innerHTML = '<div class="text-danger small fw-semibold p-2">Invalid YouTube URL. Please paste a valid watch, youtu.be, or Shorts link.</div>';
+    return;
+  }
+  const embed = `https://www.youtube-nocookie.com/embed/${vid}?rel=0&modestbranding=1&playsinline=1`;
+  box.innerHTML = `<iframe src="${embed}" title="Testimonial Video Preview" allowfullscreen></iframe>`;
+}
+
+document.getElementById('testVideoUrl').addEventListener('input', refreshTestVideoPreview);
 
 document.getElementById('openAddTestimonialBtn').addEventListener('click', () => {
   document.getElementById('testimonialForm').reset();
   document.getElementById('testimonialId').value = '';
+  document.getElementById('testActive').checked = true;
+  document.getElementById('testVideoPreview').innerHTML = '';
   document.getElementById('testimonialMode').textContent = 'Add review';
   document.getElementById('testimonialModalTitle').textContent = 'Add New Testimonial';
   openAdminModal('testimonialModal');
@@ -1161,20 +1200,35 @@ document.getElementById('openAddTestimonialBtn').addEventListener('click', () =>
 document.getElementById('testimonialForm').addEventListener('submit', async e => {
   e.preventDefault();
   const id = document.getElementById('testimonialId').value;
-  await apiRequest(id ? `/api/testimonials/${id}` : '/api/testimonials', {
-    method: id ? 'PUT' : 'POST',
-    body: JSON.stringify({
-      name: document.getElementById('testName').value.trim(),
-      role: document.getElementById('testRole').value.trim(),
-      initials: document.getElementById('testInitials').value.trim(),
-      quote: document.getElementById('testQuote').value.trim()
-    })
-  });
-  setStatus(id ? 'Testimonial updated.' : 'Testimonial added.', 'success');
-  document.getElementById('testimonialForm').reset();
-  document.getElementById('testimonialId').value = '';
-  closeAdminModal('testimonialModal');
-  await loadTestimonials();
+  const videoUrl = document.getElementById('testVideoUrl').value.trim();
+  if (videoUrl && !extractYoutubeId(videoUrl)) {
+    setStatus('Please enter a valid YouTube, youtu.be, or Shorts URL.', 'error');
+    return;
+  }
+  try {
+    await apiRequest(id ? `/api/testimonials/${id}` : '/api/testimonials', {
+      method: id ? 'PUT' : 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('testName').value.trim(),
+        role: document.getElementById('testRole').value.trim(),
+        initials: document.getElementById('testInitials').value.trim(),
+        reviewTitle: document.getElementById('testTitle').value.trim(),
+        videoUrl,
+        thumbnailUrl: normalizeImageUrl(document.getElementById('testThumbUrl').value),
+        quote: document.getElementById('testQuote').value.trim(),
+        active: document.getElementById('testActive').checked
+      })
+    });
+    try { localStorage.removeItem('flatwale-bootstrap-v1'); } catch { /* ignore */ }
+    setStatus(id ? 'Testimonial updated.' : 'Testimonial added.', 'success');
+    document.getElementById('testimonialForm').reset();
+    document.getElementById('testimonialId').value = '';
+    document.getElementById('testVideoPreview').innerHTML = '';
+    closeAdminModal('testimonialModal');
+    await loadTestimonials();
+  } catch (err) {
+    setStatus(err.message, 'error');
+  }
 });
 
 testimonialList.addEventListener('click', async e => {
@@ -1187,13 +1241,19 @@ testimonialList.addEventListener('click', async e => {
     document.getElementById('testName').value = t.name || '';
     document.getElementById('testRole').value = t.role || '';
     document.getElementById('testInitials').value = t.initials || '';
+    document.getElementById('testTitle').value = t.reviewTitle || '';
+    document.getElementById('testVideoUrl').value = t.videoUrl || '';
+    document.getElementById('testThumbUrl').value = t.thumbnailUrl || '';
     document.getElementById('testQuote').value = t.quote || '';
+    document.getElementById('testActive').checked = t.active !== false;
+    refreshTestVideoPreview();
     document.getElementById('testimonialMode').textContent = `Editing #${t.id}`;
     document.getElementById('testimonialModalTitle').textContent = 'Update Testimonial';
     openAdminModal('testimonialModal');
   }
   if (del && confirm('Delete this testimonial?')) {
     await apiRequest(`/api/testimonials/${del.dataset.id}`, { method: 'DELETE' });
+    try { localStorage.removeItem('flatwale-bootstrap-v1'); } catch { /* ignore */ }
     setStatus('Testimonial deleted.', 'success');
     await loadTestimonials();
   }
@@ -1202,6 +1262,8 @@ testimonialList.addEventListener('click', async e => {
 document.getElementById('resetTestimonial').addEventListener('click', () => {
   document.getElementById('testimonialForm').reset();
   document.getElementById('testimonialId').value = '';
+  document.getElementById('testActive').checked = true;
+  document.getElementById('testVideoPreview').innerHTML = '';
 });
 
 // ========================
@@ -1282,6 +1344,147 @@ document.getElementById('resetPartner').addEventListener('click', () => {
   document.getElementById('partnerId').value = '';
 });
 
+// ========================
+// 6. DATABASE BACKUP & MANAGEMENT
+// ========================
+const backupHistoryBody = document.getElementById('backupHistoryBody');
+
+function formatBytes(bytes) {
+  if (!bytes || bytes <= 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+async function downloadBackupSql(id, filename) {
+  try {
+    setStatus('Downloading SQL backup...');
+    const res = await fetch(`${API_BASE}/api/admin/database/backups/${id}/download`, {
+      headers: { Authorization: authorization }
+    });
+    if (res.status === 401) {
+      sessionStorage.removeItem(AUTH_KEY);
+      window.location.replace('admin-login.html');
+      return;
+    }
+    if (!res.ok) {
+      let msg = `Download failed (${res.status})`;
+      try { const j = await res.json(); msg = j.error || j.message || msg; } catch { /* ignore */ }
+      throw new Error(msg);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename || `flatwale-backup-${id}.sql`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setStatus(`Downloaded ${a.download}`, 'success');
+  } catch (err) {
+    setStatus(err.message, 'error');
+  }
+}
+
+async function loadBackupHistory() {
+  if (!backupHistoryBody) return;
+  try {
+    const records = await apiRequest('/api/admin/database/backups');
+    if (!records.length) {
+      backupHistoryBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">No backups created yet. Click "Create Full Database Backup" to generate one.</td></tr>';
+      return;
+    }
+    backupHistoryBody.innerHTML = records.map(r => {
+      const dt = r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+      const ok = (r.status || '').toUpperCase() === 'SUCCESS';
+      const badge = ok
+        ? '<span class="admin-pill-badge is-active">Success</span>'
+        : '<span class="admin-pill-badge is-danger">Failed</span>';
+      return `
+        <tr>
+          <td>${dt}</td>
+          <td><code>${r.filename}</code><br><small class="text-muted">${r.tableCount || 0} tables · ${r.recordCount || 0} rows</small></td>
+          <td>${formatBytes(r.sizeBytes)}</td>
+          <td>${badge}</td>
+          <td class="text-end">
+            ${ok ? `<button type="button" class="btn-action-pill download-backup-btn" data-id="${r.id}" data-file="${r.filename}"><i class="bi bi-file-earmark-arrow-down"></i> Download .sql</button>` : '—'}
+          </td>
+        </tr>`;
+    }).join('');
+  } catch (err) {
+    backupHistoryBody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-3">${err.message}</td></tr>`;
+  }
+}
+
+async function createAndDownloadBackup() {
+  const btn = document.getElementById('createBackupBtn');
+  if (btn) btn.disabled = true;
+  try {
+    setStatus('Generating full database SQL backup...');
+    const record = await apiRequest('/api/admin/database/backups', { method: 'POST' });
+    await loadBackupHistory();
+    if (record && record.id) {
+      await downloadBackupSql(record.id, record.filename);
+    } else {
+      setStatus('Database backup created.', 'success');
+    }
+  } catch (err) {
+    setStatus(err.message, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+document.getElementById('createBackupBtn').addEventListener('click', createAndDownloadBackup);
+document.getElementById('backupBeforeClearBtn').addEventListener('click', createAndDownloadBackup);
+document.getElementById('refreshBackupsBtn').addEventListener('click', loadBackupHistory);
+
+backupHistoryBody.addEventListener('click', e => {
+  const btn = e.target.closest('.download-backup-btn');
+  if (!btn) return;
+  downloadBackupSql(btn.dataset.id, btn.dataset.file);
+});
+
+document.getElementById('clearDatabaseForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const password = document.getElementById('clearDbPassword').value;
+  const confirmation = document.getElementById('clearDbConfirmText').value.trim();
+  const checked = document.getElementById('clearDbConfirmCheck').checked;
+  if (!checked || confirmation !== 'CLEAR DATABASE') {
+    setStatus('Please check the confirmation box and type CLEAR DATABASE exactly.', 'error');
+    return;
+  }
+  if (!confirm('FINAL WARNING: Are you sure you want to permanently clear all property, lead, blog, review, slide, and partner records?')) {
+    return;
+  }
+  const btn = document.getElementById('clearDbBtn');
+  btn.disabled = true;
+  try {
+    setStatus('Verifying admin credentials and clearing database...');
+    const res = await apiRequest('/api/admin/database/clear', {
+      method: 'POST',
+      body: JSON.stringify({ password, confirmation })
+    });
+    document.getElementById('clearDatabaseForm').reset();
+    try { localStorage.removeItem('flatwale-bootstrap-v1'); } catch { /* ignore */ }
+    setStatus(`Database cleared (${res.clearedTables} tables, ${res.deletedRows} records removed). Protected settings & admin auth intact.`, 'success');
+    await Promise.allSettled([
+      loadProperties(),
+      loadLeads(),
+      loadHeroSlides(),
+      loadArticles(),
+      loadTestimonials(),
+      loadPartners(),
+      loadBackupHistory()
+    ]);
+  } catch (err) {
+    setStatus(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 // Logout
 document.querySelectorAll('.js-logout-admin').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1301,7 +1504,8 @@ document.querySelectorAll('.js-logout-admin').forEach(btn => {
     loadHeroSlides(),
     loadArticles(),
     loadTestimonials(),
-    loadPartners()
+    loadPartners(),
+    loadBackupHistory()
   ]);
   setStatus('Connected to FLATWALE backend.', 'success');
 })();

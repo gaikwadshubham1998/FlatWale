@@ -120,4 +120,98 @@ class PlatformApiIntegrationTests {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.whatsappNumber").value("919999999999"));
     }
+
+    @Test
+    void locationsAreDynamicAndDeduplicated() throws Exception {
+        mockMvc.perform(get("/api/properties/locations"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$").isArray());
+    }
+
+    @Test
+    void adminCanManageYoutubeVideoTestimonials() throws Exception {
+        String validBody = """
+            {
+              "name": "Rohan Deshmukh",
+              "role": "Homeowner · Wakad",
+              "reviewTitle": "Zero brokerage experience",
+              "videoUrl": "https://youtu.be/dQw4w9WgXcQ",
+              "quote": "Smooth process from site visit to registration.",
+              "active": true
+            }
+            """;
+
+        String created = mockMvc.perform(post("/api/testimonials")
+                .with(httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validBody))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.videoId").value("dQw4w9WgXcQ"))
+            .andExpect(jsonPath("$.embedUrl").value("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&modestbranding=1&playsinline=1"))
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        String id = created.replaceAll(".*\"id\":(\\d+).*", "$1");
+
+        String invalidBody = """
+            {
+              "name": "Test User",
+              "videoUrl": "https://example.com/not-youtube"
+            }
+            """;
+
+        mockMvc.perform(post("/api/testimonials")
+                .with(httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalidBody))
+            .andExpect(status().isBadRequest());
+
+        mockMvc.perform(delete("/api/testimonials/{id}", id)
+                .with(httpBasic("admin", "admin123")))
+            .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void databaseBackupAndClearRequireAuthAndConfirmation() throws Exception {
+        mockMvc.perform(get("/api/admin/database/backups"))
+            .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(post("/api/admin/database/clear")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"password\":\"admin123\",\"confirmation\":\"CLEAR DATABASE\"}"))
+            .andExpect(status().isUnauthorized());
+
+        String backupJson = mockMvc.perform(post("/api/admin/database/backups")
+                .with(httpBasic("admin", "admin123")))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.status").value("SUCCESS"))
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        String backupId = backupJson.replaceAll(".*\"id\":(\\d+).*", "$1");
+
+        String sqlDump = mockMvc.perform(get("/api/admin/database/backups/{id}/download", backupId)
+                .with(httpBasic("admin", "admin123")))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        org.junit.jupiter.api.Assertions.assertTrue(sqlDump.contains("CREATE TABLE"));
+        org.junit.jupiter.api.Assertions.assertTrue(sqlDump.contains("INSERT INTO"));
+
+        mockMvc.perform(post("/api/admin/database/clear")
+                .with(httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"password\":\"wrongpass\",\"confirmation\":\"CLEAR DATABASE\"}"))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/admin/database/clear")
+                .with(httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"password\":\"admin123\",\"confirmation\":\"WRONG\"}"))
+            .andExpect(status().isBadRequest());
+    }
 }

@@ -110,14 +110,19 @@ public class ContentController {
 
     // --- Testimonials ---
     @GetMapping("/testimonials")
-    public List<Testimonial> getTestimonials() {
-        return testimonialRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
+    public List<Testimonial> getTestimonials(@RequestParam(required = false) Boolean activeOnly) {
+        List<Testimonial> all = testimonialRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
+        if (Boolean.TRUE.equals(activeOnly)) {
+            return all.stream().filter(Testimonial::isActive).toList();
+        }
+        return all;
     }
 
     @PostMapping("/testimonials")
     @ResponseStatus(HttpStatus.CREATED)
     public Testimonial createTestimonial(@Valid @RequestBody Testimonial testimonial) {
         testimonial.setId(null);
+        prepareTestimonial(testimonial);
         Testimonial saved = testimonialRepository.save(testimonial);
         cacheService.evict();
         return saved;
@@ -129,9 +134,36 @@ public class ContentController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Testimonial not found: " + id);
         }
         testimonial.setId(id);
+        prepareTestimonial(testimonial);
         Testimonial saved = testimonialRepository.save(testimonial);
         cacheService.evict();
         return saved;
+    }
+
+    private void prepareTestimonial(Testimonial t) {
+        String rawUrl = t.getVideoUrl() == null ? "" : t.getVideoUrl().trim();
+        t.setVideoUrl(rawUrl);
+        if (!rawUrl.isEmpty()) {
+            String vid = extractYoutubeId(rawUrl);
+            if (vid.isEmpty()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid YouTube video URL. Please use a valid YouTube, youtu.be, or Shorts link.");
+            }
+            t.setVideoId(vid);
+            t.setEmbedUrl("https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0&modestbranding=1&playsinline=1");
+        } else {
+            t.setVideoId(null);
+            t.setEmbedUrl(null);
+        }
+    }
+
+    private String extractYoutubeId(String url) {
+        if (url == null) return "";
+        String trimmed = url.trim();
+        if (trimmed.matches("^[a-zA-Z0-9_-]{11}$")) return trimmed;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+            .compile("(?:youtube\\.com/(?:watch\\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\\.be/)([a-zA-Z0-9_-]{11})")
+            .matcher(trimmed);
+        return m.find() ? m.group(1) : "";
     }
 
     @DeleteMapping("/testimonials/{id}")

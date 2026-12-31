@@ -35,6 +35,20 @@ public class PropertyController {
         return service.findAll();
     }
 
+    @GetMapping("/locations")
+    public List<String> getLocations() {
+        java.util.Map<String, String> unique = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        for (Property p : service.findAll()) {
+            if (p.getArea() != null) {
+                String trimmed = p.getArea().trim();
+                if (!trimmed.isEmpty()) {
+                    unique.putIfAbsent(trimmed, trimmed);
+                }
+            }
+        }
+        return new java.util.ArrayList<>(unique.values());
+    }
+
     @GetMapping("/{id}")
     public Property findById(@PathVariable Long id) {
         return service.findById(id);

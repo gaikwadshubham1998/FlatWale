@@ -653,12 +653,27 @@ function initSiteSettingsUI() {
   }
 }
 
+function getUniqueLocations() {
+  const map = new Map();
+  properties.forEach(p => {
+    const raw = (p && p.area ? String(p.area) : '').trim();
+    if (!raw) return;
+    const key = raw.toLowerCase();
+    if (!map.has(key)) map.set(key, raw);
+  });
+  return [...map.values()].sort((a, b) => a.localeCompare(b));
+}
+
 function initLocationShowcase() {
   const container = document.getElementById('locationShowcase');
   if (!container) return;
-  const areas = [...new Set(properties.map(p => p.area))];
+  const areas = getUniqueLocations();
+  if (!areas.length) {
+    container.innerHTML = '<div class="col-12 text-center text-muted py-4">No locations available yet.</div>';
+    return;
+  }
   container.innerHTML = areas.slice(0, 8).map(area => {
-    const matches = properties.filter(p => p.area === area);
+    const matches = properties.filter(p => (p.area || '').trim().toLowerCase() === area.toLowerCase());
     const property = matches[0];
     return `
       <div class="col-6 col-md-4 col-lg-3">
@@ -674,26 +689,86 @@ function initLocationShowcase() {
   }).join('');
 }
 
+function openTestimonialVideoModal(videoId, title, meta) {
+  let modal = document.getElementById('videoTestimonialModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'videoTestimonialModal';
+    modal.className = 'fw-modal-backdrop';
+    document.body.appendChild(modal);
+  }
+  const embedSrc = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  modal.innerHTML = `
+    <div class="fw-modal-dialog testimonial-modal-dialog" role="dialog" aria-modal="true" aria-label="Customer Video Testimonial">
+      <button type="button" class="fw-modal-close" aria-label="Close video">&times;</button>
+      <div class="testimonial-modal-head">
+        <h3>${title || 'Customer Review'}</h3>
+        ${meta ? `<small>${meta}</small>` : ''}
+      </div>
+      <div class="ratio ratio-16x9 testimonial-modal-frame">
+        <iframe src="${embedSrc}" title="${title || 'Customer Video Testimonial'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>`;
+  modal.hidden = false;
+  const close = () => {
+    modal.hidden = true;
+    modal.innerHTML = '';
+  };
+  modal.querySelector('.fw-modal-close').onclick = close;
+  modal.onclick = e => { if (e.target === modal) close(); };
+}
+
 function initTestimonials() {
   const container = document.getElementById('testimonialGrid');
-  if (!container || !testimonials.length) return;
-  let items = [...testimonials];
-  while (items.length < 4) {
-    items = [...items, ...testimonials];
+  if (!container) return;
+  const activeItems = testimonials.filter(t => t && t.active !== false);
+  if (!activeItems.length) {
+    container.innerHTML = '<div class="text-center text-muted py-4 px-3">Customer stories will appear here soon.</div>';
+    return;
   }
-  const cards = items.map(item => `
-    <article class="testimonial testimonial-slide-card">
-      <div class="testimonial-top">
-        <span class="testimonial-avatar">${item.initials || item.name.split(' ').map(w => w[0]).slice(0, 2).join('')}</span>
-        <span class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</span>
-      </div>
-      <i class="bi bi-quote"></i>
-      <p>${item.quote}</p>
-      <div class="mt-auto"><strong>${item.name}</strong><small>${item.role}</small></div>
-    </article>`).join('');
+  let items = [...activeItems];
+  while (items.length < 4) {
+    items = [...items, ...activeItems];
+  }
+  const cards = items.map(item => {
+    const vid = extractYoutubeId(item.videoUrl || item.videoId || '');
+    const initials = item.initials || (item.name || 'FW').split(' ').map(w => w[0]).slice(0, 2).join('');
+    const customThumb = item.thumbnailUrl ? normalizeImageUrl(item.thumbnailUrl, '') : '';
+    const thumb = customThumb || (vid ? `https://img.youtube.com/vi/${vid}/hqdefault.jpg` : '');
+    const titleHtml = item.reviewTitle ? `<h4 class="testimonial-review-title">${item.reviewTitle}</h4>` : '';
+    const descHtml = item.quote ? `<p>${item.quote}</p>` : '';
+    const roleHtml = item.role ? `<small>${item.role}</small>` : '';
+    const mediaHtml = vid ? `
+      <button type="button" class="testimonial-video-thumb" data-play-vid="${vid}" data-vid-title="${(item.reviewTitle || item.name || 'Customer Review').replace(/"/g, '&quot;')}" data-vid-meta="${[item.name, item.role].filter(Boolean).join(' · ').replace(/"/g, '&quot;')}" aria-label="Play video review from ${item.name}">
+        <img src="${thumb}" alt="${item.reviewTitle || item.name} video review" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/${vid}/hqdefault.jpg'">
+        <span class="testimonial-play-btn"><i class="bi bi-play-fill"></i></span>
+        <span class="testimonial-video-pill"><i class="bi bi-youtube"></i> Watch Story</span>
+      </button>` : '';
+    return `
+      <article class="testimonial testimonial-slide-card ${vid ? 'has-video' : ''}">
+        <div class="testimonial-top">
+          <span class="testimonial-avatar">${initials}</span>
+          <span class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</span>
+        </div>
+        ${mediaHtml}
+        ${vid ? '' : '<i class="bi bi-quote"></i>'}
+        ${titleHtml}
+        ${descHtml}
+        <div class="mt-auto"><strong>${item.name}</strong>${roleHtml}</div>
+      </article>`;
+  }).join('');
   container.innerHTML = `
     <div class="testimonial-track-group">${cards}</div>
     <div class="testimonial-track-group" aria-hidden="true">${cards}</div>`;
+
+  if (!container.dataset.videoBound) {
+    container.dataset.videoBound = '1';
+    container.addEventListener('click', e => {
+      const btn = e.target.closest('[data-play-vid]');
+      if (!btn) return;
+      openTestimonialVideoModal(btn.dataset.playVid, btn.dataset.vidTitle, btn.dataset.vidMeta);
+    });
+  }
 }
 
 function initBuilders() {
@@ -819,8 +894,11 @@ function initHeroSlider() {
 function initHeroLocations() {
   const select = document.getElementById('heroLocation');
   if (!select) return;
-  select.innerHTML = '<option value="all">All Pune locations</option>';
-  [...new Set(properties.map(p => p.area))].sort().forEach(area => {
+  const areas = getUniqueLocations();
+  select.innerHTML = areas.length
+    ? '<option value="all">All Pune locations</option>'
+    : '<option value="all">No locations available</option>';
+  areas.forEach(area => {
     const opt = document.createElement('option');
     opt.value = area; opt.textContent = area; select.appendChild(opt);
   });
@@ -909,8 +987,11 @@ function initListings() {
   const sortEl = document.getElementById('sortFilter');
   const params = new URLSearchParams(window.location.search);
 
-  location.innerHTML = '<option value="all">All locations</option>';
-  [...new Set(properties.map(p => p.area))].sort().forEach(area => {
+  const areas = getUniqueLocations();
+  location.innerHTML = areas.length
+    ? '<option value="all">All locations</option>'
+    : '<option value="all">No locations available</option>';
+  areas.forEach(area => {
     const opt = document.createElement('option'); opt.value = area; opt.textContent = area; location.appendChild(opt);
   });
 
@@ -935,7 +1016,7 @@ function initListings() {
 
     let filtered = properties.filter(p =>
       (listingVal === 'all' || (p.listingType || 'Sell') === listingVal) &&
-      (locVal === 'all' || p.area === locVal) &&
+      (locVal === 'all' || (p.area || '').trim().toLowerCase() === locVal.toLowerCase()) &&
       (typeVal === 'all' || p.type === typeVal) &&
       (budgetVal === 'all' || p.value <= Number(budgetVal)) &&
       (statusVal === 'all' || p.status === statusVal) &&
@@ -1634,6 +1715,28 @@ function openLeadCapturePopup() {
   });
 }
 
+function initBackToTop() {
+  const page = document.body.dataset.page || '';
+  if (page === 'admin' || document.getElementById('backToTopBtn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'backToTopBtn';
+  btn.type = 'button';
+  btn.className = 'back-to-top-btn';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.title = 'Back to top';
+  btn.innerHTML = '<i class="bi bi-arrow-up"></i>';
+  document.body.appendChild(btn);
+
+  const toggle = () => {
+    btn.classList.toggle('is-visible', window.scrollY > 320);
+  };
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 function initLeadPopup() {
   const page = document.body.dataset.page || '';
   if (page === 'admin' || page === 'contact') return;
@@ -1663,5 +1766,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initContact();
   initNewsletter();
   renderCompareBar();
+  initBackToTop();
   initLeadPopup();
 });
