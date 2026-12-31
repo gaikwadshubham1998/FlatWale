@@ -4,115 +4,1157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us – FLATWALE</title>
+
+  <title>About Us | FLATWALE – Your Trusted Real Estate Partner in Pune</title>
+
+  <meta name="description"
+    content="Discover FLATWALE, a customer-focused real estate platform in Pune. Learn about our story, founder, mission, vision and commitment to simplifying property buying and selling.">
+
+  <meta name="keywords"
+    content="About FLATWALE, Real Estate Pune, Property Buying Pune, Property Selling Pune, FLATWALE Founder">
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
   <link rel="stylesheet" href="styles.css?v=17">
+
+  <style>
+    /* ABOUT PAGE */
+
+    .about-hero {
+      background: linear-gradient(120deg, #182B40, #263E56);
+      color: #fff;
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .about-hero span,
+    .section-eyebrow {
+      color: #C9A86B;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(35px, 5vw, 58px);
+      font-weight: 750;
+      margin: 18px 0;
+    }
+
+    .about-hero p {
+      max-width: 680px;
+      margin: auto;
+      color: #DCE2E9;
+      line-height: 1.8;
+    }
+
+    .about-section {
+      padding: 85px 0;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .about-content h2,
+    .section-title {
+      color: #182B40;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 750;
+      margin: 15px 0;
+    }
+
+    .about-content p,
+    .section-description {
+      color: #536170;
+      line-height: 1.9;
+    }
+
+    .story-highlight {
+      background: #F8F5EE;
+      border-left: 4px solid #C9A86B;
+      padding: 22px;
+      border-radius: 8px;
+      margin-top: 25px;
+      color: #182B40;
+      line-height: 1.8;
+    }
+
+    .reason-card,
+    .value-card,
+    .feature-card,
+    .process-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      height: 100%;
+      border: 1px solid #e9eef1;
+      transition: 0.3s ease;
+    }
+
+    .reason-card:hover,
+    .value-card:hover,
+    .feature-card:hover,
+    .process-card:hover {
+      transform: translateY(-6px);
+      border-color: #C9A86B;
+      box-shadow: 0 12px 30px rgba(24, 43, 64, 0.09);
+    }
+
+    .about-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 13px;
+      background: #F5F0E5;
+      color: #A8874D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .reason-card h3,
+    .value-card h3,
+    .feature-card h3,
+    .process-card h3 {
+      color: #182B40;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .reason-card p,
+    .value-card p,
+    .feature-card p,
+    .process-card p {
+      color: #536170;
+      line-height: 1.8;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .story-section {
+      background: #F5F6F7;
+    }
+
+    .founder-section {
+      background: #182B40;
+      color: #fff;
+    }
+
+    .founder-section h2 {
+      color: #fff;
+    }
+
+    .founder-section p {
+      color: #DCE2E9;
+      line-height: 1.9;
+    }
+
+    .founder-image {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .founder-label {
+      color: #C9A86B;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .founder-quote {
+      border-left: 3px solid #C9A86B;
+      padding-left: 20px;
+      margin-top: 25px;
+      font-style: italic;
+    }
+
+    .mission-card {
+      background: #F7F5F0;
+      padding: 40px;
+      border-radius: 18px;
+      height: 100%;
+    }
+
+    .vision-card {
+      background: #eef2f8;
+      padding: 40px;
+      border-radius: 18px;
+      height: 100%;
+    }
+
+    .mission-card h3,
+    .vision-card h3 {
+      color: #182B40;
+      font-size: 25px;
+      font-weight: 750;
+      margin: 18px 0;
+    }
+
+    .mission-card p,
+    .vision-card p {
+      color: #536170;
+      line-height: 1.9;
+    }
+
+    .process-number {
+      font-size: 38px;
+      font-weight: 800;
+      color: #C9A86B;
+      margin-bottom: 15px;
+    }
+
+    .about-cta {
+      background: linear-gradient(120deg, #182B40, #263E56);
+      color: #fff;
+      padding: 75px 25px;
+      text-align: center;
+      border-radius: 20px;
+    }
+
+    .about-cta h2 {
+      font-size: clamp(27px, 4vw, 40px);
+      font-weight: 750;
+      margin-bottom: 15px;
+    }
+
+    .about-cta p {
+      color: #DCE2E9;
+      max-width: 650px;
+      margin: 0 auto 25px;
+      line-height: 1.8;
+    }
+
+    .about-cta .btn {
+      background: #C9A86B;
+      border: none;
+      color: #182B40;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 7px;
+    }
+
+    .about-cta .btn:hover {
+      background: #fff;
+    }
+
+    @media(max-width:767px) {
+      .about-hero {
+        padding: 70px 15px;
+      }
+
+      .about-section {
+        padding: 60px 0;
+      }
+
+      .about-image,
+      .founder-image {
+        height: 300px;
+      }
+
+      .mission-card,
+      .vision-card {
+        padding: 28px;
+      }
+    }
+  </style>
 </head>
 
 <body data-page="about">
+
+  <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container"><a class="navbar-brand" href="index.html" aria-label="FLATWALE home"><img
-          src="flatwale-navbar-logo.png" alt="FLATWALE" class="navbar-brand-logo"></a><button class="navbar-toggler"
-        type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span
-          class="navbar-toggler-icon"></span></button>
+    <div class="container">
+
+      <a class="navbar-brand" href="index.html" aria-label="FLATWALE home">
+        <img src="flatwale-navbar-logo.png" alt="FLATWALE" class="navbar-brand-logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+
         <ul class="navbar-nav align-items-lg-center">
+
           <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="about.html">About</a></li>
+
+          <li><a class="nav-link active" href="about.html">About</a></li>
+
           <li><a class="nav-link" href="properties.html">Properties</a></li>
+
           <li><a class="nav-link" href="blogs.html">Blogs</a></li>
+
           <li><a class="nav-link" href="contact.html">Contact Us</a></li>
-          <li class="ms-lg-3"><a class="btn btn-accent btn-sm" href="contact.html?interest=Selling%20a%20property">Sell
-              Your Property</a></li>
+
+          <li class="ms-lg-3">
+            <a class="btn btn-accent btn-sm" href="contact.html?interest=Selling%20a%20property">
+              Sell Your Property
+            </a>
+          </li>
+
         </ul>
       </div>
     </div>
   </nav>
+
+
   <main>
-    <section class="page-hero">
-      <div class="container"><span id="aboutEyebrow">Our story</span>
-        <h1 id="aboutHeadline">Real estate, elevated by trust</h1>
-        <p id="aboutSubtitle">We bring clarity, care and local knowledge to every property journey.</p>
+
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+
+      <div class="container">
+
+        <span>Get to know us</span>
+
+        <h1>More Than Real Estate.<br>
+          We're About Finding Your Place.</h1>
+
+        <p>
+          At FLATWALE, we believe every property has a story
+          and every customer deserves the right place to begin
+          their next chapter. We are here to make that journey
+          simpler, smarter and more transparent.
+        </p>
+
       </div>
     </section>
-    <section class="section">
+
+
+    <!-- WHO WE ARE -->
+    <section class="about-section">
+
       <div class="container">
+
         <div class="row align-items-center g-5">
-          <div class="col-lg-6"><img id="aboutImage" class="content-image"
-              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&auto=format&fit=crop&q=85"
-              alt="FLATWALE office"></div>
+
           <div class="col-lg-6">
-            <div class="section-heading"><span id="aboutSectionEyebrow">Who we are</span>
-              <h2 id="aboutSectionTitle">A better way to find a home</h2>
-              <p id="aboutBody1">FLATWALE was built to make premium real estate simpler and more transparent. We combine
-                carefully selected properties with advisors who take the time to understand your goals.</p>
-              <p id="aboutBody2">From a first apartment to a legacy villa, our approach stays personal, informed and
-                honest.</p>
+
+            <img class="about-image"
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&auto=format&fit=crop&q=85"
+              alt="Modern FLATWALE office">
+
+          </div>
+
+          <div class="col-lg-6 about-content">
+
+            <span class="section-eyebrow">Who We Are</span>
+
+            <h2>A Better Way to Discover Real Estate</h2>
+
+            <p>
+              FLATWALE is a real estate platform built
+              around the needs of modern property buyers,
+              sellers and investors.
+            </p>
+
+            <p>
+              We understand that a property is more than
+              just four walls. It represents dreams,
+              achievements, investments and new beginnings.
+              That is why we focus on connecting people
+              with property opportunities that match
+              their needs and expectations.
+            </p>
+
+            <p>
+              Through a customer-first approach, local
+              market understanding and digital convenience,
+              we aim to make property discovery a better
+              experience for everyone.
+            </p>
+
+            <div class="story-highlight">
+              <strong>Our belief:</strong>
+              The right property decision starts with
+              the right information and the right guidance.
             </div>
-            <div class="stats-row">
-              <div><strong id="aboutStat1Val">200+</strong><span id="aboutStat1Lbl">Properties</span></div>
-              <div><strong id="aboutStat2Val">15+</strong><span id="aboutStat2Lbl">Experts</span></div>
-              <div><strong id="aboutStat3Val">12</strong><span id="aboutStat3Lbl">Pune Localities</span></div>
-            </div>
+
           </div>
         </div>
       </div>
     </section>
-    <section class="section section-light">
+
+
+    <!-- OUR STORY -->
+    <section class="about-section story-section">
+
       <div class="container">
-        <div class="section-heading text-center mx-auto"><span id="aboutValuesEyebrow">Our values</span>
-          <h2 id="aboutValuesTitle">What guides every conversation</h2>
+
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-6 about-content">
+
+            <span class="section-eyebrow">Our Journey</span>
+
+            <h2>How FLATWALE Started</h2>
+
+            <p>
+              FLATWALE was founded in 2025 with a vision
+              to bring a more organised, accessible and
+              transparent approach to the real estate
+              industry.
+            </p>
+
+            <p>
+              We recognised that property buyers and sellers
+              often face challenges when searching for the
+              right opportunities, comparing options and
+              connecting with reliable professionals.
+            </p>
+
+            <p>
+              We wanted to create something better:
+              a platform where people could explore
+              properties, discover opportunities and
+              take their next step with greater confidence.
+            </p>
+
+            <p>
+              What began as an idea is driven by a larger
+              ambition to improve how people experience
+              real estate.
+            </p>
+
+          </div>
+
+          <div class="col-lg-6">
+
+            <img class="about-image"
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&auto=format&fit=crop&q=85"
+              alt="Modern residential property">
+
+          </div>
+
         </div>
-        <div class="row g-4 mt-2">
+
+      </div>
+    </section>
+
+
+    <!-- WHY WE FOUNDED FLATWALE -->
+    <section class="about-section">
+
+      <div class="container">
+
+        <div class="text-center mb-5">
+
+          <span class="section-eyebrow">Our Purpose</span>
+
+          <h2 class="section-title">
+            Why We Founded FLATWALE
+          </h2>
+
+          <p class="section-description mx-auto" style="max-width:700px;">
+
+            Property decisions are important.
+            We believe the experience of making them
+            should be simple, informed and stress-free.
+
+          </p>
+
+        </div>
+
+        <div class="row g-4">
+
           <div class="col-md-4">
-            <div class="value-card"><i class="bi bi-eye"></i>
-              <h3 id="aboutValue1Title">Transparency</h3>
-              <p id="aboutValue1Desc">Clear information and honest guidance, always.</p>
+
+            <div class="reason-card">
+
+              <div class="about-icon">
+                <i class="bi bi-search"></i>
+              </div>
+
+              <h3>Making Discovery Easier</h3>
+
+              <p>
+                We want customers to discover suitable
+                properties without spending unnecessary
+                time searching across multiple sources.
+              </p>
+
             </div>
+
           </div>
+
           <div class="col-md-4">
-            <div class="value-card"><i class="bi bi-heart"></i>
-              <h3 id="aboutValue2Title">Care</h3>
-              <p id="aboutValue2Desc">Every client and every decision receives personal attention.</p>
+
+            <div class="reason-card">
+
+              <div class="about-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+
+              <h3>Building Transparency</h3>
+
+              <p>
+                We believe customers deserve clear
+                information and straightforward
+                communication when exploring properties.
+              </p>
+
             </div>
+
           </div>
+
           <div class="col-md-4">
-            <div class="value-card"><i class="bi bi-award"></i>
-              <h3 id="aboutValue3Title">Quality</h3>
-              <p id="aboutValue3Desc">Only properties and advice that meet our standards.</p>
+
+            <div class="reason-card">
+
+              <div class="about-icon">
+                <i class="bi bi-people"></i>
+              </div>
+
+              <h3>Connecting People</h3>
+
+              <p>
+                Our goal is to create meaningful
+                connections between property buyers,
+                sellers and real estate professionals.
+              </p>
+
             </div>
+
           </div>
+
         </div>
       </div>
     </section>
+
+
+    <!-- FOUNDER SECTION -->
+    <section class="about-section founder-section">
+
+      <div class="container">
+
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-5">
+
+            <!-- Replace this image with actual founder photo -->
+
+            <img class="founder-image" src="https://shubhamtravels.in/images/shubham-gaikwad.jpg"
+              alt="FLATWALE Founder">
+
+          </div>
+
+          <div class="col-lg-7">
+
+            <span class="founder-label">
+              Leadership & Vision
+            </span>
+
+            <h2 class="section-title mt-3">
+              Meet the Founder
+            </h2>
+
+            <h4 class="text-white mb-3">
+              MR.Shubham Gaikwad
+            </h4>
+
+            <p class="text-info">
+              Founder, FLATWALE
+            </p>
+
+            <p>
+              FLATWALE was established with the belief
+              that the real estate experience can be
+              made better through technology,
+              transparency and genuine customer care.
+            </p>
+
+            <p>
+              The idea behind FLATWALE is to build
+              a platform that understands the real
+              needs of property buyers and sellers,
+              while making property discovery more
+              convenient and accessible.
+            </p>
+
+            <p>
+              With a focus on innovation, customer
+              relationships and continuous improvement,
+              the founder aims to establish FLATWALE
+              as a trusted name in the real estate space.
+            </p>
+
+            <div class="founder-quote">
+              "Our goal is not simply to help people
+              find properties. It is to help them
+              make decisions they feel confident
+              and happy about."
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+    <section class="about-section">
+
+      <div class="container">
+
+        <div class="text-center mb-5">
+
+          <span class="section-eyebrow">
+            What Drives Us
+          </span>
+
+          <h2 class="section-title">
+            Our Mission & Vision
+          </h2>
+
+          <p class="section-description">
+            Guided by purpose today, building towards
+            a better real estate experience tomorrow.
+          </p>
+
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-lg-6">
+
+            <div class="mission-card">
+
+              <div class="about-icon">
+                <i class="bi bi-bullseye"></i>
+              </div>
+
+              <h3>Our Mission</h3>
+
+              <p>
+                To simplify the property journey by
+                providing accessible property information,
+                personalised assistance and a seamless
+                experience for buyers and sellers.
+              </p>
+
+              <p>
+                We strive to make every interaction
+                meaningful and every property decision
+                more informed.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+
+            <div class="vision-card">
+
+              <div class="about-icon">
+                <i class="bi bi-eye"></i>
+              </div>
+
+              <h3>Our Vision</h3>
+
+              <p>
+                To become a trusted and recognised
+                real estate platform that transforms
+                how people discover, explore and
+                connect with property opportunities.
+              </p>
+
+              <p>
+                We envision a future where finding
+                the right property is simpler,
+                more transparent and accessible
+                to everyone.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="about-section story-section">
+
+      <div class="container">
+
+        <div class="text-center mb-5">
+
+          <span class="section-eyebrow">
+            The FLATWALE Difference
+          </span>
+
+          <h2 class="section-title">
+            Why Choose FLATWALE?
+          </h2>
+
+          <p class="section-description mx-auto" style="max-width:650px;">
+
+            We focus on what matters most:
+            your requirements, your convenience
+            and your confidence.
+
+          </p>
+
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+              <div class="about-icon">
+                <i class="bi bi-transparency"></i>
+              </div>
+
+              <h3>Transparency First</h3>
+
+              <p>
+                Clear communication and meaningful
+                property information to help you
+                make informed decisions.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+              <div class="about-icon">
+                <i class="bi bi-person-heart"></i>
+              </div>
+
+              <h3>Customer Focused</h3>
+
+              <p>
+                We understand that every customer
+                has unique requirements and deserves
+                individual attention.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+              <div class="about-icon">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+
+              <h3>Local Expertise</h3>
+
+              <p>
+                Focused understanding of Pune's
+                property market, localities
+                and property opportunities.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+              <div class="about-icon">
+                <i class="bi bi-buildings"></i>
+              </div>
+
+              <h3>Property Choices</h3>
+
+              <p>
+                Explore different property types
+                and options to find something
+                aligned with your needs.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+              <div class="about-icon">
+                <i class="bi bi-headset"></i>
+              </div>
+
+              <h3>Personal Assistance</h3>
+
+              <p>
+                Get assistance throughout your
+                property discovery and visit
+                scheduling journey.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+              <div class="about-icon">
+                <i class="bi bi-laptop"></i>
+              </div>
+
+              <h3>Digital Convenience</h3>
+
+              <p>
+                A convenient digital experience
+                that helps you explore properties
+                from wherever you are.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- OUR VALUES -->
+    <section class="about-section">
+
+      <div class="container">
+
+        <div class="text-center mb-5">
+
+          <span class="section-eyebrow">
+            Our Foundation
+          </span>
+
+          <h2 class="section-title">
+            Values That Define Us
+          </h2>
+
+          <p class="section-description">
+            The principles behind every relationship
+            and every property journey.
+          </p>
+
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-4">
+
+            <div class="value-card text-center">
+
+              <div class="about-icon mx-auto">
+                <i class="bi bi-eye"></i>
+              </div>
+
+              <h3>Transparency</h3>
+
+              <p>
+                We believe in clear information,
+                honest communication and
+                straightforward interactions.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-4">
+
+            <div class="value-card text-center">
+
+              <div class="about-icon mx-auto">
+                <i class="bi bi-heart"></i>
+              </div>
+
+              <h3>Care</h3>
+
+              <p>
+                Every customer and every property
+                decision deserves attention,
+                respect and understanding.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-4">
+
+            <div class="value-card text-center">
+
+              <div class="about-icon mx-auto">
+                <i class="bi bi-award"></i>
+              </div>
+
+              <h3>Quality</h3>
+
+              <p>
+                We continuously strive to deliver
+                a better experience through
+                quality service and commitment.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- HOW WE WORK -->
+    <section class="about-section story-section">
+
+      <div class="container">
+
+        <div class="text-center mb-5">
+
+          <span class="section-eyebrow">
+            Your Property Journey
+          </span>
+
+          <h2 class="section-title">
+            How We Make It Simpler
+          </h2>
+
+          <p class="section-description">
+            A straightforward approach to help you
+            move towards your property goals.
+          </p>
+
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-3">
+
+            <div class="process-card">
+
+              <div class="process-number">01</div>
+
+              <h3>Share Your Requirements</h3>
+
+              <p>
+                Tell us about your budget,
+                preferred location and
+                property requirements.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+
+            <div class="process-card">
+
+              <div class="process-number">02</div>
+
+              <h3>Explore Properties</h3>
+
+              <p>
+                Discover property options
+                that align with your
+                preferences and expectations.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+
+            <div class="process-card">
+
+              <div class="process-number">03</div>
+
+              <h3>Schedule a Visit</h3>
+
+              <p>
+                Connect with us and arrange
+                a property visit to explore
+                your shortlisted options.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+
+            <div class="process-card">
+
+              <div class="process-number">04</div>
+
+              <h3>Make Your Decision</h3>
+
+              <p>
+                Evaluate your options and
+                take the next step towards
+                your property goals.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="about-section">
+
+      <div class="container">
+
+        <div class="about-cta">
+
+          <span class="founder-label">
+            Your Next Chapter Starts Here
+          </span>
+
+          <h2>
+            Looking for the Right Property?
+          </h2>
+
+          <p>
+            Whether you are planning to buy,
+            sell or explore property opportunities,
+            FLATWALE is here to make your journey
+            easier.
+          </p>
+
+          <a href="properties.html" class="btn">
+            Explore Properties
+            <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+
+          <a href="contact.html" class="btn ms-2">
+            Contact Us
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
+
+  <!-- FOOTER -->
   <footer class="footer">
+
     <div class="container">
+
       <div class="row g-4">
-        <div class="col-lg-6"><img src="flatwale-logo.png" alt="FLATWALE" class="footer-logo">
-          <p>Premium real estate for discerning buyers.</p>
-          <div class="footer-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener"
-              aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="https://www.instagram.com/"
-              target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a
-              href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i
-                class="bi bi-linkedin"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener"
-              aria-label="YouTube"><i class="bi bi-youtube"></i></a></div>
+
+        <div class="col-lg-6">
+
+          <img src="flatwale-logo.png" alt="FLATWALE" class="footer-logo">
+
+          <p>
+            Making property discovery simpler,
+            smarter and more transparent.
+          </p>
+
+          <div class="footer-socials">
+
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+
+          </div>
+
         </div>
+
         <div class="col-lg-3">
-          <h3>Explore</h3><a href="about.html">About</a><a href="properties.html">Properties</a><a
-            href="blogs.html">Blogs</a>
+
+          <h3>Explore</h3>
+
+          <a href="about.html">About</a>
+          <a href="properties.html">Properties</a>
+          <a href="blogs.html">Blogs</a>
+
         </div>
+
         <div class="col-lg-3">
-          <h3>Legal</h3><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+
+          <h3>Legal</h3>
+
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+
         </div>
+
       </div>
-      <div class="footer-bottom">© 2026 FLATSWALE. All Rights Reserved. | Designed & Developed by SG Web Technologies.
+
+      <div class="footer-bottom">
+
+        © 2026 FLATWALE. All Rights Reserved.
+        | Designed & Developed by
+        <a href="https://www.sgwebtechnologies.in/" target="_blank" rel="noopener">
+          SG Web Technologies
+        </a>.
+
       </div>
+
     </div>
+
   </footer>
+
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
   <script src="app.js?v=18"></script>
+
 </body>
 
 </html>
