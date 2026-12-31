@@ -1537,7 +1537,7 @@ function initSharedFooter() {
           <a href="mailto:${email}">${email}</a>
         </div>
       </div>
-      <div class="footer-bottom">© 2026 FLATSWALE. All rights reserved.</div>
+      <div class="footer-bottom">© 2026 FLATSWALE. All Rights Reserved. | Designed & Developed by SG Web Technologies.</div>
     </div>`;
 }
 
