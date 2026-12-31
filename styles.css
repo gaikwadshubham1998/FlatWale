@@ -1259,6 +1259,8 @@ select option:focus {
 }
 
 /* Custom Theme-Colored Search & Filter Dropdowns */
+.property-search,
+.property-search-wrap,
 .search-card { overflow: visible !important; }
 .fw-select-wrap {
   position: relative;

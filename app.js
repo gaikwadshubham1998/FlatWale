@@ -1678,7 +1678,7 @@ function renderAllDynamicSections() {
 }
 
 function initThemedSelects() {
-  const selects = document.querySelectorAll('.search-card select, .filter-bar select');
+  const selects = document.querySelectorAll('.property-search select, .search-card select, .filter-bar select');
   selects.forEach(select => {
     if (select.dataset.themedInit) {
       if (typeof select._syncThemed === 'function') select._syncThemed();
