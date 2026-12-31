@@ -1,5 +1,6 @@
 package com.flatwale.backend.content;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -82,6 +83,9 @@ public class SiteSettings {
     private String showcaseDescription;
     private String showcasePrimaryBtn;
     private String showcaseSecondaryBtn;
+
+    @JsonIgnore
+    private String adminPasswordHash;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -179,4 +183,6 @@ public class SiteSettings {
     public void setShowcasePrimaryBtn(String showcasePrimaryBtn) { this.showcasePrimaryBtn = showcasePrimaryBtn; }
     public String getShowcaseSecondaryBtn() { return showcaseSecondaryBtn; }
     public void setShowcaseSecondaryBtn(String showcaseSecondaryBtn) { this.showcaseSecondaryBtn = showcaseSecondaryBtn; }
+    public String getAdminPasswordHash() { return adminPasswordHash; }
+    public void setAdminPasswordHash(String adminPasswordHash) { this.adminPasswordHash = adminPasswordHash; }
 }

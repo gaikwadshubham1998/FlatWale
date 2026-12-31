@@ -33,6 +33,7 @@
         <button type="button" class="admin-tab" data-tab="content" title="Publish blogs and manage client reviews"><i class="bi bi-journal-richtext"></i><span>Blogs &amp; Reviews</span></button>
         <button type="button" class="admin-tab" data-tab="partners" title="Manage developer and home loan bank logos"><i class="bi bi-award"></i><span>Builders &amp; Banks</span></button>
         <button type="button" class="admin-tab" data-tab="database" title="Create full SQL backups and manage database records"><i class="bi bi-database-check"></i><span>Database &amp; Backup</span></button>
+        <button type="button" class="admin-tab" data-tab="security" title="Change your Admin Panel password"><i class="bi bi-shield-lock"></i><span>Account Security</span></button>
       </nav>
     </aside>
 
@@ -792,11 +793,67 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 9: ACCOUNT SECURITY -->
+    <section class="admin-panel-view" data-panel="security" hidden>
+      <div class="admin-drive-banner">
+        <i class="bi bi-shield-lock"></i>
+        <div>
+          <strong>Administrator Password &amp; Security</strong>
+          <span>Update your Admin Panel password anytime. Changes take effect immediately and persist across restarts.</span>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <form class="admin-form" id="changePasswordForm">
+            <div class="admin-form-heading">
+              <div>
+                <span>Credentials</span>
+                <h2>Change Admin Password <span class="admin-tip" data-tooltip="Enter your current password and choose a new password (at least 6 characters). If you ever forget it, use the Master Password reset on the login page."><i class="bi bi-info"></i></span></h2>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="secCurrentPassword">Current Password</label>
+                <input id="secCurrentPassword" type="password" autocomplete="current-password" required placeholder="Enter current password">
+              </div>
+              <div class="col-sm-6">
+                <label for="secNewPassword">New Password</label>
+                <input id="secNewPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="At least 6 characters">
+              </div>
+              <div class="col-sm-6">
+                <label for="secConfirmPassword">Confirm New Password</label>
+                <input id="secConfirmPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="Re-enter new password">
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-accent" id="changePasswordBtn"><i class="bi bi-key me-1"></i> Update Password</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <div class="admin-list-panel">
+            <div class="admin-list-heading">
+              <div>
+                <span>Recovery</span>
+                <h2>Master Password Recovery <span class="admin-tip" data-tooltip="If you forget your admin password, click Forgot Password on the Admin Login page and enter your Master Password to set a new password."><i class="bi bi-info"></i></span></h2>
+              </div>
+            </div>
+            <p class="text-muted mb-2">If you ever forget your Admin Panel password, you can reset it from the <strong>Admin Login</strong> screen using your <strong>Master Password</strong>.</p>
+            <ul class="text-muted small mb-0 ps-3">
+              <li>Master Password is verified securely on the backend and never exposed to browsers.</li>
+              <li>You can override it anytime via the <code>ADMIN_MASTER_PASSWORD</code> environment variable on Render.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
       <footer class="admin-footer">© 2026 Flatwale. All Rights Reserved.</footer>
     </div><!-- /.admin-main-area -->
   </div><!-- /.admin-app -->
 
-  <script src="admin.js?v=21"></script>
+  <script src="admin.js?v=22"></script>
 </body>
 </html>

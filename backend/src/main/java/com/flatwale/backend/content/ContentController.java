@@ -270,6 +270,9 @@ public class ContentController {
     @PutMapping("/settings")
     public SiteSettings updateSettings(@RequestBody SiteSettings settings) {
         settings.setId(1L);
+        siteSettingsRepository.findById(1L).ifPresent(existing ->
+            settings.setAdminPasswordHash(existing.getAdminPasswordHash())
+        );
         SiteSettings saved = siteSettingsRepository.save(settings);
         cacheService.evict();
         return saved;

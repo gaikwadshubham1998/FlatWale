@@ -38,3 +38,61 @@ form.addEventListener('submit',async event=>{
     button.disabled=false;
   }
 });
+
+const resetForm = document.getElementById('adminResetForm');
+const resetStatus = document.getElementById('adminResetStatus');
+const resetBtn = document.getElementById('resetSubmitBtn');
+
+document.getElementById('toggleResetFormBtn').addEventListener('click', () => {
+  form.hidden = true;
+  resetForm.hidden = false;
+  resetStatus.textContent = '';
+});
+
+document.getElementById('backToLoginBtn').addEventListener('click', () => {
+  resetForm.hidden = true;
+  form.hidden = false;
+  status.textContent = '';
+});
+
+resetForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const username = document.getElementById('resetUsername').value.trim();
+  const masterPassword = document.getElementById('resetMasterPassword').value;
+  const newPassword = document.getElementById('resetNewPassword').value;
+  const confirmPassword = document.getElementById('resetConfirmPassword').value;
+
+  if (newPassword !== confirmPassword) {
+    resetStatus.textContent = 'New password and confirmation do not match.';
+    resetStatus.className = 'admin-login-status is-error';
+    return;
+  }
+
+  resetBtn.disabled = true;
+  resetStatus.textContent = 'Verifying master password...';
+  resetStatus.className = 'admin-login-status';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, masterPassword, newPassword, confirmPassword })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || data.message || `Reset failed (${res.status})`);
+    resetStatus.textContent = data.message || 'Password reset! Signing you in...';
+    resetStatus.className = 'admin-login-status is-success';
+    document.getElementById('adminUsername').value = username;
+    document.getElementById('adminPassword').value = newPassword;
+    setTimeout(() => {
+      resetForm.hidden = true;
+      form.hidden = false;
+      resetForm.reset();
+    }, 1200);
+  } catch (err) {
+    resetStatus.textContent = err.message;
+    resetStatus.className = 'admin-login-status is-error';
+  } finally {
+    resetBtn.disabled = false;
+  }
+});

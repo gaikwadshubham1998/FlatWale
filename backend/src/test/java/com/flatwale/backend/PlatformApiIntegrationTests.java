@@ -214,4 +214,39 @@ class PlatformApiIntegrationTests {
                 .content("{\"password\":\"admin123\",\"confirmation\":\"WRONG\"}"))
             .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void adminCanChangePasswordAndResetWithMasterPassword() throws Exception {
+        mockMvc.perform(post("/api/auth/change-password")
+                .with(httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"currentPassword\":\"wrong\",\"newPassword\":\"newpass123\",\"confirmPassword\":\"newpass123\"}"))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/auth/change-password")
+                .with(httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"currentPassword\":\"admin123\",\"newPassword\":\"newpass123\",\"confirmPassword\":\"newpass123\"}"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("updated"));
+
+        mockMvc.perform(get("/api/auth/login")
+                .with(httpBasic("admin", "newpass123")))
+            .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/auth/reset-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\":\"admin\",\"masterPassword\":\"wrongmaster\",\"newPassword\":\"admin123\",\"confirmPassword\":\"admin123\"}"))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/auth/reset-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\":\"admin\",\"masterPassword\":\"FlatwaleMaster@2026\",\"newPassword\":\"admin123\",\"confirmPassword\":\"admin123\"}"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("reset"));
+
+        mockMvc.perform(get("/api/auth/login")
+                .with(httpBasic("admin", "admin123")))
+            .andExpect(status().isOk());
+    }
 }

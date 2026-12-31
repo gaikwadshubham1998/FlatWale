@@ -4,7 +4,7 @@ const API_BASE = window.FLATWALE_CONFIG && window.FLATWALE_CONFIG.apiBaseUrl
       ? (window.location.port === '5500' ? 'http://localhost:8080' : window.location.origin)
       : (window.location.hostname.endsWith('onrender.com') ? window.location.origin : 'https://flatwale-platform.onrender.com'));
 const AUTH_KEY = 'flatwale-admin-auth';
-const authorization = sessionStorage.getItem(AUTH_KEY);
+let authorization = sessionStorage.getItem(AUTH_KEY);
 
 if (!authorization) {
   window.location.replace('admin-login.html');
@@ -1478,6 +1478,43 @@ document.getElementById('clearDatabaseForm').addEventListener('submit', async e 
       loadPartners(),
       loadBackupHistory()
     ]);
+  } catch (err) {
+    setStatus(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ========================
+// 7. ACCOUNT SECURITY (CHANGE PASSWORD)
+// ========================
+document.getElementById('changePasswordForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const currentPassword = document.getElementById('secCurrentPassword').value;
+  const newPassword = document.getElementById('secNewPassword').value;
+  const confirmPassword = document.getElementById('secConfirmPassword').value;
+  if (newPassword.length < 6) {
+    setStatus('New password must be at least 6 characters.', 'error');
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    setStatus('New password and confirmation do not match.', 'error');
+    return;
+  }
+  const btn = document.getElementById('changePasswordBtn');
+  btn.disabled = true;
+  try {
+    setStatus('Updating admin password...');
+    await apiRequest('/api/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword, confirmPassword })
+    });
+    const username = sessionStorage.getItem('flatwale-admin-user') || 'admin';
+    const nextAuth = `Basic ${btoa(`${username}:${newPassword}`)}`;
+    authorization = nextAuth;
+    sessionStorage.setItem(AUTH_KEY, nextAuth);
+    document.getElementById('changePasswordForm').reset();
+    setStatus('Admin password updated successfully!', 'success');
   } catch (err) {
     setStatus(err.message, 'error');
   } finally {
