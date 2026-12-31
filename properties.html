@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Properties – FLATWALE</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,21 +12,84 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="styles.css?v=18">
 </head>
+
 <body data-page="properties">
-  <nav class="navbar navbar-expand-lg sticky-top"><div class="container"><a class="navbar-brand" href="index.html" aria-label="FLATWALE home"><img src="flatwale-navbar-logo.png" alt="FLATWALE" class="navbar-brand-logo"></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse justify-content-end" id="navbarNav"><ul class="navbar-nav align-items-lg-center"><li><a class="nav-link" href="index.html">Home</a></li><li><a class="nav-link" href="about.html">About</a></li><li><a class="nav-link" href="properties.html">Properties</a></li><li><a class="nav-link" href="blogs.html">Blogs</a></li><li><a class="nav-link" href="contact.html">Contact Us</a></li><li class="ms-lg-3"><a class="btn btn-accent btn-sm" href="contact.html?interest=Selling%20a%20property">Sell Your Property</a></li></ul></div></div></nav>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container"><a class="navbar-brand" href="index.html" aria-label="FLATWALE home"><img
+          src="flatwale-navbar-logo.png" alt="FLATWALE" class="navbar-brand-logo"></a><button class="navbar-toggler"
+        type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span
+          class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="properties.html">Properties</a></li>
+          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li><a class="nav-link" href="contact.html">Contact Us</a></li>
+          <li class="ms-lg-3"><a class="btn btn-accent btn-sm" href="contact.html?interest=Selling%20a%20property">Sell
+              Your Property</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
   <main>
-    <section class="page-hero"><div class="container"><span>Explore our Pune collection</span><h1>Find a place that feels like yours</h1><p>Browse handpicked residences across Pune's most desirable neighbourhoods.</p></div></section>
+    <section class="page-hero">
+      <div class="container"><span>Explore our Pune collection</span>
+        <h1>Find a place that feels like yours</h1>
+        <p>Browse handpicked residences across Pune's most desirable neighbourhoods.</p>
+      </div>
+    </section>
     <section class="section">
       <div class="container">
         <div class="filter-bar">
-          <label><span>Keyword</span><input id="keywordFilter" type="search" placeholder="Search property or area"></label>
-          <label><span>Listing Type</span><select id="listingTypeFilter"><option value="all">All (Buy/Rent/Lease)</option><option value="Sell">For Sale (Buy)</option><option value="Rent">Rented / For Rent</option><option value="Lease">For Lease</option><option value="Commercial">Commercial</option></select></label>
-          <label><span>Location</span><select id="locationFilter"><option value="all">All locations</option></select></label>
-          <label><span>Property type</span><select id="typeFilter"><option value="all">All types</option><option value="Penthouse">Penthouse</option><option value="Villa">Villa</option><option value="House">House</option><option value="Apartment">Apartment</option><option value="Row House">Row House</option></select></label>
-          <label><span>Budget</span><select id="budgetFilter"><option value="all">Any budget</option><option value="5">Up to ₹5 Cr</option><option value="8">Up to ₹8 Cr</option><option value="10">Up to ₹10 Cr</option><option value="15">Up to ₹15 Cr</option></select></label>
-          <label><span>Status</span><select id="statusFilter"><option value="all">Any status</option><option value="Ready to Move">Ready to Move</option><option value="Under Construction">Under Construction</option><option value="New Launch">New Launch</option></select></label>
-          <label><span>BHK</span><select id="bhkFilter"><option value="all">Any BHK</option><option value="1 BHK">1 BHK</option><option value="2 BHK">2 BHK</option><option value="3 BHK">3 BHK</option><option value="4 BHK">4 BHK</option><option value="5 BHK">5 BHK</option><option value="6 BHK">6 BHK</option></select></label>
-          <label><span>Sort by</span><select id="sortFilter"><option value="featured">Featured First</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="area-desc">Largest Area</option></select></label>
+          <label><span>Keyword</span><input id="keywordFilter" type="search"
+              placeholder="Search property or area"></label>
+          <label><span>Listing Type</span><select id="listingTypeFilter">
+              <option value="all">All (Buy/Rent/Lease)</option>
+              <option value="Sell">For Sale (Buy)</option>
+              <option value="Rent">Rented / For Rent</option>
+              <option value="Lease">For Lease</option>
+              <option value="Commercial">Commercial</option>
+            </select></label>
+          <label><span>Location</span><select id="locationFilter">
+              <option value="all">All locations</option>
+            </select></label>
+          <label><span>Property type</span><select id="typeFilter">
+              <option value="all">All types</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="Villa">Villa</option>
+              <option value="House">House</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Row House">Row House</option>
+            </select></label>
+          <label><span>Budget</span><select id="budgetFilter">
+              <option value="all">Any budget</option>
+              <option value="5">Up to ₹5 Cr</option>
+              <option value="8">Up to ₹8 Cr</option>
+              <option value="10">Up to ₹10 Cr</option>
+              <option value="15">Up to ₹15 Cr</option>
+            </select></label>
+          <label><span>Status</span><select id="statusFilter">
+              <option value="all">Any status</option>
+              <option value="Ready to Move">Ready to Move</option>
+              <option value="Under Construction">Under Construction</option>
+              <option value="New Launch">New Launch</option>
+            </select></label>
+          <label><span>BHK</span><select id="bhkFilter">
+              <option value="all">Any BHK</option>
+              <option value="1 BHK">1 BHK</option>
+              <option value="2 BHK">2 BHK</option>
+              <option value="3 BHK">3 BHK</option>
+              <option value="4 BHK">4 BHK</option>
+              <option value="5 BHK">5 BHK</option>
+              <option value="6 BHK">6 BHK</option>
+            </select></label>
+          <label><span>Sort by</span><select id="sortFilter">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="area-desc">Largest Area</option>
+            </select></label>
           <button class="btn btn-accent" id="resetFilters">Reset filters</button>
         </div>
         <div class="results-head">
@@ -40,11 +105,39 @@
           <span id="resultCount"></span>
         </div>
         <div class="row g-4" id="listingGrid"></div>
-        <div class="empty-state" id="emptyState" hidden><i class="bi bi-house-slash"></i><h3>No properties found</h3><p>Try changing your filters.</p></div>
+        <div class="empty-state" id="emptyState" hidden><i class="bi bi-house-slash"></i>
+          <h3>No properties found</h3>
+          <p>Try changing your filters.</p>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="container"><div class="row g-4"><div class="col-lg-5"><img src="flatwale-logo.png" alt="FLATWALE" class="footer-logo"><p>Premium real estate for discerning buyers.</p><div class="footer-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a></div></div><div class="col-lg-3"><h3>Explore</h3><a href="about.html">About</a><a href="properties.html">Properties</a><a href="blogs.html">Blogs</a></div><div class="col-lg-4"><h3>Legal & help</h3><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="contact.html">Talk to an expert</a></div></div><div class="footer-bottom">© 2026 FLATWALE. All rights reserved.</div></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="app.js?v=19"></script>
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5"><img src="flatwale-logo.png" alt="FLATWALE" class="footer-logo">
+          <p>Premium real estate for discerning buyers.</p>
+          <div class="footer-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener"
+              aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="https://www.instagram.com/"
+              target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a
+              href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+                class="bi bi-linkedin"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener"
+              aria-label="YouTube"><i class="bi bi-youtube"></i></a></div>
+        </div>
+        <div class="col-lg-3">
+          <h3>Explore</h3><a href="about.html">About</a><a href="properties.html">Properties</a><a
+            href="blogs.html">Blogs</a>
+        </div>
+        <div class="col-lg-4">
+          <h3>Legal & help</h3><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &
+            Conditions</a><a href="contact.html">Talk to an expert</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 FLATSWALE. All rights reserved.</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js?v=19"></script>
 </body>
+
 </html>

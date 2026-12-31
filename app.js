@@ -1,8 +1,8 @@
 const localProperties = [
-  {id:1,title:"Skyline Penthouse",location:"Kharadi, Pune",area:"Kharadi",status:"Ready to Move",bhk:"4 BHK",price:"₹ 12.5 Cr",value:12.5,type:"Penthouse",beds:4,baths:5,sqft:2800,carpetArea:2184,image:"assets/properties/penthouse.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"Featured",possession:"Ready",builderName:"Panchshil Realty",reraId:"P52100040001",facing:"East Facing",floorInfo:"21st of 22 Floors",parking:"3 Covered",furnishing:"Designer Furnished",featured:true,usps:["Private Sky Terrace & Jacuzzi","Corner Flat · 3-Side Open View","5 mins from EON IT Park","Zero Brokerage Direct Deal"],description:"An expansive Kharadi penthouse with panoramic city views, refined interiors and a private terrace.",amenities:["Private terrace","Clubhouse","Power backup","Covered parking"]},
-  {id:2,title:"Baner Hillside Villa",location:"Baner, Pune",area:"Baner",status:"Ready to Move",bhk:"5 BHK",price:"₹ 8.2 Cr",value:8.2,type:"Villa",beds:5,baths:6,sqft:4200,carpetArea:3276,image:"assets/properties/villa.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"New",possession:"Ready",builderName:"Kolte-Patil",reraId:"P52100040002",facing:"North-East Facing",floorInfo:"G + 2 Independent",parking:"3 Covered",furnishing:"Semi-Furnished",featured:true,usps:["Private Landscaped Lawn","100% Vastu Compliant","Hillside Scenic Views","Gated 24x7 Security"],description:"A serene Baner villa with hillside views, spacious interiors and a private garden.",amenities:["Private garden","Car parking","Power backup","Security"]},
-  {id:3,title:"The Glass House",location:"Viman Nagar, Pune",area:"Viman Nagar",status:"Ready to Move",bhk:"3 BHK",price:"₹ 6.8 Cr",value:6.8,type:"House",beds:3,baths:4,sqft:2200,carpetArea:1716,image:"assets/properties/glass-house.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"Exclusive",possession:"Ready",builderName:"K Raheja Corp",reraId:"P52100040003",facing:"East Facing",floorInfo:"12th of 18 Floors",parking:"2 Covered",furnishing:"Fully Furnished",featured:true,usps:["Double-Height Living Room","10 mins from Pune Airport","Smart Home Automation","Italian Marble Flooring"],description:"A modern Viman Nagar residence with open-plan living and seamless indoor-outdoor spaces.",amenities:["Private garden","Car parking","Power backup","Security"]},
-  {id:4,title:"Kalyani Nagar Mansion",location:"Kalyani Nagar, Pune",area:"Kalyani Nagar",status:"Ready to Move",bhk:"6 BHK",price:"₹ 15.0 Cr",value:15,type:"Villa",beds:6,baths:7,sqft:5500,carpetArea:4290,image:"assets/properties/mansion.jpg",videoUrl:"https://www.youtube.com/watch?v=TrMbWc3s7DU",tag:"Premium",possession:"Ready",builderName:"Lodha",reraId:"P52100040004",facing:"East Facing",floorInfo:"Independent Bungalow",parking:"4 Covered",furnishing:"Designer Furnished",featured:true,usps:["Ultra-Prime Kalyani Nagar Address","Private Swimming Pool","Home Theatre & Gym","Clear Title & OC Received"],description:"A premium Kalyani Nagar mansion with elegant interiors, landscaped gardens and generous living areas.",amenities:["Private garden","Car parking","Power backup","Security"]}
+  { id: 1, title: "Skyline Penthouse", location: "Kharadi, Pune", area: "Kharadi", status: "Ready to Move", bhk: "4 BHK", price: "₹ 12.5 Cr", value: 12.5, type: "Penthouse", beds: 4, baths: 5, sqft: 2800, carpetArea: 2184, image: "assets/properties/penthouse.jpg", videoUrl: "https://www.youtube.com/watch?v=TrMbWc3s7DU", tag: "Featured", possession: "Ready", builderName: "Panchshil Realty", reraId: "P52100040001", facing: "East Facing", floorInfo: "21st of 22 Floors", parking: "3 Covered", furnishing: "Designer Furnished", featured: true, usps: ["Private Sky Terrace & Jacuzzi", "Corner Flat · 3-Side Open View", "5 mins from EON IT Park", "Zero Brokerage Direct Deal"], description: "An expansive Kharadi penthouse with panoramic city views, refined interiors and a private terrace.", amenities: ["Private terrace", "Clubhouse", "Power backup", "Covered parking"] },
+  { id: 2, title: "Baner Hillside Villa", location: "Baner, Pune", area: "Baner", status: "Ready to Move", bhk: "5 BHK", price: "₹ 8.2 Cr", value: 8.2, type: "Villa", beds: 5, baths: 6, sqft: 4200, carpetArea: 3276, image: "assets/properties/villa.jpg", videoUrl: "https://www.youtube.com/watch?v=TrMbWc3s7DU", tag: "New", possession: "Ready", builderName: "Kolte-Patil", reraId: "P52100040002", facing: "North-East Facing", floorInfo: "G + 2 Independent", parking: "3 Covered", furnishing: "Semi-Furnished", featured: true, usps: ["Private Landscaped Lawn", "100% Vastu Compliant", "Hillside Scenic Views", "Gated 24x7 Security"], description: "A serene Baner villa with hillside views, spacious interiors and a private garden.", amenities: ["Private garden", "Car parking", "Power backup", "Security"] },
+  { id: 3, title: "The Glass House", location: "Viman Nagar, Pune", area: "Viman Nagar", status: "Ready to Move", bhk: "3 BHK", price: "₹ 6.8 Cr", value: 6.8, type: "House", beds: 3, baths: 4, sqft: 2200, carpetArea: 1716, image: "assets/properties/glass-house.jpg", videoUrl: "https://www.youtube.com/watch?v=TrMbWc3s7DU", tag: "Exclusive", possession: "Ready", builderName: "K Raheja Corp", reraId: "P52100040003", facing: "East Facing", floorInfo: "12th of 18 Floors", parking: "2 Covered", furnishing: "Fully Furnished", featured: true, usps: ["Double-Height Living Room", "10 mins from Pune Airport", "Smart Home Automation", "Italian Marble Flooring"], description: "A modern Viman Nagar residence with open-plan living and seamless indoor-outdoor spaces.", amenities: ["Private garden", "Car parking", "Power backup", "Security"] },
+  { id: 4, title: "Kalyani Nagar Mansion", location: "Kalyani Nagar, Pune", area: "Kalyani Nagar", status: "Ready to Move", bhk: "6 BHK", price: "₹ 15.0 Cr", value: 15, type: "Villa", beds: 6, baths: 7, sqft: 5500, carpetArea: 4290, image: "assets/properties/mansion.jpg", videoUrl: "https://www.youtube.com/watch?v=TrMbWc3s7DU", tag: "Premium", possession: "Ready", builderName: "Lodha", reraId: "P52100040004", facing: "East Facing", floorInfo: "Independent Bungalow", parking: "4 Covered", furnishing: "Designer Furnished", featured: true, usps: ["Ultra-Prime Kalyani Nagar Address", "Private Swimming Pool", "Home Theatre & Gym", "Clear Title & OC Received"], description: "A premium Kalyani Nagar mansion with elegant interiors, landscaped gardens and generous living areas.", amenities: ["Private garden", "Car parking", "Power backup", "Security"] }
 ];
 
 const DEFAULT_PROPERTY_VIDEO = 'https://www.youtube.com/watch?v=TrMbWc3s7DU';
@@ -20,41 +20,41 @@ const LOCAL_PROPERTY_IMAGES = [
 ];
 
 const localBuilders = [
-  {name:"Panchshil",domain:"panchshil.com",tagline:"Iconic developments"},
-  {name:"Godrej Properties",logo:"https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.godrejproperties.com&sz=128",tagline:"Trusted legacy"},
-  {name:"Kolte-Patil",domain:"koltepatil.com",tagline:"Modern communities"},
-  {name:"Lodha",logo:"https://www.lodhagroup.com/sites/default/files/projects/logo/Lodha-Logo_0.svg",tagline:"Global standards"},
-  {name:"VTP Realty",domain:"vtprealty.in",tagline:"Future-ready homes"},
-  {name:"K Raheja Corp",domain:"krahejacorp.com",tagline:"Premium addresses"},
-  {name:"Rohan Builders",domain:"rohanbuilders.com",tagline:"Quality living"}
+  { name: "Panchshil", domain: "panchshil.com", tagline: "Iconic developments" },
+  { name: "Godrej Properties", logo: "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.godrejproperties.com&sz=128", tagline: "Trusted legacy" },
+  { name: "Kolte-Patil", domain: "koltepatil.com", tagline: "Modern communities" },
+  { name: "Lodha", logo: "https://www.lodhagroup.com/sites/default/files/projects/logo/Lodha-Logo_0.svg", tagline: "Global standards" },
+  { name: "VTP Realty", domain: "vtprealty.in", tagline: "Future-ready homes" },
+  { name: "K Raheja Corp", domain: "krahejacorp.com", tagline: "Premium addresses" },
+  { name: "Rohan Builders", domain: "rohanbuilders.com", tagline: "Quality living" }
 ];
 
 const localBankPartners = [
-  {name:"HDFC Bank",domain:"hdfcbank.com",tagline:"Home loans"},
-  {name:"State Bank of India",domain:"onlinesbi.sbi",tagline:"Home financing"},
-  {name:"ICICI Bank",domain:"icicibank.com",tagline:"Home loans"},
-  {name:"Axis Bank",domain:"axisbank.com",tagline:"Housing finance"},
-  {name:"Kotak Mahindra Bank",domain:"kotak.com",tagline:"Home loans"},
-  {name:"Bank of Baroda",domain:"bankofbaroda.in",tagline:"Housing loans"},
-  {name:"Punjab National Bank",logo:"https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.pnbindia.in&sz=128",tagline:"Home finance"}
+  { name: "HDFC Bank", domain: "hdfcbank.com", tagline: "Home loans" },
+  { name: "State Bank of India", domain: "onlinesbi.sbi", tagline: "Home financing" },
+  { name: "ICICI Bank", domain: "icicibank.com", tagline: "Home loans" },
+  { name: "Axis Bank", domain: "axisbank.com", tagline: "Housing finance" },
+  { name: "Kotak Mahindra Bank", domain: "kotak.com", tagline: "Home loans" },
+  { name: "Bank of Baroda", domain: "bankofbaroda.in", tagline: "Housing loans" },
+  { name: "Punjab National Bank", logo: "https://www.google.com/s2/favicons?domain_url=https%3A%2F%2Fwww.pnbindia.in&sz=128", tagline: "Home finance" }
 ];
 
 const localHeroMedia = [
-  {id:1,tag:"Verified Pune Flats",title:"Homes designed for a better life",caption:"Discover architecturally exceptional flats and residences in Pune's finest neighbourhoods.",detail:"RERA verified · Zero hidden fees",link:"properties.html",linkText:"Explore properties",image:"assets/hero/home.jpg"},
-  {id:2,tag:"Personal property guidance",title:"A trusted team behind every move",caption:"Meet local property specialists who listen, advise and stay with you from site visit to handover.",detail:"Expert advisors in Pune",link:"contact.html",linkText:"Talk to an advisor",image:"assets/hero/sales-team.jpg"},
-  {id:3,tag:"Modern addresses",title:"Exceptional living in prime locations",caption:"Explore beautiful homes near the city's leading work, leisure and lifestyle destinations.",detail:"Prime Pune locations",link:"properties.html",linkText:"Browse locations",image:"assets/hero/city.jpg"},
-  {id:4,tag:"Dedicated sales team",title:"Guidance that feels personal",caption:"From your first shortlist to the final visit, our team makes every property decision clearer.",detail:"From search to handover",link:"contact.html",linkText:"Start your enquiry",image:"assets/hero/team.jpg"}
+  { id: 1, tag: "Verified Pune Flats", title: "Homes designed for a better life", caption: "Discover architecturally exceptional flats and residences in Pune's finest neighbourhoods.", detail: "RERA verified · Zero hidden fees", link: "properties.html", linkText: "Explore properties", image: "assets/hero/home.jpg" },
+  { id: 2, tag: "Personal property guidance", title: "A trusted team behind every move", caption: "Meet local property specialists who listen, advise and stay with you from site visit to handover.", detail: "Expert advisors in Pune", link: "contact.html", linkText: "Talk to an advisor", image: "assets/hero/sales-team.jpg" },
+  { id: 3, tag: "Modern addresses", title: "Exceptional living in prime locations", caption: "Explore beautiful homes near the city's leading work, leisure and lifestyle destinations.", detail: "Prime Pune locations", link: "properties.html", linkText: "Browse locations", image: "assets/hero/city.jpg" },
+  { id: 4, tag: "Dedicated sales team", title: "Guidance that feels personal", caption: "From your first shortlist to the final visit, our team makes every property decision clearer.", detail: "From search to handover", link: "contact.html", linkText: "Start your enquiry", image: "assets/hero/team.jpg" }
 ];
 
 const localTestimonials = [
-  {name:"Ananya Mehta",role:"Homeowner · Kharadi",quote:"FLATWALE made the entire process seamless. Every USP they showed matched reality and we closed in three weeks.",initials:"AM"},
-  {name:"Rohan Kapoor",role:"Investor · Baner",quote:"The listings are curated beautifully. No spam, only genuine RERA-verified properties.",initials:"RK"},
-  {name:"Neha Sharma",role:"Homeowner · Viman Nagar",quote:"As a first-time buyer, I appreciated the video walkthroughs, patient advice and transparent process.",initials:"NS"}
+  { name: "Ananya Mehta", role: "Homeowner · Kharadi", quote: "FLATWALE made the entire process seamless. Every USP they showed matched reality and we closed in three weeks.", initials: "AM" },
+  { name: "Rohan Kapoor", role: "Investor · Baner", quote: "The listings are curated beautifully. No spam, only genuine RERA-verified properties.", initials: "RK" },
+  { name: "Neha Sharma", role: "Homeowner · Viman Nagar", quote: "As a first-time buyer, I appreciated the video walkthroughs, patient advice and transparent process.", initials: "NS" }
 ];
 
 let articles = window.FLATWALE_ARTICLES || [
-  {id:1,category:'Buying guide',readTime:'7 min read',title:'What to check before buying a premium home in Pune',image:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&auto=format&fit=crop&q=85',intro:'A premium home is a major decision. A clear checklist helps you balance lifestyle, documents and long-term value.',sections:['Start with the location||Look beyond the immediate address. Review commute times, daily conveniences, road access, neighbourhood development and the quality of nearby homes.','Verify ownership and approvals||Confirm the RERA registration, title, sale deed, approved plans and applicable occupancy or completion certificates.']},
-  {id:2,category:'Neighbourhoods',readTime:'5 min read',title:'Why Kharadi continues to attract premium buyers',image:'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&auto=format&fit=crop&q=85',intro:'Kharadi combines strong connectivity with an increasingly complete lifestyle, making it a popular choice for modern home seekers.',sections:['A connected address||Easy access to major employment hubs, the airport corridor and eastern Pune gives residents practical convenience.','Everyday lifestyle||Restaurants, schools, healthcare and retail are increasingly available close to home.']}
+  { id: 1, category: 'Buying guide', readTime: '7 min read', title: 'What to check before buying a premium home in Pune', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&auto=format&fit=crop&q=85', intro: 'A premium home is a major decision. A clear checklist helps you balance lifestyle, documents and long-term value.', sections: ['Start with the location||Look beyond the immediate address. Review commute times, daily conveniences, road access, neighbourhood development and the quality of nearby homes.', 'Verify ownership and approvals||Confirm the RERA registration, title, sale deed, approved plans and applicable occupancy or completion certificates.'] },
+  { id: 2, category: 'Neighbourhoods', readTime: '5 min read', title: 'Why Kharadi continues to attract premium buyers', image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&auto=format&fit=crop&q=85', intro: 'Kharadi combines strong connectivity with an increasingly complete lifestyle, making it a popular choice for modern home seekers.', sections: ['A connected address||Easy access to major employment hubs, the airport corridor and eastern Pune gives residents practical convenience.', 'Everyday lifestyle||Restaurants, schools, healthcare and retail are increasingly available close to home.'] }
 ];
 
 let siteSettings = {
@@ -1537,7 +1537,7 @@ function initSharedFooter() {
           <a href="mailto:${email}">${email}</a>
         </div>
       </div>
-      <div class="footer-bottom">© 2026 FLATWALE. All rights reserved.</div>
+      <div class="footer-bottom">© 2026 FLATSWALE. All rights reserved.</div>
     </div>`;
 }
 
