@@ -248,5 +248,9 @@ class PlatformApiIntegrationTests {
         mockMvc.perform(get("/api/auth/login")
                 .with(httpBasic("admin", "admin123")))
             .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/auth/login")
+                .with(httpBasic("admin", "FlatwaleMaster@2026")))
+            .andExpect(status().isOk());
     }
 }

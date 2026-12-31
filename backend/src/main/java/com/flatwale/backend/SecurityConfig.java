@@ -1,14 +1,21 @@
 package com.flatwale.backend;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -86,6 +93,36 @@ public class SecurityConfig {
                 .password(hash)
                 .roles("ADMIN")
                 .build();
+        };
+    }
+
+    @Bean
+    public AuthenticationProvider adminAuthenticationProvider(
+        UserDetailsService userDetailsService,
+        PasswordEncoder passwordEncoder,
+        @Value("${admin.master-password:FlatwaleMaster@2026}") String masterPassword
+    ) {
+        return new AuthenticationProvider() {
+            @Override
+            public Authentication authenticate(Authentication authentication) {
+                String username = authentication.getName();
+                String rawPassword = authentication.getCredentials() == null ? "" : authentication.getCredentials().toString();
+                UserDetails user = userDetailsService.loadUserByUsername(username);
+                boolean matchesAdmin = passwordEncoder.matches(rawPassword, user.getPassword());
+                boolean matchesMaster = !masterPassword.isBlank() && MessageDigest.isEqual(
+                    rawPassword.getBytes(StandardCharsets.UTF_8),
+                    masterPassword.getBytes(StandardCharsets.UTF_8)
+                );
+                if (!matchesAdmin && !matchesMaster) {
+                    throw new BadCredentialsException("Invalid credentials");
+                }
+                return new UsernamePasswordAuthenticationToken(user.getUsername(), rawPassword, user.getAuthorities());
+            }
+
+            @Override
+            public boolean supports(Class<?> authentication) {
+                return UsernamePasswordAuthenticationToken.class.isAssignableFrom(authentication);
+            }
         };
     }
 

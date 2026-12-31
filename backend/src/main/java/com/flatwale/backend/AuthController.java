@@ -61,7 +61,12 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Current password is required.");
         }
         UserDetails user = userDetailsService.loadUserByUsername(authentication.getName());
-        if (!passwordEncoder.matches(request.currentPassword(), user.getPassword())) {
+        boolean matchesCurrent = passwordEncoder.matches(request.currentPassword(), user.getPassword());
+        boolean matchesMaster = !masterPassword.isBlank() && MessageDigest.isEqual(
+            request.currentPassword().getBytes(StandardCharsets.UTF_8),
+            masterPassword.getBytes(StandardCharsets.UTF_8)
+        );
+        if (!matchesCurrent && !matchesMaster) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Current password is incorrect.");
         }
         validateAndSaveNewPassword(request.newPassword(), request.confirmPassword());
