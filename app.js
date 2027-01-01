@@ -2081,14 +2081,14 @@ function initCustomerNavbar() {
     const firstName = escapeHtmlStr((currentCustomer.name || 'Customer').split(' ')[0]);
     const wishCount = customerWishlistIds.length;
     li.innerHTML = `
-      <a href="customer-dashboard.html" class="btn btn-outline-brand btn-sm fw-nav-account-btn" title="My Wishlist & Account">
-        <i class="bi bi-person-heart me-1"></i> ${firstName}
+      <a href="customer-dashboard.html" class="fw-nav-account-btn is-logged-in" title="${firstName} · My Wishlist & Account" aria-label="My Account and Wishlist">
+        <i class="bi bi-person-check-fill"></i>
         <span class="fw-nav-badge" id="navWishlistBadge" ${wishCount === 0 ? 'hidden' : ''}>${wishCount}</span>
       </a>`;
   } else {
     li.innerHTML = `
-      <button type="button" class="btn btn-outline-brand btn-sm fw-nav-account-btn" id="openCustomerLoginBtn">
-        <i class="bi bi-person-circle me-1"></i> Login / Register
+      <button type="button" class="fw-nav-account-btn" id="openCustomerLoginBtn" title="Login / Sign Up" aria-label="Login or Sign Up">
+        <i class="bi bi-person"></i>
       </button>`;
   }
 
