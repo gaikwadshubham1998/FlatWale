@@ -1845,8 +1845,10 @@ document.getElementById('exportCustomersExcelBtn')?.addEventListener('click', ex
 document.getElementById('closeCustomerDetailModal')?.addEventListener('click', () => {
   document.getElementById('customerDetailModal').hidden = true;
 });
-document.getElementById('customerDetailBackdrop')?.addEventListener('click', () => {
-  document.getElementById('customerDetailModal').hidden = true;
+document.getElementById('customerDetailModal')?.addEventListener('click', e => {
+  if (e.target.id === 'customerDetailModal') {
+    document.getElementById('customerDetailModal').hidden = true;
+  }
 });
 document.getElementById('adminCustomersList')?.addEventListener('click', e => {
   const viewBtn = e.target.closest('.view-cust-btn');

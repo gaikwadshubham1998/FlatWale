@@ -1232,18 +1232,19 @@
         </section>
 
         <!-- CUSTOMER DETAIL MODAL -->
-        <div class="admin-modal" id="customerDetailModal" hidden>
-          <div class="admin-modal-backdrop" id="customerDetailBackdrop"></div>
-          <div class="admin-modal-dialog" style="width:min(880px,96vw);max-height:90vh;overflow-y:auto;" role="dialog" aria-modal="true" aria-label="Customer Details">
-            <div class="admin-modal-head">
-              <div>
-                <span class="small text-muted text-uppercase fw-bold">Customer Profile</span>
-                <h3 class="m-0" id="custModalTitle">Customer Details</h3>
+        <div class="admin-modal-backdrop" id="customerDetailModal" hidden>
+          <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-label="Customer Details">
+            <div class="admin-form admin-modal-form">
+              <div class="admin-form-heading">
+                <div>
+                  <span>Customer Profile &amp; Wishlist</span>
+                  <h2 id="custModalTitle">Customer Details</h2>
+                </div>
+                <button type="button" class="admin-modal-close" id="closeCustomerDetailModal" aria-label="Close">&times;</button>
               </div>
-              <button type="button" class="admin-modal-close" id="closeCustomerDetailModal" aria-label="Close">&times;</button>
-            </div>
-            <div class="p-3 p-md-4" id="custModalBody">
-              <div class="text-center py-4 text-muted">Loading...</div>
+              <div class="admin-modal-body" id="custModalBody">
+                <div class="text-center py-4 text-muted">Loading...</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1321,7 +1322,7 @@
     </div><!-- /.admin-main-area -->
   </div><!-- /.admin-app -->
 
-  <script src="admin.js?v=23"></script>
+  <script src="admin.js?v=24"></script>
 </body>
 
 </html>
