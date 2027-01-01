@@ -33,6 +33,10 @@
           title="View customer enquiries, site visits & pre-bookings"><i
             class="bi bi-person-lines-fill"></i><span>Leads</span><em class="tab-badge" id="newLeadsBadge"
             hidden>0</em></button>
+        <button type="button" class="admin-tab" data-tab="customers"
+          title="Manage registered customers, wishlists, suggestions & Excel export"><i
+            class="bi bi-people-fill"></i><span>Customers</span><em class="tab-badge" id="customersCountBadge"
+            hidden>0</em></button>
         <button type="button" class="admin-tab" data-tab="hero" title="Edit homepage hero text, video & slides"><i
             class="bi bi-house-heart"></i><span>Hero &amp; Home</span></button>
         <button type="button" class="admin-tab" data-tab="about" title="Edit About Us page story, image & stats"><i
@@ -1164,6 +1168,85 @@
             </div>
           </div>
         </section>
+
+        <!-- TAB: CUSTOMERS -->
+        <section class="admin-panel-view" data-panel="customers" hidden>
+          <div class="admin-list-panel">
+            <div class="admin-list-heading">
+              <div>
+                <span>Customer Management</span>
+                <h2>Registered Customers <span class="admin-tip"
+                    data-tooltip="Search customers by name, mobile or email, view their wishlist & activity, suggest properties, or export Excel backups."><i
+                      class="bi bi-info"></i></span></h2>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-outline-brand" id="refreshCustomersBtn"><i
+                    class="bi bi-arrow-clockwise"></i> Refresh</button>
+                <button type="button" class="btn btn-accent" id="exportCustomersExcelBtn"><i
+                    class="bi bi-file-earmark-excel"></i> Export Excel (.xlsx)</button>
+              </div>
+            </div>
+
+            <div class="admin-filter-bar">
+              <label style="flex:2;min-width:220px;"><span><i class="bi bi-search me-1"></i>Search</span>
+                <input id="custSearchInput" type="search" placeholder="Search by name, mobile or email...">
+              </label>
+              <label><span>Status</span>
+                <select id="custStatusFilter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="ACTIVE">Active</option>
+                  <option value="BLOCKED">Blocked</option>
+                </select>
+              </label>
+              <label><span>Per Page</span>
+                <select id="custPageSize">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="50">50</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="table-responsive mt-3">
+              <table class="table align-middle" id="adminCustomersTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Registered</th>
+                    <th>Wishlist</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCustomersList">
+                  <tr><td colspan="8" class="text-center text-muted py-4">Loading customers...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3" id="custPagination"></div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER DETAIL MODAL -->
+        <div class="admin-modal" id="customerDetailModal" hidden>
+          <div class="admin-modal-backdrop" id="customerDetailBackdrop"></div>
+          <div class="admin-modal-dialog" style="width:min(880px,96vw);max-height:90vh;overflow-y:auto;" role="dialog" aria-modal="true" aria-label="Customer Details">
+            <div class="admin-modal-head">
+              <div>
+                <span class="small text-muted text-uppercase fw-bold">Customer Profile</span>
+                <h3 class="m-0" id="custModalTitle">Customer Details</h3>
+              </div>
+              <button type="button" class="admin-modal-close" id="closeCustomerDetailModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="p-3 p-md-4" id="custModalBody">
+              <div class="text-center py-4 text-muted">Loading...</div>
+            </div>
+          </div>
+        </div>
 
         <!-- TAB 9: ACCOUNT SECURITY -->
         <section class="admin-panel-view" data-panel="security" hidden>

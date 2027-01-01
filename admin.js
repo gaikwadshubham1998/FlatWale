@@ -1546,12 +1546,322 @@ document.querySelectorAll('.js-logout-admin').forEach(btn => {
   });
 });
 
+// ========================
+// 8. CUSTOMER MANAGEMENT, WISHLISTS, SUGGESTIONS & EXCEL EXPORT
+// ========================
+let custPage = 0;
+let custSearchTimer = null;
+
+function escHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+async function loadCustomers(page = custPage) {
+  custPage = Math.max(0, page);
+  const tbody = document.getElementById('adminCustomersList');
+  if (!tbody) return;
+  const q = (document.getElementById('custSearchInput')?.value || '').trim();
+  const status = document.getElementById('custStatusFilter')?.value || 'ALL';
+  const size = Number(document.getElementById('custPageSize')?.value || 20);
+
+  try {
+    const params = new URLSearchParams({ page: String(custPage), size: String(size), status });
+    if (q) params.set('q', q);
+    const data = await apiRequest(`/api/admin/customers?${params.toString()}`);
+    const items = data.items || [];
+    const badge = document.getElementById('customersCountBadge');
+    if (badge) {
+      badge.textContent = data.totalElements ?? items.length;
+      badge.hidden = (data.totalElements ?? items.length) === 0;
+    }
+
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No registered customers match your search.</td></tr>';
+    } else {
+      tbody.innerHTML = items.map(c => `
+        <tr>
+          <td>#${c.id}</td>
+          <td><strong>${escHtml(c.name)}</strong></td>
+          <td>${escHtml(c.mobile)}</td>
+          <td>${escHtml(c.email)}</td>
+          <td>${c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}</td>
+          <td><span class="badge bg-light text-dark border">${c.wishlistCount || 0} saved</span></td>
+          <td><span class="badge ${c.status === 'ACTIVE' ? 'bg-success' : 'bg-secondary'}">${escHtml(c.status)}</span></td>
+          <td class="text-end">
+            <div class="d-inline-flex gap-1">
+              <button type="button" class="btn btn-sm btn-outline-primary view-cust-btn" data-id="${c.id}" title="View & Manage"><i class="bi bi-eye"></i> View</button>
+              <button type="button" class="btn btn-sm btn-outline-danger delete-cust-btn" data-id="${c.id}" data-name="${escHtml(c.name)}" title="Delete Customer"><i class="bi bi-trash"></i></button>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    const pagEl = document.getElementById('custPagination');
+    if (pagEl) {
+      const totalPages = Math.max(1, data.totalPages || 1);
+      pagEl.innerHTML = `
+        <span class="small text-muted">Showing ${items.length} of ${data.totalElements || 0} customers (Page ${custPage + 1} of ${totalPages})</span>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-sm btn-outline-brand" id="custPrevBtn" ${custPage <= 0 ? 'disabled' : ''}>Previous</button>
+          <button type="button" class="btn btn-sm btn-outline-brand" id="custNextBtn" ${custPage + 1 >= totalPages ? 'disabled' : ''}>Next</button>
+        </div>`;
+      const prev = document.getElementById('custPrevBtn');
+      const next = document.getElementById('custNextBtn');
+      if (prev) prev.onclick = () => loadCustomers(custPage - 1);
+      if (next) next.onclick = () => loadCustomers(custPage + 1);
+    }
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-4">${escHtml(err.message)}</td></tr>`;
+  }
+}
+
+async function openCustomerDetail(id) {
+  const modal = document.getElementById('customerDetailModal');
+  const body = document.getElementById('custModalBody');
+  const title = document.getElementById('custModalTitle');
+  if (!modal || !body) return;
+  modal.hidden = false;
+  body.innerHTML = '<div class="text-center py-4 text-muted">Loading customer details...</div>';
+
+  try {
+    const data = await apiRequest(`/api/admin/customers/${id}`);
+    const c = data.customer;
+    const wishlist = data.wishlist || [];
+    const activity = data.wishlistActivity || [];
+    const suggestions = data.suggestions || [];
+    const inquiries = data.inquiries || [];
+    title.textContent = `${c.name} (#${c.id})`;
+
+    const propOptions = (typeof allProperties !== 'undefined' && Array.isArray(allProperties) ? allProperties : [])
+      .map(p => `<option value="${p.id}">${escHtml(p.title)} (${escHtml(p.location)} · ${escHtml(p.price)})</option>`)
+      .join('');
+
+    body.innerHTML = `
+      <form id="adminEditCustomerForm" class="row g-3 pb-3 mb-3 border-bottom">
+        <div class="col-md-4">
+          <label class="form-label small fw-bold">Full Name</label>
+          <input type="text" class="form-control" name="name" value="${escHtml(c.name)}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-bold">Mobile</label>
+          <input type="text" class="form-control" name="mobile" value="${escHtml(c.mobile)}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-bold">Email</label>
+          <input type="email" class="form-control" name="email" value="${escHtml(c.email)}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-bold">Status</label>
+          <select class="form-select" name="status">
+            <option value="ACTIVE" ${c.status === 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
+            <option value="BLOCKED" ${c.status === 'BLOCKED' ? 'selected' : ''}>BLOCKED</option>
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label small fw-bold">Admin Notes</label>
+          <input type="text" class="form-control" name="notes" value="${escHtml(c.notes || '')}" placeholder="Budget, preferences, follow-up notes...">
+        </div>
+        <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="small text-muted">Registered: ${c.createdAt ? new Date(c.createdAt).toLocaleString('en-IN') : '—'}</span>
+          <button type="submit" class="btn btn-accent btn-sm"><i class="bi bi-check2-circle me-1"></i> Save Customer Changes</button>
+        </div>
+      </form>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h6 class="fw-bold mb-2"><i class="bi bi-heart-fill text-danger me-1"></i> Shortlisted Properties (${wishlist.length})</h6>
+          ${wishlist.length ? `<ul class="list-group list-group-flush border rounded">${wishlist.map(w => `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>${escHtml(w.property?.title || 'Property')}</strong>
+                <div class="small text-muted">${escHtml(w.property?.location || '')} · ${escHtml(w.property?.price || '')} · ${escHtml(w.property?.bhk || '')}</div>
+              </div>
+              <a href="property.html?id=${w.property?.id}" target="_blank" class="btn btn-sm btn-outline-secondary">Open</a>
+            </li>`).join('')}</ul>` : '<p class="text-muted small">No properties currently in wishlist.</p>'}
+
+          <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-clock-history me-1"></i> Wishlist Activity Log (${activity.length})</h6>
+          ${activity.length ? `<ul class="list-group list-group-flush border rounded" style="max-height:200px;overflow-y:auto;">${activity.map(a => `
+            <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+              <span class="small"><strong>${escHtml(a.propertyTitle)}</strong></span>
+              <span class="small">
+                <span class="badge ${a.action === 'ADDED' ? 'bg-success' : 'bg-warning text-dark'}">${escHtml(a.action)}</span>
+                <span class="text-muted ms-1">${a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-IN') : ''}</span>
+              </span>
+            </li>`).join('')}</ul>` : '<p class="text-muted small">No wishlist activity recorded yet.</p>'}
+        </div>
+
+        <div class="col-lg-6">
+          <h6 class="fw-bold mb-2"><i class="bi bi-stars text-warning me-1"></i> Suggest Property to Customer</h6>
+          <form id="adminSuggestPropertyForm" class="p-3 bg-light rounded border mb-3">
+            <div class="mb-2">
+              <select class="form-select form-select-sm" name="propertyId" required>
+                <option value="">Select a property to recommend...</option>
+                ${propOptions}
+              </select>
+            </div>
+            <div class="mb-2">
+              <input type="text" class="form-control form-control-sm" name="note" placeholder="Optional note (e.g., Matches your 3 BHK Baner budget)">
+            </div>
+            <button type="submit" class="btn btn-accent btn-sm w-100"><i class="bi bi-send me-1"></i> Send Recommendation</button>
+          </form>
+
+          <h6 class="fw-bold mb-2">Recommended Properties (${suggestions.length})</h6>
+          ${suggestions.length ? `<ul class="list-group list-group-flush border rounded">${suggestions.map(s => `
+            <li class="list-group-item d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <strong>${escHtml(s.property?.title || 'Property')}</strong>
+                <div class="small text-muted">Suggested by <strong>${escHtml(s.suggestedByAdmin)}</strong> · ${s.createdAt ? new Date(s.createdAt).toLocaleDateString('en-IN') : ''}</div>
+                ${s.note ? `<div class="small fst-italic text-dark mt-1">"${escHtml(s.note)}"</div>` : ''}
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-danger remove-suggestion-btn" data-cust="${c.id}" data-prop="${s.property?.id}" title="Remove suggestion">&times;</button>
+            </li>`).join('')}</ul>` : '<p class="text-muted small">No properties suggested yet.</p>'}
+
+          <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-calendar-check me-1"></i> Visit &amp; Inquiry History (${inquiries.length})</h6>
+          ${inquiries.length ? `<ul class="list-group list-group-flush border rounded">${inquiries.map(inq => `
+            <li class="list-group-item py-2">
+              <div class="d-flex justify-content-between">
+                <strong class="small">${escHtml(inq.propertyTitle || inq.interest)}</strong>
+                <span class="badge bg-secondary">${escHtml(inq.status)}</span>
+              </div>
+              <div class="small text-muted">${inq.preferredDate ? `Visit: ${escHtml(inq.preferredDate)} · ` : ''}${inq.createdAt ? new Date(inq.createdAt).toLocaleDateString('en-IN') : ''}</div>
+            </li>`).join('')}</ul>` : '<p class="text-muted small">No inquiries linked to this customer.</p>'}
+        </div>
+      </div>`;
+
+    document.getElementById('adminEditCustomerForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        await apiRequest(`/api/admin/customers/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: fd.get('name'),
+            mobile: fd.get('mobile'),
+            email: fd.get('email'),
+            status: fd.get('status'),
+            notes: fd.get('notes')
+          })
+        });
+        setStatus('Customer details updated successfully.', 'success');
+        await loadCustomers();
+        await openCustomerDetail(id);
+      } catch (err) {
+        setStatus(err.message, 'error');
+      }
+    });
+
+    document.getElementById('adminSuggestPropertyForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        await apiRequest(`/api/admin/customers/${id}/suggestions`, {
+          method: 'POST',
+          body: JSON.stringify({
+            propertyId: Number(fd.get('propertyId')),
+            note: fd.get('note')
+          })
+        });
+        setStatus('Property recommendation sent to customer!', 'success');
+        await loadCustomers();
+        await openCustomerDetail(id);
+      } catch (err) {
+        setStatus(err.message, 'error');
+      }
+    });
+
+    body.querySelectorAll('.remove-suggestion-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await apiRequest(`/api/admin/customers/${btn.dataset.cust}/suggestions/${btn.dataset.prop}`, { method: 'DELETE' });
+          setStatus('Recommendation removed.', 'success');
+          await loadCustomers();
+          await openCustomerDetail(id);
+        } catch (err) {
+          setStatus(err.message, 'error');
+        }
+      });
+    });
+  } catch (err) {
+    body.innerHTML = `<div class="alert alert-danger">${escHtml(err.message)}</div>`;
+  }
+}
+
+async function deleteCustomerWithConfirm(id, name) {
+  if (!confirm(`Are you sure you want to permanently delete customer "${name}" (#${id})? Their wishlist, activity log, and recommendations will also be removed.`)) {
+    return;
+  }
+  try {
+    setStatus(`Deleting customer ${name}...`);
+    await apiRequest(`/api/admin/customers/${id}`, { method: 'DELETE' });
+    setStatus(`Customer "${name}" deleted successfully.`, 'success');
+    await loadCustomers();
+  } catch (err) {
+    setStatus(err.message, 'error');
+  }
+}
+
+async function exportCustomersExcel() {
+  const btn = document.getElementById('exportCustomersExcelBtn');
+  if (btn) btn.disabled = true;
+  try {
+    setStatus('Generating Excel backup...');
+    const res = await fetch(`${API_BASE}/api/admin/customers/export`, {
+      headers: { Authorization: authorization }
+    });
+    if (!res.ok) throw new Error('Failed to export Excel backup.');
+    const blob = await res.blob();
+    const disp = res.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="([^"]+)"/);
+    const filename = match ? match[1] : `flatwale-customers-backup-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setStatus(`Excel backup downloaded (${filename}).`, 'success');
+  } catch (err) {
+    setStatus(err.message, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+const custSearchEl = document.getElementById('custSearchInput');
+if (custSearchEl) {
+  custSearchEl.addEventListener('input', () => {
+    clearTimeout(custSearchTimer);
+    custSearchTimer = setTimeout(() => loadCustomers(0), 250);
+  });
+}
+document.getElementById('custStatusFilter')?.addEventListener('change', () => loadCustomers(0));
+document.getElementById('custPageSize')?.addEventListener('change', () => loadCustomers(0));
+document.getElementById('refreshCustomersBtn')?.addEventListener('click', () => loadCustomers(custPage));
+document.getElementById('exportCustomersExcelBtn')?.addEventListener('click', exportCustomersExcel);
+document.getElementById('closeCustomerDetailModal')?.addEventListener('click', () => {
+  document.getElementById('customerDetailModal').hidden = true;
+});
+document.getElementById('customerDetailBackdrop')?.addEventListener('click', () => {
+  document.getElementById('customerDetailModal').hidden = true;
+});
+document.getElementById('adminCustomersList')?.addEventListener('click', e => {
+  const viewBtn = e.target.closest('.view-cust-btn');
+  if (viewBtn) return openCustomerDetail(viewBtn.dataset.id);
+  const delBtn = e.target.closest('.delete-cust-btn');
+  if (delBtn) return deleteCustomerWithConfirm(delBtn.dataset.id, delBtn.dataset.name);
+});
+
 // Initial load
 (async () => {
   setStatus('Syncing with backend...');
   await Promise.allSettled([
     loadProperties(),
     loadLeads(),
+    loadCustomers(),
     loadSettings(),
     loadHeroSlides(),
     loadArticles(),

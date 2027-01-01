@@ -238,9 +238,88 @@ function whatsappUrl(message) {
   return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
 }
 
-// --- Shortlist & Compare State ---
-const SHORTLIST_KEY = 'flatwale-shortlist';
+// --- Customer Session, Wishlist & Compare State ---
+const CUSTOMER_TOKEN_KEY = 'flatwale-customer-token';
 const COMPARE_KEY = 'flatwale-compare';
+
+let currentCustomer = null;
+let customerWishlistIds = [];
+
+function getCustomerToken() {
+  try { return sessionStorage.getItem(CUSTOMER_TOKEN_KEY) || localStorage.getItem(CUSTOMER_TOKEN_KEY) || ''; } catch { return ''; }
+}
+function setCustomerToken(token) {
+  try {
+    if (token) {
+      sessionStorage.setItem(CUSTOMER_TOKEN_KEY, token);
+      localStorage.setItem(CUSTOMER_TOKEN_KEY, token);
+    } else {
+      sessionStorage.removeItem(CUSTOMER_TOKEN_KEY);
+      localStorage.removeItem(CUSTOMER_TOKEN_KEY);
+    }
+  } catch {}
+}
+
+async function customerApiFetch(path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  const token = getCustomerToken();
+  if (token) headers['X-Customer-Token'] = token;
+  if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  const res = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    credentials: 'include',
+    headers
+  });
+  return res;
+}
+
+async function loadCustomerSession() {
+  try {
+    const res = await customerApiFetch('/api/customer/me');
+    if (res.ok) {
+      const data = await res.json();
+      currentCustomer = data.customer || null;
+      customerWishlistIds = Array.isArray(data.wishlistIds) ? data.wishlistIds.map(Number) : [];
+      return currentCustomer;
+    }
+  } catch {}
+  currentCustomer = null;
+  customerWishlistIds = [];
+  return null;
+}
+
+function isWishlisted(id) {
+  return customerWishlistIds.includes(Number(id));
+}
+
+function syncWishlistButtons() {
+  document.querySelectorAll('[data-shortlist]').forEach(btn => {
+    const pid = Number(btn.getAttribute('data-shortlist'));
+    const active = isWishlisted(pid);
+    btn.classList.toggle('is-active', active);
+    btn.innerHTML = `<i class="bi ${active ? 'bi-heart-fill' : 'bi-heart'}"></i>`;
+  });
+  const badge = document.getElementById('navWishlistBadge');
+  if (badge) {
+    badge.textContent = customerWishlistIds.length;
+    badge.hidden = customerWishlistIds.length === 0;
+  }
+}
+
+function showCustomerToast(msg, isError = false) {
+  let toast = document.getElementById('fwCustomerToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'fwCustomerToast';
+    toast.className = 'fw-customer-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.toggle('is-error', isError);
+  toast.classList.add('is-visible');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+}
 
 function getSavedIds(key) {
   try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
@@ -249,16 +328,45 @@ function setSavedIds(key, ids) {
   localStorage.setItem(key, JSON.stringify(ids));
 }
 
-function toggleShortlist(id) {
-  const ids = getSavedIds(SHORTLIST_KEY);
-  const idx = ids.indexOf(id);
-  if (idx >= 0) ids.splice(idx, 1); else ids.push(id);
-  setSavedIds(SHORTLIST_KEY, ids);
-  document.querySelectorAll(`[data-shortlist="${id}"]`).forEach(btn => {
-    const active = ids.includes(id);
-    btn.classList.toggle('is-active', active);
-    btn.innerHTML = `<i class="bi ${active ? 'bi-heart-fill' : 'bi-heart'}"></i>`;
-  });
+async function toggleShortlist(id) {
+  const propId = Number(id);
+  if (!currentCustomer) {
+    openCustomerAuthModal({
+      reason: 'Please log in or register to save properties to your wishlist.',
+      onSuccess: () => toggleShortlist(propId)
+    });
+    return;
+  }
+  const active = isWishlisted(propId);
+  try {
+    const res = await customerApiFetch(`/api/customer/wishlist/${propId}`, {
+      method: active ? 'DELETE' : 'POST'
+    });
+    if (res.status === 401) {
+      currentCustomer = null;
+      customerWishlistIds = [];
+      initCustomerNavbar();
+      openCustomerAuthModal({
+        reason: 'Your session expired. Please log in again.',
+        onSuccess: () => toggleShortlist(propId)
+      });
+      return;
+    }
+    if (!res.ok) throw new Error('Wishlist update failed');
+    if (active) {
+      customerWishlistIds = customerWishlistIds.filter(x => x !== propId);
+      showCustomerToast('Removed from your wishlist.');
+    } else {
+      if (!customerWishlistIds.includes(propId)) customerWishlistIds.push(propId);
+      showCustomerToast('Added to your wishlist!');
+    }
+    syncWishlistButtons();
+    if (document.body.dataset.page === 'customer-dashboard') {
+      initCustomerDashboard();
+    }
+  } catch {
+    showCustomerToast('Could not update wishlist. Please try again.', true);
+  }
 }
 
 function toggleCompare(id) {
@@ -386,7 +494,7 @@ function listingBadgeLabel(type) {
 }
 
 function propertyCard(p) {
-  const shortlisted = getSavedIds(SHORTLIST_KEY).includes(p.id);
+  const shortlisted = isWishlisted(p.id);
   const compared = getSavedIds(COMPARE_KEY).includes(p.id);
   const topUsps = (p.usps || []).slice(0, 2);
   const hasVideo = Boolean(extractYoutubeId(p.videoUrl));
@@ -1178,7 +1286,7 @@ function initPropertyDetail() {
   const gallery = p.gallery || [p.image];
   const videos = (p.videoUrls && p.videoUrls.length) ? p.videoUrls : [p.videoUrl || DEFAULT_PROPERTY_VIDEO];
   const firstVideoThumb = youtubeThumbUrl(videos[0]) || gallery[0];
-  const shortlisted = getSavedIds(SHORTLIST_KEY).includes(p.id);
+  const shortlisted = isWishlisted(p.id);
 
   const lType = p.listingType || 'Sell';
   const isSale = lType === 'Sell' || lType === 'Commercial';
@@ -1375,21 +1483,39 @@ function initPropertyDetail() {
     });
   }
 
-  // Lead form -> Backend POST /api/inquiries
-  document.getElementById('propertyLeadForm').addEventListener('submit', async e => {
+  // Lead form -> Backend POST /api/inquiries (requires customer login)
+  const leadForm = document.getElementById('propertyLeadForm');
+  const prefillPropertyLeadForm = () => {
+    if (!currentCustomer || !leadForm) return;
+    if (leadForm.name && !leadForm.name.value) leadForm.name.value = currentCustomer.name || '';
+    if (leadForm.phone && !leadForm.phone.value) leadForm.phone.value = currentCustomer.mobile || '';
+    if (leadForm.email && !leadForm.email.value) leadForm.email.value = currentCustomer.email || '';
+  };
+  prefillPropertyLeadForm();
+
+  leadForm.addEventListener('submit', async e => {
     e.preventDefault();
+    if (!currentCustomer) {
+      openCustomerAuthModal({
+        reason: 'Please log in or register before booking a property site visit.',
+        onSuccess: () => {
+          prefillPropertyLeadForm();
+          leadForm.requestSubmit();
+        }
+      });
+      return;
+    }
     const form = e.target;
     const statusEl = document.getElementById('propertyLeadStatus');
     const fd = new FormData(form);
     statusEl.textContent = 'Submitting your request...';
     try {
-      const res = await fetch(`${API_BASE}/api/inquiries`, {
+      const res = await customerApiFetch('/api/inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: fd.get('name'),
-          phone: fd.get('phone'),
-          email: fd.get('email'),
+          name: fd.get('name') || currentCustomer.name,
+          phone: fd.get('phone') || currentCustomer.mobile,
+          email: fd.get('email') || currentCustomer.email,
           interest: 'Book Site Visit',
           propertyId: p.id,
           propertyTitle: p.title,
@@ -1401,6 +1527,7 @@ function initPropertyDetail() {
       statusEl.textContent = 'Site visit requested! Our advisor will call you shortly.';
       statusEl.style.color = '#027a48';
       form.reset();
+      prefillPropertyLeadForm();
     } catch {
       statusEl.textContent = 'Opening WhatsApp to complete your request...';
       window.open(whatsappUrl(message), '_blank', 'noopener');
@@ -1581,6 +1708,13 @@ function initSharedFooter() {
 }
 
 function openPreBookingModal(propertyId) {
+  if (!currentCustomer) {
+    openCustomerAuthModal({
+      reason: 'Please log in or register to reserve a priority pre-booking.',
+      onSuccess: () => openPreBookingModal(propertyId)
+    });
+    return;
+  }
   const p = properties.find(item => item.id === Number(propertyId));
   if (!p) return;
   let modal = document.getElementById('preBookModal');
@@ -1601,9 +1735,9 @@ function openPreBookingModal(propertyId) {
         <button type="button" class="fw-modal-close" aria-label="Close">&times;</button>
       </div>
       <form id="preBookForm" class="lead-mini-form">
-        <input type="text" name="name" placeholder="Full Name" required>
-        <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" required>
-        <input type="email" name="email" placeholder="Email Address (optional)">
+        <input type="text" name="name" placeholder="Full Name" value="${currentCustomer ? (currentCustomer.name || '').replace(/"/g, '&quot;') : ''}" required>
+        <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" value="${currentCustomer ? (currentCustomer.mobile || '').replace(/"/g, '&quot;') : ''}" required>
+        <input type="email" name="email" placeholder="Email Address (optional)" value="${currentCustomer ? (currentCustomer.email || '').replace(/"/g, '&quot;') : ''}">
         <textarea name="message" rows="2" placeholder="Preferred configuration or floor (e.g., 3 BHK Higher Floor)"></textarea>
         <button type="submit" class="btn btn-accent w-100"><i class="bi bi-check2-circle me-2"></i>Reserve Priority Pre-Booking</button>
         <div id="preBookStatus" class="form-status" role="status"></div>
@@ -1620,9 +1754,8 @@ function openPreBookingModal(propertyId) {
     const fd = new FormData(form);
     statusEl.textContent = 'Submitting priority pre-booking...';
     try {
-      const res = await fetch(`${API_BASE}/api/inquiries`, {
+      const res = await customerApiFetch('/api/inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: fd.get('name'),
           phone: fd.get('phone'),
@@ -1922,20 +2055,393 @@ function initLeadPopup() {
   }
 }
 
+function escapeHtmlStr(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function initCustomerNavbar() {
+  const navList = document.querySelector('#navbarNav .navbar-nav');
+  if (!navList) return;
+  let existing = document.getElementById('navCustomerItem');
+  if (existing) existing.remove();
+
+  const li = document.createElement('li');
+  li.id = 'navCustomerItem';
+  li.className = 'nav-item ms-lg-2 d-flex align-items-center gap-2';
+
+  if (currentCustomer) {
+    const firstName = escapeHtmlStr((currentCustomer.name || 'Customer').split(' ')[0]);
+    const wishCount = customerWishlistIds.length;
+    li.innerHTML = `
+      <a href="customer-dashboard.html" class="btn btn-outline-brand btn-sm fw-nav-account-btn" title="My Wishlist & Account">
+        <i class="bi bi-person-heart me-1"></i> ${firstName}
+        <span class="fw-nav-badge" id="navWishlistBadge" ${wishCount === 0 ? 'hidden' : ''}>${wishCount}</span>
+      </a>`;
+  } else {
+    li.innerHTML = `
+      <button type="button" class="btn btn-outline-brand btn-sm fw-nav-account-btn" id="openCustomerLoginBtn">
+        <i class="bi bi-person-circle me-1"></i> Login / Register
+      </button>`;
+  }
+
+  navList.appendChild(li);
+  const loginBtn = document.getElementById('openCustomerLoginBtn');
+  if (loginBtn) {
+    loginBtn.addEventListener('click', () => openCustomerAuthModal());
+  }
+}
+
+function openCustomerAuthModal({ reason = '', defaultTab = 'login', onSuccess = null } = {}) {
+  let modal = document.getElementById('customerAuthModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'customerAuthModal';
+    modal.className = 'fw-modal-backdrop';
+    document.body.appendChild(modal);
+  }
+
+  modal.innerHTML = `
+    <div class="fw-modal-dialog lead-popup-dialog" role="dialog" aria-modal="true" aria-label="Customer Login & Registration">
+      <button type="button" class="fw-modal-close lead-popup-close" aria-label="Close">&times;</button>
+      <div class="lead-popup-brand">
+        <img src="flatwale-navbar-logo.png" alt="FLATWALE">
+        <span>Customer Account</span>
+      </div>
+      <h3 id="authModalTitle">Welcome to FLATWALE</h3>
+      <p class="lead-popup-sub" id="authModalReason">${escapeHtmlStr(reason || 'Sign in or create an account to save your wishlist and book private site visits.')}</p>
+
+      <div class="fw-auth-tabs" role="tablist">
+        <button type="button" class="fw-auth-tab ${defaultTab === 'login' ? 'is-active' : ''}" data-auth-tab="login">Login</button>
+        <button type="button" class="fw-auth-tab ${defaultTab === 'register' ? 'is-active' : ''}" data-auth-tab="register">Register</button>
+      </div>
+
+      <form id="customerAuthForm" class="lead-mini-form">
+        <div id="authNameGroup" ${defaultTab === 'login' ? 'hidden' : ''}>
+          <input type="text" name="name" id="authNameInput" placeholder="Full Name" ${defaultTab === 'register' ? 'required' : ''}>
+        </div>
+        <input type="tel" name="mobile" id="authMobileInput" placeholder="Mobile Number (e.g. 9876543210)" required>
+        <input type="email" name="email" id="authEmailInput" placeholder="Email Address" required>
+        <button type="submit" class="btn btn-accent w-100" id="authSubmitBtn">
+          <i class="bi bi-box-arrow-in-right me-2"></i><span id="authSubmitLabel">${defaultTab === 'login' ? 'Login to Account' : 'Create Account'}</span>
+        </button>
+        <div id="customerAuthStatus" class="form-status" role="status"></div>
+      </form>
+      <div class="lead-popup-footer">
+        <small><i class="bi bi-shield-check me-1"></i> Secure session · Email OTP verification ready</small>
+      </div>
+    </div>`;
+
+  let activeMode = defaultTab;
+  const nameGroup = document.getElementById('authNameGroup');
+  const nameInput = document.getElementById('authNameInput');
+  const submitLabel = document.getElementById('authSubmitLabel');
+  const statusEl = document.getElementById('customerAuthStatus');
+
+  modal.querySelectorAll('[data-auth-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeMode = tab.dataset.authTab;
+      modal.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('is-active', t === tab));
+      const isRegister = activeMode === 'register';
+      nameGroup.hidden = !isRegister;
+      nameInput.required = isRegister;
+      submitLabel.textContent = isRegister ? 'Create Account' : 'Login to Account';
+      statusEl.textContent = '';
+    });
+  });
+
+  const closeModal = () => { modal.hidden = true; };
+  modal.querySelector('.fw-modal-close').onclick = closeModal;
+  modal.onclick = e => { if (e.target === modal) closeModal(); };
+  modal.hidden = false;
+
+  document.getElementById('customerAuthForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('authSubmitBtn');
+    const fd = new FormData(e.target);
+    const payload = {
+      name: (fd.get('name') || '').toString().trim(),
+      mobile: (fd.get('mobile') || '').toString().trim(),
+      email: (fd.get('email') || '').toString().trim()
+    };
+    submitBtn.disabled = true;
+    statusEl.textContent = activeMode === 'register' ? 'Creating your account...' : 'Signing in...';
+    statusEl.style.color = 'var(--muted)';
+
+    try {
+      const endpoint = activeMode === 'register' ? '/api/customer/auth/register' : '/api/customer/auth/login';
+      const res = await customerApiFetch(endpoint, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.message || data.error || 'Authentication failed.');
+      }
+      if (data.token) setCustomerToken(data.token);
+      await loadCustomerSession();
+      initCustomerNavbar();
+      syncWishlistButtons();
+      closeModal();
+      showCustomerToast(`Welcome, ${currentCustomer?.name || 'Customer'}!`);
+      if (document.body.dataset.page === 'customer-dashboard') {
+        initCustomerDashboard();
+      }
+      if (typeof onSuccess === 'function') {
+        onSuccess(currentCustomer);
+      }
+    } catch (err) {
+      statusEl.textContent = err.message || 'Please check your details and try again.';
+      statusEl.style.color = '#b42318';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
+async function logoutCustomer() {
+  try {
+    await customerApiFetch('/api/customer/auth/logout', { method: 'POST' });
+  } catch {}
+  setCustomerToken('');
+  currentCustomer = null;
+  customerWishlistIds = [];
+  initCustomerNavbar();
+  syncWishlistButtons();
+  showCustomerToast('Logged out successfully.');
+  if (document.body.dataset.page === 'customer-dashboard') {
+    initCustomerDashboard();
+  }
+}
+
+async function initCustomerDashboard() {
+  const root = document.getElementById('customerDashboardRoot');
+  if (!root) return;
+
+  if (!currentCustomer) {
+    root.innerHTML = `
+      <div class="empty-state fw-dashboard-guest">
+        <i class="bi bi-person-lock"></i>
+        <h2>Sign in to view your dashboard</h2>
+        <p class="mb-3">Access your saved wishlist properties, advisor recommendations, and booked site visits.</p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+          <button type="button" class="btn btn-accent" id="dashLoginBtn"><i class="bi bi-box-arrow-in-right me-2"></i>Login</button>
+          <button type="button" class="btn btn-outline-brand" id="dashRegisterBtn"><i class="bi bi-person-plus me-2"></i>Register</button>
+        </div>
+      </div>`;
+    document.getElementById('dashLoginBtn').onclick = () => openCustomerAuthModal({ defaultTab: 'login' });
+    document.getElementById('dashRegisterBtn').onclick = () => openCustomerAuthModal({ defaultTab: 'register' });
+    return;
+  }
+
+  root.innerHTML = `
+    <div class="fw-dash-profile-card">
+      <div>
+        <span class="eyebrow"><i class="bi bi-person-check-fill"></i> Verified Customer Account</span>
+        <h2 class="mb-1">${escapeHtmlStr(currentCustomer.name)}</h2>
+        <div class="fw-dash-meta">
+          <span><i class="bi bi-telephone"></i> ${escapeHtmlStr(currentCustomer.mobile)}</span>
+          <span><i class="bi bi-envelope"></i> ${escapeHtmlStr(currentCustomer.email)}</span>
+          <span><i class="bi bi-calendar3"></i> Member since ${currentCustomer.createdAt ? new Date(currentCustomer.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Today'}</span>
+        </div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="properties.html" class="btn btn-outline-brand btn-sm"><i class="bi bi-buildings me-1"></i> Browse Properties</a>
+        <button type="button" class="btn btn-outline-danger btn-sm" id="dashLogoutBtn"><i class="bi bi-box-arrow-right me-1"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="fw-dash-tabs" role="tablist">
+      <button type="button" class="fw-dash-tab is-active" data-dash-tab="wishlist">
+        <i class="bi bi-heart-fill me-1"></i> My Wishlist <span class="fw-tab-count" id="dashWishCount">0</span>
+      </button>
+      <button type="button" class="fw-dash-tab" data-dash-tab="recommended">
+        <i class="bi bi-stars me-1"></i> Recommended Properties <span class="fw-tab-count" id="dashRecCount">0</span>
+      </button>
+      <button type="button" class="fw-dash-tab" data-dash-tab="visits">
+        <i class="bi bi-calendar-check me-1"></i> My Visit Requests <span class="fw-tab-count" id="dashVisitCount">0</span>
+      </button>
+    </div>
+
+    <div class="fw-dash-panel is-active" data-dash-panel="wishlist" id="dashWishlistPanel">
+      <div class="text-center py-4 text-muted">Loading your wishlist...</div>
+    </div>
+    <div class="fw-dash-panel" data-dash-panel="recommended" id="dashRecommendedPanel" hidden>
+      <div class="text-center py-4 text-muted">Loading recommended properties...</div>
+    </div>
+    <div class="fw-dash-panel" data-dash-panel="visits" id="dashVisitsPanel" hidden>
+      <div class="text-center py-4 text-muted">Loading your visit requests...</div>
+    </div>`;
+
+  document.getElementById('dashLogoutBtn').onclick = logoutCustomer;
+  root.querySelectorAll('[data-dash-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.dashTab;
+      root.querySelectorAll('[data-dash-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+      root.querySelectorAll('[data-dash-panel]').forEach(p => {
+        const match = p.dataset.dashPanel === target;
+        p.classList.toggle('is-active', match);
+        p.hidden = !match;
+      });
+    });
+  });
+
+  try {
+    const [wishRes, recRes, inqRes] = await Promise.all([
+      customerApiFetch('/api/customer/wishlist'),
+      customerApiFetch('/api/customer/suggestions'),
+      customerApiFetch('/api/customer/inquiries')
+    ]);
+    const wishlist = wishRes.ok ? await wishRes.json() : [];
+    const suggestions = recRes.ok ? await recRes.json() : [];
+    const inquiries = inqRes.ok ? await inqRes.json() : [];
+
+    document.getElementById('dashWishCount').textContent = wishlist.length;
+    document.getElementById('dashRecCount').textContent = suggestions.length;
+    document.getElementById('dashVisitCount').textContent = inquiries.length;
+
+    const wishPanel = document.getElementById('dashWishlistPanel');
+    if (!wishlist.length) {
+      wishPanel.innerHTML = `
+        <div class="empty-state">
+          <i class="bi bi-heart"></i>
+          <h3>Your wishlist is empty</h3>
+          <p>Tap the heart icon on any property card to save it here.</p>
+          <a href="properties.html" class="btn btn-accent mt-2">Explore Properties</a>
+        </div>`;
+    } else {
+      wishPanel.innerHTML = `
+        <div class="row g-4">
+          ${wishlist.map(item => {
+            const p = normalizePropertyMedia(item.property);
+            return `
+              <div class="col-md-6 col-lg-4">
+                <article class="property-card h-100 d-flex flex-column">
+                  <div class="property-card-media">
+                    <img src="${p.image}" alt="${escapeHtmlStr(p.title)}" ${imgFallbackAttr(p.image)}>
+                    <span class="tag">${escapeHtmlStr(p.status || 'Verified')}</span>
+                  </div>
+                  <div class="card-body d-flex flex-column flex-grow-1">
+                    <div class="property-labels">
+                      <span>${escapeHtmlStr(p.bhk)}</span>
+                      <span>${escapeHtmlStr(p.type)}</span>
+                    </div>
+                    <h3>${escapeHtmlStr(p.title)}</h3>
+                    <div class="location"><i class="bi bi-geo-alt-fill"></i> ${escapeHtmlStr(p.location)}</div>
+                    <div class="price-row"><div class="price">${escapeHtmlStr(p.price)}</div></div>
+                    <div class="features">
+                      <span><i class="bi bi-rulers"></i> ${p.carpetArea || p.sqft || '—'} sq.ft</span>
+                      <span><i class="bi bi-door-open"></i> ${p.beds || '—'} Beds</span>
+                    </div>
+                    <div class="d-flex gap-2 mt-auto pt-2">
+                      <a href="property.html?id=${p.id}" class="btn btn-accent btn-sm flex-grow-1">View Details</a>
+                      <button type="button" class="btn btn-outline-danger btn-sm" onclick="toggleShortlist(${p.id})" title="Remove from wishlist">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    const recPanel = document.getElementById('dashRecommendedPanel');
+    if (!suggestions.length) {
+      recPanel.innerHTML = `
+        <div class="empty-state">
+          <i class="bi bi-stars"></i>
+          <h3>No advisor recommendations yet</h3>
+          <p>Our property advisors will recommend tailored homes for you here.</p>
+        </div>`;
+    } else {
+      recPanel.innerHTML = `
+        <div class="row g-4">
+          ${suggestions.map(s => {
+            const p = normalizePropertyMedia(s.property);
+            const saved = isWishlisted(p.id);
+            return `
+              <div class="col-md-6 col-lg-4">
+                <article class="property-card h-100 d-flex flex-column">
+                  <div class="property-card-media">
+                    <img src="${p.image}" alt="${escapeHtmlStr(p.title)}" ${imgFallbackAttr(p.image)}>
+                    <span class="tag">Recommended by ${escapeHtmlStr(s.suggestedByAdmin || 'Advisor')}</span>
+                  </div>
+                  <div class="card-body d-flex flex-column flex-grow-1">
+                    <div class="property-labels">
+                      <span>${escapeHtmlStr(p.bhk)}</span>
+                      <span>${escapeHtmlStr(p.status || 'Verified')}</span>
+                    </div>
+                    <h3>${escapeHtmlStr(p.title)}</h3>
+                    <div class="location"><i class="bi bi-geo-alt-fill"></i> ${escapeHtmlStr(p.location)}</div>
+                    <div class="price-row"><div class="price">${escapeHtmlStr(p.price)}</div></div>
+                    ${s.note ? `<div class="fw-rec-note"><i class="bi bi-chat-quote me-1"></i> ${escapeHtmlStr(s.note)}</div>` : ''}
+                    <div class="d-flex gap-2 mt-auto pt-2">
+                      <a href="property.html?id=${p.id}" class="btn btn-accent btn-sm flex-grow-1">View Details</a>
+                      <button type="button" class="btn ${saved ? 'btn-danger' : 'btn-outline-brand'} btn-sm" data-shortlist="${p.id}" onclick="toggleShortlist(${p.id})">
+                        <i class="bi ${saved ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    const visitsPanel = document.getElementById('dashVisitsPanel');
+    if (!inquiries.length) {
+      visitsPanel.innerHTML = `
+        <div class="empty-state">
+          <i class="bi bi-calendar2-x"></i>
+          <h3>No visit requests yet</h3>
+          <p>Book a private site visit from any property page to track it here.</p>
+        </div>`;
+    } else {
+      visitsPanel.innerHTML = `
+        <div class="fw-visits-list">
+          ${inquiries.map(inq => `
+            <div class="fw-visit-row">
+              <div>
+                <strong>${escapeHtmlStr(inq.propertyTitle || inq.interest || 'Property Inquiry')}</strong>
+                <div class="text-muted small">
+                  <span><i class="bi bi-tag me-1"></i>${escapeHtmlStr(inq.interest)}</span>
+                  ${inq.preferredDate ? `<span class="ms-3"><i class="bi bi-calendar-event me-1"></i>Preferred: ${escapeHtmlStr(inq.preferredDate)}</span>` : ''}
+                  <span class="ms-3"><i class="bi bi-clock me-1"></i>${inq.createdAt ? new Date(inq.createdAt).toLocaleDateString('en-IN') : ''}</span>
+                </div>
+                ${inq.message ? `<p class="mb-0 mt-1 small text-muted">${escapeHtmlStr(inq.message)}</p>` : ''}
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-secondary">${escapeHtmlStr(inq.status || 'NEW')}</span>
+                ${inq.propertyId ? `<a href="property.html?id=${inq.propertyId}" class="btn btn-outline-brand btn-sm">View Property</a>` : ''}
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+  } catch {
+    showCustomerToast('Failed to load dashboard data.', true);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   initBackToTop();
   initThemedSelects();
-  await loadWebsiteData();
+  await Promise.all([loadWebsiteData(), loadCustomerSession()]);
   setActiveNav();
+  initCustomerNavbar();
   initScrolledNavbar();
   addWhatsappButton();
   initHeroSearchTabs();
   initEmiCalculator();
   renderAllDynamicSections();
+  syncWishlistButtons();
+  initCustomerDashboard();
   document.querySelectorAll('[data-featured-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-featured-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
       renderFeaturedProperties(btn.dataset.featuredTab);
+      syncWishlistButtons();
     });
   });
   initContact();

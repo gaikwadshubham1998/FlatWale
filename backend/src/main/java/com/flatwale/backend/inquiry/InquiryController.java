@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,9 +38,15 @@ public class InquiryController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Inquiry create(@Valid @RequestBody Inquiry inquiry) {
+    public Inquiry create(@Valid @RequestBody Inquiry inquiry, Authentication authentication) {
         inquiry.setId(null);
         inquiry.setStatus("NEW");
+        if (authentication != null && authentication.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_CUSTOMER".equals(a.getAuthority()))) {
+            if (authentication.getPrincipal() instanceof Long customerId) {
+                inquiry.setCustomerId(customerId);
+            }
+        }
         return repository.save(inquiry);
     }
 

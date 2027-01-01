@@ -32,6 +32,7 @@ public class Inquiry {
     private Long propertyId;
     private String propertyTitle;
     private String preferredDate;
+    private Long customerId;
 
     @Column(length = 3000)
     private String message;
@@ -66,6 +67,8 @@ public class Inquiry {
     public void setPropertyTitle(String propertyTitle) { this.propertyTitle = propertyTitle; }
     public String getPreferredDate() { return preferredDate; }
     public void setPreferredDate(String preferredDate) { this.preferredDate = preferredDate; }
+    public Long getCustomerId() { return customerId; }
+    public void setCustomerId(Long customerId) { this.customerId = customerId; }
     public String getMessage() { return message; }
     public void setMessage(String message) { this.message = message; }
     public String getStatus() { return status; }
