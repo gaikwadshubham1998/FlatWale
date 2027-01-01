@@ -1222,7 +1222,10 @@ function initListings() {
 
   document.querySelectorAll('[data-listing-pill]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (listingTypeEl) listingTypeEl.value = btn.dataset.listingPill;
+      if (listingTypeEl) {
+        listingTypeEl.value = btn.dataset.listingPill;
+        if (typeof listingTypeEl._syncThemed === 'function') listingTypeEl._syncThemed();
+      }
       render();
     });
   });
@@ -1238,6 +1241,9 @@ function initListings() {
     document.getElementById('bhkFilter').value = 'all';
     if (sortEl) sortEl.value = 'featured';
     keyword.value = '';
+    document.querySelectorAll('.filter-bar select').forEach(s => {
+      if (typeof s._syncThemed === 'function') s._syncThemed();
+    });
     render();
   });
   render();

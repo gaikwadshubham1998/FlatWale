@@ -1261,19 +1261,15 @@ select option:focus {
 /* Custom Theme-Colored Search & Filter Dropdowns */
 .property-search,
 .property-search-wrap,
-.search-card { overflow: visible !important; }
+.search-card,
+.filter-bar,
+.filter-bar label { overflow: visible !important; }
 .fw-select-wrap {
   position: relative;
   width: 100%;
 }
 .fw-native-select {
-  position: absolute !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  display: none !important;
 }
 .fw-select-trigger {
   width: 100%;
@@ -1317,7 +1313,7 @@ select option:focus {
   left: 0;
   right: 0;
   top: calc(100% + 6px);
-  z-index: 60;
+  z-index: 200;
   max-height: 270px;
   overflow-y: auto;
   background: #fff;
